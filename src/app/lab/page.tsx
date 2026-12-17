@@ -1,50 +1,23 @@
-import BlogCard from '@/components/BlogCard';
-import styles from './page.module.css';
+import { Suspense } from 'react';
+import LidHeader from '@/components/LidHeader';
 import { blogPosts } from '@/lib/blogData';
+import LabIndexClient from './LabIndexClient';
+import styles from './page.module.css';
 
 export const metadata = {
-  title: 'Lab | xero.dev',
-  description: 'Experiments, tutorials, and documentation of my dev journey.',
+  title: 'Lab // xero.dev',
+  description: 'Experiments, Arch + Hyprland setup guides, and developer field notes by xero.',
 };
-
-const allTags = [...new Set(blogPosts.flatMap(post => post.tags))];
 
 export default function LabPage() {
   return (
     <div className={styles.page}>
-      <section className={styles.header}>
-        <div className="container">
-          <h1 className={styles.title}>
-            <span className={styles.titleIcon}>🧪</span>
-            <span className="gradient-text">Lab</span>
-          </h1>
-          <p className={styles.subtitle}>
-            Experiments, tutorials, and documentation of my dev journey.
-          </p>
-
-          <div className={styles.tags}>
-            <button className={`${styles.tagButton} ${styles.active}`}>
-              All Posts
-            </button>
-            {allTags.map((tag) => (
-              <button key={tag} className={styles.tagButton}>
-                {tag}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.posts}>
-        <div className="container">
-          <div className={styles.postsGrid}>
-            {blogPosts.map((post) => (
-              <BlogCard key={post.slug} post={post} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <LidHeader sectionTag="LAB // INDEX" />
+      <main>
+        <Suspense fallback={<div className={styles.main}>Loading lab index...</div>}>
+          <LabIndexClient posts={blogPosts} />
+        </Suspense>
+      </main>
     </div>
   );
 }
-

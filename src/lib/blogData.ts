@@ -1,4 +1,12 @@
+export interface RelatedRepo {
+  name: string;
+  url: string;
+  plate: string;
+  tagline: string;
+}
+
 export interface BlogPost {
+  assetId: string;
   slug: string;
   title: string;
   excerpt: string;
@@ -6,15 +14,25 @@ export interface BlogPost {
   tags: string[];
   content: string;
   readingTime: number;
+  isDraft: boolean;
+  relatedRepo?: RelatedRepo;
 }
 
 export const blogPosts: BlogPost[] = [
   {
+    assetId: 'LAB-002',
     slug: 'arch-linux-hyprland-dotfiles',
     title: "The Complete Guide to Setting Up Xero's Dotfiles on Arch Linux",
     excerpt: 'A deep dive into a modern, aesthetic Hyprland-based Arch Linux development environment, covering directory structure, configuration files, and step-by-step installation.',
     date: '2026-01-18',
     tags: ['arch-linux', 'hyprland', 'dotfiles', 'linux'],
+    isDraft: false,
+    relatedRepo: {
+      name: 'dotfiles',
+      url: 'https://github.com/lxrdxe7o/dotfiles',
+      plate: '/assets/plates/sticker-dotfiles.png',
+      tagline: 'Full Arch Linux + Hyprland + Waybar configuration repository',
+    },
     content: `# The Complete Guide to Setting Up Xero's Dotfiles on Arch Linux
 
 Setting up a new Linux environment can be a daunting task, especially when aiming for a polished, efficient, and aesthetically pleasing workflow. This guide walks you through **Xero's Dotfiles**, a comprehensive Hyprland-based configuration for Arch Linux.
@@ -145,11 +163,19 @@ Happy ricing!`,
     readingTime: 12
   },
   {
+    assetId: 'LAB-001',
     slug: 'my-neovim-setup',
     title: 'KrakenVim: My NeoVim Setup, Zero to IDE',
     excerpt: 'A comprehensive guide to KrakenVim - a modern, modular Neovim configuration with 15+ language support, beautiful themes, and sub-100ms startup times.',
     date: '2026-01-15',
     tags: ['neovim', 'productivity', 'tools', 'lua'],
+    isDraft: false,
+    relatedRepo: {
+      name: 'KrakenVim',
+      url: 'https://github.com/lxrdxe7o/KrakenVim',
+      plate: '/assets/plates/sticker-neovim.png',
+      tagline: 'Modular Neovim setup with LSP, DAP & lazy loading',
+    },
     content: `# 🐙 KrakenVim: My NeoVim Setup
 
 I've finally switched to NeoVim completely with my custom configuration: [KrakenVim](https://github.com/lxrdxe7o/KrakenVim). This is a from-scratch Neovim configuration that combines modern plugin architecture with familiar keybindings, built with [lazy.nvim](https://github.com/folke/lazy.nvim) for lightning-fast startup times and modular plugin management.
@@ -450,48 +476,66 @@ Happy coding! 🚀`,
     readingTime: 15
   },
   {
+    assetId: 'LAB-003',
     slug: 'building-a-cli-in-rust',
     title: 'Building a CLI Tool in Rust',
     excerpt: 'Creating a powerful command-line application using Rust, with proper error handling and colorful output.',
     date: '2026-01-10',
     tags: ['rust', 'cli', 'tutorial'],
     content: 'Content coming soon...',
-    readingTime: 12
+    readingTime: 12,
+    isDraft: true
   },
   {
+    assetId: 'LAB-004',
     slug: 'docker-compose-deep-dive',
     title: 'Docker Compose Deep Dive',
     excerpt: 'Everything you need to know about Docker Compose for development environments, from basics to advanced networking.',
     date: '2026-01-05',
     tags: ['docker', 'devops', 'containers'],
     content: 'Content coming soon...',
-    readingTime: 10
+    readingTime: 10,
+    isDraft: true
   },
   {
+    assetId: 'LAB-005',
     slug: 'terminal-workflow',
     title: 'My Terminal Workflow & Dotfiles',
     excerpt: 'How I configured my terminal for maximum productivity with Zsh, tmux, and custom scripts.',
     date: '2025-12-28',
     tags: ['terminal', 'productivity', 'dotfiles'],
     content: 'Content coming soon...',
-    readingTime: 6
+    readingTime: 6,
+    isDraft: true
   },
   {
+    assetId: 'LAB-006',
     slug: 'react-patterns',
     title: 'Advanced React Patterns I Use Daily',
     excerpt: 'Compound components, render props, and custom hooks that make my React code cleaner and more maintainable.',
     date: '2025-12-20',
     tags: ['react', 'javascript', 'patterns'],
     content: 'Content coming soon...',
-    readingTime: 15
+    readingTime: 15,
+    isDraft: true
   },
   {
+    assetId: 'LAB-007',
     slug: 'git-workflow',
     title: 'Git Workflow for Solo Developers',
     excerpt: 'Branching strategies, commit conventions, and automation tips for managing projects by yourself.',
     date: '2025-12-15',
     tags: ['git', 'workflow', 'productivity'],
     content: 'Content coming soon...',
-    readingTime: 7
+    readingTime: 7,
+    isDraft: true
   }
 ];
+
+export function getPublishedPosts(): BlogPost[] {
+  return blogPosts.filter((post) => !post.isDraft);
+}
+
+export function getDraftPosts(): BlogPost[] {
+  return blogPosts.filter((post) => post.isDraft);
+}

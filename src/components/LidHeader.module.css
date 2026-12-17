@@ -1,0 +1,173 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  background-color: var(--lid-aluminium);
+  background-image: linear-gradient(
+    138deg,
+    var(--lid-sheen-tl) 0%,
+    var(--lid-aluminium) 52%,
+    var(--lid-sheen-br) 100%
+  );
+  overflow: hidden;
+}
+
+.textureLayer {
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/plates/lid-aluminium-texture.png');
+  background-repeat: repeat;
+  background-size: 396px 276px;
+  opacity: var(--lid-texture-opacity);
+  filter: var(--lid-texture-filter);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 24px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+.leftCluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--lid-engraved);
+  text-shadow:
+    0 1px 0 var(--lid-engraved-edge),
+    0 -1px 0 var(--lid-engraved-top);
+  transition: color var(--t-snap) ease;
+}
+
+.logo:hover {
+  color: var(--ink-primary);
+}
+
+.metaCluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.clockTag,
+.sectionTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background-color: var(--surface-tag);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sticker-ink-muted);
+  box-shadow: var(--shadow-sticker);
+}
+
+.sectionTag {
+  color: var(--sticker-ink);
+  font-weight: 600;
+}
+
+.navList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.dymo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 2px;
+  border-top: 1px solid var(--dymo-edge-top);
+  border-bottom: 1px solid var(--dymo-edge-bottom);
+  background: linear-gradient(172deg, var(--dymo-black-top) 0%, var(--dymo-black) 52%, var(--dymo-shade) 100%);
+  color: var(--dymo-ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.85rem;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-dymo);
+  transition: transform var(--t-snap) var(--ease-peel), filter var(--t-snap) ease;
+}
+
+.dymo:nth-child(odd) {
+  transform: rotate(-1.4deg);
+}
+
+.dymo:nth-child(even) {
+  transform: rotate(1.3deg);
+}
+
+.dymo:hover {
+  transform: translateY(-2px) rotate(0deg);
+  filter: brightness(1.08);
+}
+
+.dymoActive {
+  outline: 2px solid var(--vinyl-orange);
+  outline-offset: 2px;
+}
+
+.dymoRed {
+  background: linear-gradient(172deg, var(--dymo-red-top) 0%, var(--dymo-red) 55%, var(--dymo-red-shade) 100%);
+}
+
+.hingeRim {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 20px;
+  overflow: hidden;
+  filter: var(--rim-filter);
+}
+
+.hingeImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .inner {
+    padding: 14px 16px 12px;
+    gap: 12px;
+  }
+
+  .navList {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .dymo {
+    min-height: 44px;
+    padding: 8px 11px;
+    font-size: 0.8rem;
+  }
+}

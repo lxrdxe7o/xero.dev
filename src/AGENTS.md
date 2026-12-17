@@ -2,75 +2,42 @@
 
 ## Context
 
-Source-specific context for the Next.js App Router application. This directory
-contains all application code: pages, components, hooks, utilities, and
-global styles.
+Source directory for the xero.dev App Router application.
 
 **Parent context:** [AGENTS.md](../AGENTS.md)
-**Child contexts:** [components/AGENTS.md](./components/AGENTS.md)
-
----
+**Child context:** [components/AGENTS.md](./components/AGENTS.md)
 
 ## Module Layout
 
-```
+```text
 src/
-├── app/                  # App Router pages & layout
-│   ├── globals.css       # Design system (CSS custom properties, themes, reset)
-│   ├── layout.tsx        # Root layout — fonts, providers, chrome components
-│   ├── template.tsx      # Page transition template
-│   ├── loading.tsx       # Loading state (Suspense fallback)
-│   ├── not-found.tsx     # 404 page
-│   ├── page.tsx          # Home route (/)
-│   ├── about/page.tsx    # About page (/about)
-│   ├── contact/page.tsx  # Contact page (/contact)
-│   └── lab/page.tsx      # Blog index (/lab)
-├── components/           # Component library (see child AGENTS.md)
-├── hooks/                # Custom React hooks
-│   ├── useMagnetic.ts    # Magnetic mouse-follow effect
-│   └── useTilt.ts        # 3D tilt effect on hover
+├── app/
+│   ├── globals.css              # Self-hosted @font-face & OKLCH design tokens
+│   ├── layout.tsx               # Root layout, theme script, analytics
+│   ├── template.tsx             # Pass-through template
+│   ├── loading.tsx              # Minimal vinyl smoothing indicator
+│   ├── not-found.tsx            # Adhesive residue 404 page
+│   ├── page.tsx                 # Laptop lid first viewport + below-fold inventory
+│   ├── HomeHero.module.css      # Proportional lid layout, motion & mobile portrait grid
+│   ├── about/page.tsx           # Laptop underside spec chassis + placeholder slots
+│   ├── contact/page.tsx         # Direct email copy & GitHub sticker
+│   └── lab/
+│       ├── page.tsx             # Lab index route wrapper
+│       ├── LabIndexClient.tsx   # Stateful URL `?tag=` filter + draft peel rows
+│       └── [slug]/              # Static article pages + sticky TOC
+├── components/
+│   ├── AGENTS.md                # Component conventions
+│   ├── LidHeader.tsx            # Shared inner-route lid top bar + clock + Dymo nav
+│   ├── MarkdownRenderer.tsx     # Prose + vinyl code plate with copy button
+│   └── Icons.tsx                # 1-stroke inline SVG arrows and check icons
 └── lib/
-    └── blogData.ts       # Blog post data store (typed, static)
+    ├── blogData.ts              # Published guides & half-peeled draft specs
+    ├── projects.ts              # Repository inventory (PRJ-001..PRJ-009)
+    └── slugify.ts               # Heading slug & TOC extractor
 ```
-
----
-
-## Routing
-
-All routes are directory-based under `app/`. The **TabNavigation** component in
-the chrome layer handles client-side navigation between the four top-level
-tabs: PROJECTS (/), ABOUT (/about), LAB (/lab), CONTACT (/contact).
-
----
-
-## Data Layer
-
-- **Blog posts** — all content lives in `src/lib/blogData.ts` as a typed array
-  of `BlogPost` objects. Each post has `slug`, `title`, `excerpt`, `date`,
-  `tags`, `content` (markdown string), and `readingTime`. The `Lab` page reads
-  this at build time (server component) and renders via `BlogCard`.
-- **Projects** — hardcoded inline in `src/app/page.tsx`. Each project has
-  `name`, `description`, and `link`. They render through `FolderCard`.
-
----
 
 ## Patterns
 
-1. **Page-level metadata** — each route directory's `page.tsx` exports a
-   `metadata` object for `<head>`.
-2. **CSS Modules** — co-located `.module.css` files for component styles.
-   Page-specific overrides use `<style jsx>` blocks.
-3. **Hook usage** — Framer Motion hooks (`useMotionValue`, `useSpring`) are
-   extracted into `src/hooks/` for reuse.
-4. **Client boundary** — `'use client'` directive only where interactivity is
-   needed (event handlers, state, context, useEffect).
-
-## Ownership
-
-| Area              | Responsible Profile |
-| ----------------- | ------------------- |
-| Pages & Layout    | Full-stack / Next.js |
-| Components        | UI / React          |
-| Hooks             | Creative Dev / Framer Motion |
-| Data & Content    | Content / Typed data |
-| Design System     | Design / CSS        |
+1. Keep `CompFrame` fluid across `1280px–1600px` using CSS container queries (`cqw`) and convert cleanly to a 2-column portrait lid collage at `<= 767px`.
+2. Draft Lab posts (`isDraft: true`) are rendered as interactive half-peeled buttons and never generate dead `/lab/[slug]` routes.
+3. Wrap `useSearchParams()` in `<Suspense>` inside Server Component pages (`src/app/lab/page.tsx`).

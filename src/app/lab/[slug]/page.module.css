@@ -1,0 +1,317 @@
+.page {
+  min-height: 100vh;
+  background-color: var(--ground-paper);
+  color: var(--ink-primary);
+}
+
+.wrapper {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Sticker Title Plate */
+.titlePlate {
+  padding: 10px;
+  border-radius: 14px;
+  background-color: var(--surface-card);
+  border: 1px solid var(--sticker-edge-border);
+  box-shadow: var(--shadow-card);
+}
+
+.titlePlateInner {
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 9px;
+  border: 1.5px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.plateMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.assetTag {
+  padding: 4px 8px;
+  border-radius: 3px;
+  background-color: var(--surface-tag);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.74rem;
+  color: var(--sticker-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.dateAndRead {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--sticker-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--sticker-ink);
+}
+
+.excerpt {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--sticker-ink-muted);
+  max-width: 66ch;
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 3px 8px;
+  border-radius: 3px;
+  background-color: var(--surface-tag);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--sticker-ink-muted);
+}
+
+/* Two-column Reading Layout (68ch prose + sticky TOC margin) */
+.articleLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 68ch) 240px;
+  justify-content: space-between;
+  align-items: start;
+  gap: 40px;
+}
+
+.articleColumn {
+  min-width: 0;
+}
+
+/* Desktop sticky margin TOC */
+.tocAside {
+  position: sticky;
+  top: 24px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--rule-hairline);
+  background-color: var(--surface-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tocHeaderTag {
+  width: fit-content;
+  padding: 3px 7px;
+  border-radius: 3px;
+  background-color: var(--surface-tag);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--sticker-ink);
+}
+
+.tocList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tocItem {
+  margin: 0;
+}
+
+.tocLink {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.38;
+  color: var(--ink-secondary);
+  padding: 3px 0 3px 8px;
+  border-left: 2px solid transparent;
+  transition: color var(--t-snap) ease, border-color var(--t-snap) ease;
+}
+
+.tocSubLink {
+  padding-left: 18px;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.tocLink:hover,
+.tocLinkActive {
+  color: var(--ink-primary);
+  border-left-color: var(--vinyl-orange);
+}
+
+.tocLinkActive {
+  font-weight: 700;
+}
+
+/* Mobile collapsible TOC */
+.mobileToc {
+  display: none;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-hairline);
+  background-color: var(--surface-elevated);
+  padding: 10px 14px;
+}
+
+.mobileTocSummary {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--ink-primary);
+}
+
+/* Onward Navigation Footer */
+.onwardSection {
+  margin-top: 24px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.onwardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.onwardCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background-color: var(--surface-card);
+  border: 1.5px solid var(--card-border);
+  box-shadow: var(--shadow-card);
+  color: var(--sticker-ink);
+  transition: transform var(--t-snap) var(--ease-peel), border-color var(--t-snap) ease;
+}
+
+.onwardCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--vinyl-orange);
+}
+
+.repoThumb {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.onwardCardBody {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.onwardLabel {
+  width: fit-content;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background-color: var(--surface-tag);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.68rem;
+  color: var(--sticker-ink-muted);
+}
+
+.onwardTitle {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--sticker-ink);
+}
+
+.onwardSub {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--sticker-ink-muted);
+}
+
+.backDymo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 2px;
+  background: linear-gradient(172deg, var(--dymo-black-top) 0%, var(--dymo-black) 52%, var(--dymo-shade) 100%);
+  color: var(--dymo-ink);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-dymo);
+  transition: transform var(--t-snap) var(--ease-peel);
+}
+
+.backDymo:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 980px) {
+  .articleLayout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .tocAside {
+    display: none;
+  }
+
+  .mobileToc {
+    display: block;
+  }
+}
+
+@media (max-width: 767px) {
+  .wrapper {
+    padding: 20px 14px 52px;
+    gap: 22px;
+  }
+}

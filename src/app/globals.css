@@ -1,322 +1,260 @@
-/* ===================================
-   ARCHIVAL TECHNICAL BRUTALIST VARIANT 03
-   Design System
-   =================================== */
+/* Self-hosted design typography (WOFF2 in /public/fonts, zero external font hosts) */
 
-/* CSS Reset & Base */
+@font-face {
+  font-family: 'Hubot Sans';
+  src: url('/fonts/HubotSans-Variable.woff2') format('woff2');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Martian Mono';
+  src: url('/fonts/MartianMono-Variable.woff2') format('woff2');
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hind Siliguri';
+  src: url('/fonts/HindSiliguri-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================================================
+   DESIGN TOKENS — Brush-Finished Aluminium & Die-Cut Vinyl Spec Sheet
+   Measured palette in OKLCH; dark-mode anodized lid + phosphor easter egg
+   ============================================================================ */
+
+:root {
+  /* Fonts */
+  --font-display: 'Hubot Sans', system-ui, -apple-system, sans-serif;
+  --font-headline: 'Hubot Sans', system-ui, sans-serif;
+  --font-mono: 'Martian Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-bangla: 'Hind Siliguri', sans-serif;
+
+  /* Lid & Metallic Surfaces */
+  --lid-aluminium: oklch(0.841 0.006 226);
+  --lid-highlight: oklch(0.892 0.004 226);
+  --lid-shadow: oklch(0.695 0.007 226);
+  --lid-bevel: oklch(0.545 0.006 226);
+  --lid-sheen-tl: oklch(0.902 0.005 226);
+  --lid-sheen-br: oklch(0.755 0.008 226);
+  --lid-engraved: oklch(0.625 0.005 224);
+  --lid-engraved-top: oklch(0.35 0.006 224 / 0.58);
+  --lid-engraved-edge: oklch(0.95 0.003 210 / 0.92);
+
+  /* Inventory Paper & Sticker Grounds */
+  --ground-paper: oklch(0.95 0.004 168);
+  --deck-surface: oklch(0.862 0.006 226);
+  --surface-card: oklch(0.968 0.003 168);
+  --surface-card-alt: oklch(0.942 0.004 185);
+  --surface-tag: oklch(0.885 0.005 215);
+
+  /* Inks & Rules */
+  --ink-primary: oklch(0.208 0.002 197);
+  --ink-secondary: oklch(0.39 0.004 210);
+  --ink-muted: oklch(0.455 0.005 220);
+  --rule-hairline: oklch(0.208 0.002 197 / 0.16);
+  --rule-strong: oklch(0.208 0.002 197 / 0.85);
+  --card-border: oklch(0.208 0.002 197 / 0.88);
+  --sticker-ink: oklch(0.16 0.002 220);
+  --sticker-ink-muted: oklch(0.415 0.005 220);
+  --sticker-edge-border: oklch(0.76 0.004 220);
+  --badge-new-ink: oklch(0.515 0.19 27);
+  --dymo-shade: oklch(0.195 0.003 220);
+  --dymo-red-shade: oklch(0.425 0.175 27);
+  --dymo-edge-top: oklch(1 0 0 / 0.24);
+  --dymo-edge-bottom: oklch(0.08 0.005 220 / 0.45);
+  --on-accent-ink: oklch(0.985 0.002 180);
+
+  /* Dymo Embossed Tape Controls */
+  --dymo-black: oklch(0.245 0.003 220);
+  --dymo-black-top: oklch(0.285 0.003 220);
+  --dymo-red: oklch(0.525 0.175 27);
+  --dymo-red-top: oklch(0.575 0.17 27);
+  --dymo-ink: oklch(0.90 0.004 168);
+
+  /* Six Die-Cut Vinyl Accents */
+  --vinyl-orange: oklch(0.662 0.186 42);
+  --vinyl-orange-hover: oklch(0.612 0.195 39);
+  --vinyl-cobalt: oklch(0.555 0.195 258);
+  --vinyl-yellow: oklch(0.875 0.165 94);
+  --vinyl-teal: oklch(0.675 0.115 205);
+  --vinyl-crimson: oklch(0.535 0.195 26);
+  --vinyl-phosphor: oklch(0.855 0.218 136);
+
+  /* Elevations & Physical Shadows */
+  --shadow-sticker:
+    0 3px 6px oklch(0.12 0.005 220 / 0.2),
+    0 1px 2px oklch(0.12 0.005 220 / 0.28);
+  --shadow-card:
+    0 5px 10px oklch(0.12 0.005 220 / 0.22),
+    0 1px 3px oklch(0.12 0.005 220 / 0.28);
+  --shadow-dymo:
+    0 1px 2px oklch(0.12 0.005 220 / 0.22),
+    inset 0 1px 0 oklch(1 0 0 / 0.14);
+
+  /* Dark-mode easter egg state */
+  --glow-active: 0;
+  --lid-texture-opacity: 0.42;
+  --lid-texture-filter: none;
+  --rim-filter: none;
+
+  /* Inner-route & Code Plate Tokens */
+  --surface-elevated: oklch(0.978 0.002 180);
+  --surface-code: oklch(0.162 0.006 238);
+  --surface-code-header: oklch(0.21 0.006 238);
+  --code-ink: oklch(0.935 0.006 185);
+  --code-muted: oklch(0.665 0.008 220);
+  --code-border: oklch(0.295 0.008 238);
+  --inline-code-bg: oklch(0.89 0.006 220);
+  --screw-metal: oklch(0.71 0.006 225);
+  --screw-slot: oklch(0.45 0.006 225);
+  --chassis-surface: oklch(0.865 0.006 226);
+  --placeholder-border: oklch(0.45 0.006 225 / 0.52);
+  --glint-highlight: oklch(1 0 0 / 0.56);
+  --glint-accent: oklch(0.662 0.186 42 / 0.36);
+  --glint-rail: oklch(1 0 0 / 0.42);
+  --badge-copied: oklch(0.68 0.17 150);
+  --hl-kw: oklch(0.75 0.16 42);
+  --hl-str: oklch(0.81 0.15 142);
+  --hl-fn: oklch(0.77 0.14 235);
+  --hl-cmt: oklch(0.62 0.008 220);
+  --hl-num: oklch(0.86 0.15 94);
+
+  /* Motion & Scrollbar */
+  --ease-peel: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-snap: 160ms;
+  --t-peel: 260ms;
+}
+
+[data-theme='dark'] {
+  --lid-aluminium: oklch(0.225 0.008 242);
+  --lid-highlight: oklch(0.285 0.008 242);
+  --lid-shadow: oklch(0.145 0.006 242);
+  --lid-bevel: oklch(0.115 0.005 242);
+  --lid-sheen-tl: oklch(0.275 0.008 242);
+  --lid-sheen-br: oklch(0.155 0.006 242);
+  --lid-engraved: oklch(0.365 0.006 242);
+  --lid-engraved-edge: oklch(0.14 0.005 242);
+
+  --ground-paper: oklch(0.165 0.006 242);
+  --deck-surface: oklch(0.175 0.007 242);
+  --surface-card: oklch(0.955 0.003 168);
+  --surface-card-alt: oklch(0.93 0.004 185);
+  --surface-tag: oklch(0.865 0.005 215);
+
+  --ink-primary: oklch(0.925 0.005 190);
+  --ink-secondary: oklch(0.78 0.006 215);
+  --ink-muted: oklch(0.68 0.006 225);
+  --rule-hairline: oklch(0.925 0.005 190 / 0.16);
+  --rule-strong: oklch(0.925 0.005 190 / 0.8);
+
+  --glow-active: 1;
+  --lid-texture-opacity: 0.32;
+  --lid-texture-filter: invert(0.82) contrast(1.15);
+  --rim-filter: brightness(0.48) contrast(1.22);
+
+  --surface-elevated: oklch(0.205 0.007 242);
+  --surface-code: oklch(0.125 0.006 242);
+  --surface-code-header: oklch(0.168 0.006 242);
+  --inline-code-bg: oklch(0.24 0.008 242);
+  --screw-metal: oklch(0.32 0.007 242);
+  --screw-slot: oklch(0.16 0.006 242);
+  --chassis-surface: oklch(0.20 0.008 242);
+  --placeholder-border: oklch(0.62 0.006 225 / 0.45);
+  --glint-highlight: oklch(1 0 0 / 0.28);
+  --glint-accent: oklch(0.855 0.218 136 / 0.38);
+  --glint-rail: oklch(0.855 0.218 136 / 0.24);
+  --lid-engraved-top: oklch(0.12 0.005 242 / 0.65);
+}
+
+/* Base Reset */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
-:root {
-  /* Color Palette - Archival */
-  --paper: #f0f0eb;
-  --paper-light: #f5f2eb; /* Warmer cream replacement for white */
-  --paper-grain: #e6e6e0;
-  --ink: #1a1a1a;
-  --ink-dim: #4a4a4a;
-  --grid-line: rgba(0, 0, 0, 0.08);
-  --accent-red: #cc3333; /* For stamps/alerts */
-  --accent-blue: #3333cc; /* For links/tech */
-
-  /* Sidebar */
-  --sidebar-width: 320px;
-  --sidebar-bg: #e8e8e3;
-  --sidebar-border: #1a1a1a;
-
-  /* Typography */
-  --font-header: var(--font-old-standard), serif;
-  --font-mono: var(--font-space-mono), monospace;
-  --font-body: var(--font-courier-prime), monospace;
-
-  /* Spacing */
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
-  --space-2xl: 3rem;
-  --space-3xl: 4rem;
-  --space-4xl: 6rem;
-
-  /* Layout */
-  --max-width: 1600px;
-  --header-height: 60px;
-
-  /* Folder Component */
-  --folder-tab-bg: #e6dcc8;
-  --folder-tab-border: #c9bfa8;
-  --folder-tab-text: #1a1815;
-  --folder-body-bg: #e6dcc8;
-  --folder-body-border: #c9bfa8;
-  --folder-content-bg: #f5f2eb;
-  --folder-content-border: #eee;
-  --folder-ruled-line: rgba(0,0,0,0.05);
-}
-
-/* Dark Theme - Warm Archival */
-[data-theme="dark"] {
-  --paper: #1a1815; /* Warm dark brown instead of cold grey */
-  --paper-light: #242019; /* Slightly lighter warm brown */
-  --paper-grain: #2a2520; /* Warm grain */
-  --ink: #e8e4dc; /* Warm cream text */
-  --ink-dim: #a09890; /* Warm muted text */
-  --grid-line: rgba(232, 228, 220, 0.06);
-  --accent-red: #e05544; /* Warm red */
-  --accent-blue: #7799dd; /* Muted warm blue */
-  --sidebar-bg: #1e1a16; /* Warm sidebar */
-  --sidebar-border: #4a433a; /* Warm border */
-
-  /* Folder Component */
-  --folder-tab-bg: #8a7a5e;
-  --folder-tab-border: #6a5a42;
-  --folder-tab-text: #1a1815;
-  --folder-body-bg: #9a8a6e;
-  --folder-body-border: #6a5a42;
-  --folder-content-bg: var(--paper-light);
-  --folder-content-border: #3a332a;
-  --folder-ruled-line: rgba(0,0,0,0.1);
-}
-
-/* === GLITCH ANIMATION === */
-@keyframes glitch {
-  0% {
-    transform: translate(0);
-    opacity: 1;
-  }
-  2% {
-    transform: translate(-2px, 1px);
-    opacity: 0.8;
-  }
-  4% {
-    transform: translate(2px, -1px);
-    opacity: 1;
-  }
-  6% {
-    transform: translate(0);
-    opacity: 1;
-  }
-  98% {
-    transform: translate(0);
-    opacity: 1;
-  }
-  99% {
-    transform: translate(-1px, 2px);
-    opacity: 0.9;
-  }
-  100% {
-    transform: translate(0);
-    opacity: 1;
-  }
-}
-
-.glitch-text {
-  animation: glitch 4s infinite;
-  display: inline-block;
-}
-
-/* === CURSOR === */
-.cursor {
-  display: inline-block;
-  animation: blink 1s step-end infinite;
-}
-
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
-/* === RESPONSIVE === */
-@media (max-width: 768px) {
-  :root {
-    --header-height: 60px;
-  }
-}
-
-/* Base Styles */
 html {
-  scroll-behavior: smooth;
-  background-color: var(--paper);
+  background-color: var(--ground-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--ink);
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 20px 20px;
+  margin: 0;
+  padding: 0;
   min-height: 100vh;
-  overflow: hidden; /* Main scroll handled by content area */
+  background-color: var(--ground-paper);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
-
-
-/* Custom Cursor - Desktop Only */
-@media (pointer: fine) {
-  body {
-    cursor: none;
-  }
-  a,
-  button,
-  [role="button"],
-  input,
-  select,
-  textarea {
-    cursor: none;
-  }
-}
-
-/* Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-
-}
-
-/* Typography Classes */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-header);
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--ink);
-  letter-spacing: -0.02em;
-}
-
-.font-mono {
-  font-family: var(--font-mono);
-}
-.font-header {
-  font-family: var(--font-header);
-}
-.text-xs {
-  font-size: 0.75rem;
-}
-.text-sm {
-  font-size: 0.875rem;
-}
-.text-lg {
-  font-size: 1.125rem;
-}
-.text-xl {
-  font-size: 1.25rem;
-}
-.text-2xl {
-  font-size: 1.5rem;
-}
-.uppercase {
-  text-transform: uppercase;
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
 }
 
 a {
-  color: var(--ink);
+  color: inherit;
   text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: all 0.2s;
 }
 
-a:hover {
-  border-bottom-color: var(--accent-red);
-  color: var(--accent-red);
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 }
 
-/* Layout Utilities */
-.container {
-  width: 100%;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 var(--space-lg);
+/* Focus & Selection Polish */
+::selection {
+  background-color: var(--vinyl-orange);
+  color: var(--ground-paper);
 }
 
-.layout-container {
-  display: flex;
-  height: 100vh;
-  width: 100vw;
-  overflow: hidden;
-  position: relative;
-  z-index: 2;
+:focus-visible {
+  outline: 2px solid var(--vinyl-cobalt);
+  outline-offset: 2px;
 }
 
-.main-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  position: relative;
-}
-
-.scroll-area {
-  flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: var(--space-xl);
-  perspective: 1000px;
-  position: relative;
-  /* ponytail: ScrollTrigger needs a non-static scroller to compute offsets; fixed for BackgroundGears scroll-driven rotation */
-}
-
-@media (max-width: 768px) {
-  .layout-container {
-    flex-direction: column;
-    padding-top: 50px; /* Height of mobile toggle button */
-    padding-left: 42px; /* Width of vertical nav */
-  }
-
-  .scroll-area {
-    padding: var(--space-md);
-  }
-}
-
-/* Borders */
-.border-r {
-  border-right: 2px solid var(--sidebar-border);
-}
-.border-b {
-  border-bottom: 2px solid var(--sidebar-border);
-}
-.border-t {
-  border-top: 2px solid var(--sidebar-border);
-}
-.border-l {
-  border-left: 2px solid var(--sidebar-border);
-}
-
-/* Custom Scrollbar */
+/* Custom Thin Technical Scrollbar */
 ::-webkit-scrollbar {
-  width: 12px;
-}
-::-webkit-scrollbar-track {
-  background: var(--paper);
-  border-left: 1px solid var(--sidebar-border);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--ink);
-  border: 2px solid var(--paper);
+  width: 6px;
+  height: 6px;
 }
 
-/* Utility to hide elements visually but keep accessible */
+::-webkit-scrollbar-track {
+  background: var(--ground-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink-muted);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -326,5 +264,16 @@ a:hover {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
-  border-width: 0;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
