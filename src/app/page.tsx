@@ -1,155 +1,597 @@
-"use client";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import React from "react";
-import FolderCard from "@/components/FolderCard";
-import TextScramble from "@/components/effects/TextScramble";
-import StaggeredGrid from "@/components/effects/StaggeredGrid";
-import SectionDivider from "@/components/effects/SectionDivider";
-import DocumentReel from "@/components/sections/DocumentReel";
+'use client';
 
-export default function Home() {
-  const projects = [
-    {
-      name: "dotfiles",
-      description:
-        "System configuration files for Neovim, Tmux, Zsh. Maintained for efficiency and aesthetics.",
-      link: "https://github.com/lxrdxe7o/dotfiles",
-    },
-    {
-      name: "xero-shell",
-      description:
-        "Custom shell environment with advanced autocompletion and theming.",
-      link: "https://github.com/lxrdxe7o/xero-shell",
-    },
-    {
-      name: "DeadDrop",
-      description:
-        "Secure, ephemeral file sharing service with end-to-end encryption.",
-      link: "https://github.com/lxrdxe7o/DeadDrop",
-    },
-    {
-      name: "hachi",
-      description:
-        "Experimental neural network project focusing on pattern recognition.",
-      link: "https://github.com/lxrdxe7o/hachi",
-    },
-    {
-      name: "KrakenVim",
-      description:
-        "Performance-oriented Neovim distribution. Lua-based configuration.",
-      link: "https://github.com/lxrdxe7o/KrakenVim",
-    },
-    {
-      name: "shiro-nekoo-115",
-      description: "Frontend design system exploration. White cat theme.",
-      link: "https://github.com/lxrdxe7o/shiro-nekoo-115",
-    },
-    {
-      name: "tora-neko-311",
-      description:
-        "Backend microservices architecture prototype. Tiger cat theme.",
-      link: "https://github.com/lxrdxe7o/tora-neko-311",
-    },
-    {
-      name: "mikeneko",
-      description: "Full-stack application boilerplate. Calico cat theme.",
-      link: "https://github.com/lxrdxe7o/mikeneko",
-    },
-    {
-      name: "kuro-nekoo-215",
-      description: "Security audit tools and scripts. Black cat theme.",
-      link: "https://github.com/lxrdxe7o/kuro-nekoo-215",
-    },
-  ];
+import { useState } from 'react';
+import Link from 'next/link';
+import { ArrowRightIcon, ArrowUpRightIcon } from '@/components/Icons';
+import { projects } from '@/lib/projects';
+import { getPublishedPosts, getDraftPosts } from '@/lib/blogData';
+import { useDhakaClock, useLidTheme } from '@/lib/theme';
+import styles from './HomeHero.module.css';
+
+interface DraftStickerSpec {
+  id: 'rust' | 'docker';
+  tag: string;
+  title: string;
+  teaseNote: string;
+  plateSrc: string;
+  plateRegion: string;
+  textRegion: string;
+}
+
+const DRAFT_STICKERS: Record<DraftStickerSpec['id'], DraftStickerSpec> = {
+  rust: {
+    id: 'rust',
+    tag: 'COMING SOON',
+    title: 'Building a CLI\nTool in Rust',
+    teaseNote: 'DRAFT // STAGED FOR LAB',
+    plateSrc: '/assets/plates/sticker-draft-rust-plate.png',
+    plateRegion: 'sticker-draft-rust-plate',
+    textRegion: 'draft-rust-text',
+  },
+  docker: {
+    id: 'docker',
+    tag: 'COMING SOON',
+    title: 'Docker Compose\nDeep Dive',
+    teaseNote: 'DRAFT // STAGED FOR LAB',
+    plateSrc: '/assets/plates/sticker-draft-docker-plate.png',
+    plateRegion: 'sticker-draft-docker-plate',
+    textRegion: 'draft-docker-text',
+  },
+};
+
+export default function HomePage() {
+  const { isDark, toggleTheme: handleToggleTheme } = useLidTheme();
+  const [peeledDrafts, setPeeledDrafts] = useState<{ rust: boolean; docker: boolean }>({
+    rust: false,
+    docker: false,
+  });
+  const [peeledLedgerSlugs, setPeeledLedgerSlugs] = useState<Record<string, boolean>>({});
+  const dhakaClock = useDhakaClock();
+
+  const toggleDraftPeel = (key: 'rust' | 'docker') => {
+    setPeeledDrafts((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const toggleLedgerDraft = (slug: string) => {
+    setPeeledLedgerSlugs((prev) => ({ ...prev, [slug]: !prev[slug] }));
+  };
+
+  const publishedPosts = getPublishedPosts();
+  const draftPosts = getDraftPosts();
 
   return (
-    <div className="page-container">
-      {/* Header Section */}
-      <section className="page-header">
-        <div className="header-meta font-mono text-sm">
-          <span>REF: XERO-DEV-07</span>
-          <span>Class: ARCHIVAL</span>
+    <main className={styles.page}>
+      <section className={styles.compFrame} aria-label="xero.dev laptop lid hero">
+        {/* Brushed Aluminium Lid */}
+        <div className={styles.lidSurface} aria-hidden="true">
+          <div className={styles.lidTexture} />
         </div>
-        <h1 className="main-title">
-          <TextScramble
-            text="ARCHIVAL TECHNICAL BRUTALIST VARIANT 07"
-            trigger="mount"
-            speed={25}
-            delay={300}
+        <div
+          className={styles.lidTextureSample}
+          data-region="lid-aluminium-texture"
+          aria-hidden="true"
+        />
+
+        {/* Top Spec Line */}
+        <p className={styles.topSpecLine} data-region="top-spec-line">
+          xero.dev // dhaka // arch linux / hyprland
+        </p>
+
+        {/* Dymo Embossed Tape Navigation */}
+        <nav className={styles.topNav} aria-label="Primary navigation">
+          <div className={`${styles.navSlot} ${styles.rNavProjects}`} data-region="nav-projects">
+            <a href="#projects" className={styles.dymoTape}>
+              PROJECTS
+            </a>
+          </div>
+          <div className={`${styles.navSlot} ${styles.rNavLab}`} data-region="nav-lab">
+            <Link href="/lab" className={styles.dymoTape}>
+              LAB
+            </Link>
+          </div>
+          <div className={`${styles.navSlot} ${styles.rNavAbout}`} data-region="nav-about">
+            <Link href="/about" className={styles.dymoTape}>
+              ABOUT
+            </Link>
+          </div>
+          <div className={`${styles.navSlot} ${styles.rNavContact}`} data-region="nav-contact">
+            <Link href="/contact" className={styles.dymoTape}>
+              CONTACT
+            </Link>
+          </div>
+          <div className={`${styles.navSlot} ${styles.rNavThemeDark}`} data-region="nav-theme-dark">
+            <button
+              type="button"
+              onClick={handleToggleTheme}
+              className={`${styles.dymoTape} ${styles.dymoRed}`}
+              aria-pressed={isDark}
+              aria-label="Toggle dark anodized lid theme"
+            >
+              {isDark ? 'LIGHT' : 'DARK'}
+            </button>
+          </div>
+        </nav>
+
+        {/* KrakenVim Bumper Sticker Card */}
+        <Link
+          href="/lab/my-neovim-setup"
+          className={styles.krakenvimCard}
+          data-region="krakenvim-sticker-card"
+        >
+          <span className={styles.krakenvimBadge} data-region="krakenvim-badge">
+            LAB-001
+          </span>
+          <h2 className={styles.krakenvimTitle} data-region="krakenvim-title">
+            KrakenVim:
+            <br />
+            My NeoVim Setup,
+            <br />
+            Zero to IDE
+          </h2>
+        </Link>
+
+        {/* Lead Hero Article Sticker Card */}
+        <article className={styles.heroCard} data-region="hero-sticker-card">
+          <div className={styles.heroCardInner}>
+            <h1 className={styles.heroTitle} data-region="hero-title">
+              THE COMPLETE GUIDE TO SETTING
+              <br />
+              UP XERO&apos;S DOTFILES ON ARCH LINUX
+            </h1>
+            <div className={styles.heroBottomRow}>
+              <div className={styles.heroMetaCol}>
+                <time
+                  dateTime="2026-01-18"
+                  className={styles.heroDate}
+                  data-region="hero-date"
+                >
+                  JAN 18, 2026
+                </time>
+                <p className={styles.heroSubtitle} data-region="hero-subtitle">
+                  A full walk-through of my Hyprland + Waybar
+                  <br />
+                  setup with custom shell scripts
+                </p>
+              </div>
+              <Link
+                href="/lab/arch-linux-hyprland-dotfiles"
+                className={styles.heroCta}
+                data-region="hero-cta"
+              >
+                <span>READ</span>
+                <ArrowRightIcon className={styles.heroCtaArrow} />
+              </Link>
+            </div>
+          </div>
+        </article>
+
+        {/* Engraved Manufacturer Logo */}
+        <p className={styles.lidEngravedLogo} data-region="lid-engraved-logo">
+          lxrdxe7o.dev
+        </p>
+
+        {/* Die-Cut Vinyl Repo & Pixel Cat Stickers */}
+        <figure className={`${styles.plate} ${styles.rStickerDeaddrop}`} data-region="sticker-deaddrop">
+          <a
+            href="https://github.com/lxrdxe7o/DeadDrop"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.plateLink}
+            aria-label="DeadDrop repository on GitHub"
+          >
+            <img className={styles.plateImg} src="/assets/plates/sticker-deaddrop.png" alt="DeadDrop sticker" />
+          </a>
+        </figure>
+        <figure className={`${styles.plate} ${styles.rStickerDotfiles}`} data-region="sticker-dotfiles">
+          <a
+            href="https://github.com/lxrdxe7o/dotfiles"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.plateLink}
+            aria-label="dotfiles repository on GitHub"
+          >
+            <img className={styles.plateImg} src="/assets/plates/sticker-dotfiles.png" alt="dotfiles sticker" />
+          </a>
+        </figure>
+        <figure className={`${styles.plate} ${styles.rStickerShiro}`} data-region="sticker-shiro">
+          <a
+            href="https://github.com/lxrdxe7o/shiro-nekoo-115"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.plateLink}
+            aria-label="shiro-nekoo-115 cat repository"
+          >
+            <img className={styles.plateImg} src="/assets/plates/sticker-shiro.png" alt="shiro-nekoo-115 pixel cat" />
+          </a>
+        </figure>
+        <figure className={`${styles.plate} ${styles.rStickerTora}`} data-region="sticker-tora">
+          <a
+            href="https://github.com/lxrdxe7o/tora-neko-311"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.plateLink}
+            aria-label="tora-neko-311 cat repository"
+          >
+            <img className={styles.plateImg} src="/assets/plates/sticker-tora.png" alt="tora-neko-311 pixel cat" />
+          </a>
+        </figure>
+        <figure className={`${styles.plate} ${styles.rStickerKuro}`} data-region="sticker-kuro">
+          <a
+            href="https://github.com/lxrdxe7o/kuro-nekoo-215"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.plateLink}
+            aria-label="kuro-nekoo-215 cat repository"
+          >
+            <img className={styles.plateImg} src="/assets/plates/sticker-kuro.png" alt="kuro-nekoo-215 pixel cat" />
+          </a>
+        </figure>
+        <figure className={`${styles.plate} ${styles.rStickerHachi}`} data-region="sticker-hachi">
+          <a
+            href="https://github.com/lxrdxe7o/hachi"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.plateLink}
+            aria-label="hachi repository on GitHub"
+          >
+            <img className={styles.plateImg} src="/assets/plates/sticker-hachi.png" alt="hachi sticker" />
+          </a>
+        </figure>
+        <figure className={`${styles.plate} ${styles.rStickerMikeneko}`} data-region="sticker-mikeneko">
+          <a
+            href="https://github.com/lxrdxe7o/mikeneko"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.plateLink}
+            aria-label="mikeneko cat repository"
+          >
+            <img className={styles.plateImg} src="/assets/plates/sticker-mikeneko.png" alt="mikeneko pixel cat" />
+          </a>
+        </figure>
+        <figure className={`${styles.plate} ${styles.rStickerXeroShell}`} data-region="sticker-xero-shell">
+          <a
+            href="https://github.com/lxrdxe7o/xero-shell"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.plateLink}
+            aria-label="xero-shell repository"
+          >
+            <img className={styles.plateImg} src="/assets/plates/sticker-xero-shell.png" alt="xero-shell sticker" />
+          </a>
+        </figure>
+
+        {/* System Stack & Culture Vinyl Stickers */}
+        <figure className={`${styles.plate} ${styles.rStickerArch}`} data-region="sticker-arch">
+          <img className={styles.plateImg} src="/assets/plates/sticker-arch.png" alt="Arch Linux sticker" />
+        </figure>
+        <figure className={`${styles.plate} ${styles.rStickerHyprland}`} data-region="sticker-hyprland">
+          <img className={styles.plateImg} src="/assets/plates/sticker-hyprland.png" alt="Hyprland sticker" />
+        </figure>
+        <figure className={`${styles.plate} ${styles.rStickerNeovim}`} data-region="sticker-neovim">
+          <img className={styles.plateImg} src="/assets/plates/sticker-neovim.png" alt="Neovim sticker" />
+        </figure>
+        <figure className={`${styles.plate} ${styles.rStickerDhakaBangla}`} data-region="sticker-dhaka-bangla">
+          <img className={styles.plateImg} src="/assets/plates/sticker-dhaka-bangla.png" alt="Dhaka Bangla sticker" />
+        </figure>
+        <figure className={`${styles.plate} ${styles.rStickerClock}`} data-region="sticker-clock">
+          <img className={styles.plateImg} src="/assets/plates/sticker-clock.png" alt="Dhaka clock sticker" />
+        </figure>
+        <figure className={`${styles.plate} ${styles.rStickerClearVinyl}`} data-region="sticker-clear-vinyl">
+          <img className={styles.plateImg} src="/assets/plates/sticker-clear-vinyl.png" alt="Hyprland Wayland clear vinyl badge" />
+        </figure>
+        <figure className={`${styles.plate} ${styles.rStickerBtw}`} data-region="sticker-btw">
+          <img className={styles.plateImg} src="/assets/plates/sticker-btw.png" alt="I use Arch btw sticker" />
+        </figure>
+        <figure className={`${styles.plate} ${styles.rStickerGlow}`} data-region="sticker-glow">
+          <img className={styles.plateImg} src="/assets/plates/sticker-glow.png" alt="Phosphor dark-mode glow cat sticker" />
+        </figure>
+
+        {/* Half-Peeled Coming Soon Interactive Draft Stickers */}
+        <button
+          type="button"
+          className={`${styles.plate} ${styles.rStickerDraftRustPlate}`}
+          data-region={DRAFT_STICKERS.rust.plateRegion}
+          data-peeled={peeledDrafts.rust ? 'true' : 'false'}
+          aria-expanded={peeledDrafts.rust}
+          aria-label={`Draft preview: ${DRAFT_STICKERS.rust.title}`}
+          onClick={() => toggleDraftPeel('rust')}
+        >
+          <img
+            className={styles.plateImg}
+            src={DRAFT_STICKERS.rust.plateSrc}
+            alt=""
+            aria-hidden="true"
           />
-        </h1>
-        <div className="header-desc font-mono">
-          <p>
-            <TextScramble
-              text="The following index relates to the developmental works and experimental projects of [XERO]. All files have been declassified for public viewing."
-              trigger="mount"
-              speed={15}
-              delay={1200}
-            />
-          </p>
+          <span className={styles.rDraftRustText} data-region={DRAFT_STICKERS.rust.textRegion}>
+            <span className={styles.comingSoonTag}>{DRAFT_STICKERS.rust.tag}</span>
+            <span className={styles.draftTitle}>{DRAFT_STICKERS.rust.title}</span>
+            {peeledDrafts.rust ? (
+              <span className={styles.draftTeaseNote}>{DRAFT_STICKERS.rust.teaseNote}</span>
+            ) : null}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className={`${styles.plate} ${styles.rStickerDraftDockerPlate}`}
+          data-region={DRAFT_STICKERS.docker.plateRegion}
+          data-peeled={peeledDrafts.docker ? 'true' : 'false'}
+          aria-expanded={peeledDrafts.docker}
+          aria-label={`Draft preview: ${DRAFT_STICKERS.docker.title}`}
+          onClick={() => toggleDraftPeel('docker')}
+        >
+          <img
+            className={styles.plateImg}
+            src={DRAFT_STICKERS.docker.plateSrc}
+            alt=""
+            aria-hidden="true"
+          />
+          <span className={styles.rDraftDockerText} data-region={DRAFT_STICKERS.docker.textRegion}>
+            <span className={styles.comingSoonTag}>{DRAFT_STICKERS.docker.tag}</span>
+            <span className={styles.draftTitle}>{DRAFT_STICKERS.docker.title}</span>
+            {peeledDrafts.docker ? (
+              <span className={styles.draftTeaseNote}>{DRAFT_STICKERS.docker.teaseNote}</span>
+            ) : null}
+          </span>
+        </button>
+
+        {/* Full-Width Machined Aluminium Hinge Rim */}
+        <figure className={`${styles.plate} ${styles.rLidHingeRim}`} data-region="lid-hinge-rim">
+          <img className={styles.lidHingeImg} src="/assets/plates/lid-hinge-rim.png" alt="" aria-hidden="true" />
+        </figure>
+
+        {/* Bottom Archival Inventory Split: WRITING & PROJECTS */}
+        <div className={styles.inventoryDivider} data-region="inventory-divider" aria-hidden="true">
+          <div className={styles.inventoryDividerLine} />
         </div>
+
+        <h2
+          id="writing"
+          className={`${styles.inventoryHeading} ${styles.rWritingHeading}`}
+          data-region="writing-heading"
+        >
+          WRITING
+        </h2>
+
+        <Link
+          href="/lab/arch-linux-hyprland-dotfiles"
+          className={`${styles.inventoryRow} ${styles.rWritingRow1}`}
+          data-region="writing-row-1"
+        >
+          <span className={styles.rowCode}>LAB-002</span>
+          <span className={styles.rowMeta}>2026-01-18</span>
+          <span className={styles.rowTitle}>
+            The Complete Guide to Setting Up Xero&apos;s Dotfiles on Arch Linux
+            <span className={styles.rowBadgeNew}>[NEW]</span>
+          </span>
+        </Link>
+        <Link
+          href="/lab/my-neovim-setup"
+          className={`${styles.inventoryRow} ${styles.rWritingRow2}`}
+          data-region="writing-row-2"
+        >
+          <span className={styles.rowCode}>LAB-001</span>
+          <span className={styles.rowMeta}>2026-01-15</span>
+          <span className={styles.rowTitle}>KrakenVim: My NeoVim Setup, Zero to IDE</span>
+        </Link>
+        <button
+          type="button"
+          onClick={() => toggleDraftPeel('rust')}
+          aria-expanded={peeledDrafts.rust}
+          className={`${styles.inventoryRow} ${styles.rWritingRow3} ${styles.writingDraftBtn}`}
+          data-region="writing-row-3"
+        >
+          <span className={styles.rowCode}>LAB-003</span>
+          <span className={styles.rowMeta}>2026-01-10</span>
+          <span className={styles.rowTitle}>
+            Building a CLI Tool in Rust
+            <span className={styles.rowBadgeDraft}>[DRAFT]</span>
+          </span>
+        </button>
+
+        <h2
+          id="projects"
+          className={`${styles.inventoryHeading} ${styles.rProjectsHeading}`}
+          data-region="projects-heading"
+        >
+          PROJECTS
+        </h2>
+
+        <a
+          href="https://github.com/lxrdxe7o/xero-shell"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${styles.inventoryRow} ${styles.projectRow} ${styles.rProjectsRow1}`}
+          data-region="projects-row-1"
+        >
+          <span className={styles.rowCode}>PRJ-001</span>
+          <span className={styles.rowMeta}>xero-shell</span>
+          <span className={styles.rowTitle}>Dhaka-flavored Arch dotfiles &amp; scripts</span>
+        </a>
+        <a
+          href="https://github.com/lxrdxe7o/KrakenVim"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${styles.inventoryRow} ${styles.projectRow} ${styles.rProjectsRow2}`}
+          data-region="projects-row-2"
+        >
+          <span className={styles.rowCode}>PRJ-002</span>
+          <span className={styles.rowMeta}>krakenvim</span>
+          <span className={styles.rowTitle}>My custom Neovim setup</span>
+        </a>
+        <a
+          href="https://github.com/lxrdxe7o/DeadDrop"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${styles.inventoryRow} ${styles.projectRow} ${styles.rProjectsRow3}`}
+          data-region="projects-row-3"
+        >
+          <span className={styles.rowCode}>PRJ-003</span>
+          <span className={styles.rowMeta}>deaddrop</span>
+          <span className={styles.rowTitle}>Encrypted file transfer tool</span>
+        </a>
+        <a
+          href="https://github.com/lxrdxe7o/hachi"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${styles.inventoryRow} ${styles.projectRow} ${styles.rProjectsRow4}`}
+          data-region="projects-row-4"
+        >
+          <span className={styles.rowCode}>PRJ-004</span>
+          <span className={styles.rowMeta}>hachi</span>
+          <span className={styles.rowTitle}>Cat-named container manager</span>
+        </a>
       </section>
 
-      <SectionDivider variant="stamp" label="DECLASSIFIED" />
+      {/* Below-the-Fold Full Inventory Ledger */}
+      <section className={styles.fullInventory} aria-label="Full projects and lab inventory">
+        <div className={styles.inventoryContainer}>
+          <div id="all-projects" className={styles.ledgerBlock}>
+            <div className={styles.ledgerHeader}>
+              <div className={styles.ledgerTitleRow}>
+                <h2 className={styles.ledgerTitle}>All Repositories &amp; Cats</h2>
+                <span className={styles.ledgerCountTag}>{projects.length} ITEMS</span>
+              </div>
+              <a
+                href="https://github.com/lxrdxe7o"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.ledgerActionLink}
+              >
+                github.com/lxrdxe7o <ArrowRightIcon size={12} />
+              </a>
+            </div>
 
-      {/* Document Reel - Evidence Board */}
-      <DocumentReel />
+            <div className={styles.projectLedgerList}>
+              {projects.map((project) => (
+                <a
+                  key={project.id}
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.projectLedgerRow}
+                >
+                  <span className={styles.projectAssetMeta}>
+                    {project.id} · {project.date}
+                  </span>
+                  <img
+                    src={project.stickerPlate}
+                    alt=""
+                    aria-hidden="true"
+                    className={styles.projectThumb}
+                    width={36}
+                    height={36}
+                  />
+                  <div className={styles.projectMain}>
+                    <div className={styles.projectHeadlineRow}>
+                      <h3 className={styles.projectName}>{project.name}</h3>
+                      <span className={styles.projectStack}>{project.stack}</span>
+                    </div>
+                    <p className={styles.projectTagline}>{project.tagline}</p>
+                  </div>
+                  <div className={styles.projectRightCol}>
+                    <span className={styles.projectKindTag}>{project.kind}</span>
+                    <span className={styles.projectArrow} aria-hidden="true">
+                      <ArrowUpRightIcon size={12} />
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
 
-      <SectionDivider variant="line" />
+          <div id="all-writing" className={styles.ledgerBlock}>
+            <div className={styles.ledgerHeader}>
+              <div className={styles.ledgerTitleRow}>
+                <h2 className={styles.ledgerTitle}>Complete Lab Index</h2>
+                <span className={styles.ledgerCountTag}>
+                  {publishedPosts.length} PUBLISHED · {draftPosts.length} DRAFT
+                </span>
+              </div>
+              <Link href="/lab" className={styles.ledgerActionLink}>
+                Open full Lab filter <ArrowRightIcon size={12} />
+              </Link>
+            </div>
 
-      {/* Projects Grid */}
-      <StaggeredGrid className="projects-grid" staggerDelay={0.08}>
-        {projects.map((project, index) => (
-          <FolderCard key={project.name} index={index} {...project} />
-        ))}
-      </StaggeredGrid>
+            <div className={styles.labLedgerList}>
+              {publishedPosts.map((post) => (
+                <Link
+                  key={post.slug}
+                  href={`/lab/${post.slug}`}
+                  className={styles.labLedgerRow}
+                >
+                  <span className={styles.ledgerAssetId}>{post.assetId}</span>
+                  <span className={styles.ledgerDate}>{post.date}</span>
+                  <div className={styles.ledgerPostMain}>
+                    <h3 className={styles.ledgerPostTitle}>{post.title}</h3>
+                    <p className={styles.ledgerPostExcerpt}>{post.excerpt}</p>
+                  </div>
+                  <span className={styles.ledgerStatusTag}>
+                    READ <ArrowRightIcon size={11} />
+                  </span>
+                </Link>
+              ))}
 
-      <style jsx>{`
-        .page-container {
-          max-width: 1400px;
-          margin: 0 auto;
-          display: flex;
-          flex-direction: column;
-          gap: var(--space-2xl);
-          padding-bottom: var(--space-3xl);
-        }
+              {draftPosts.map((draft) => {
+                const peeled = Boolean(peeledLedgerSlugs[draft.slug]);
+                return (
+                  <button
+                    key={draft.slug}
+                    type="button"
+                    onClick={() => toggleLedgerDraft(draft.slug)}
+                    className={`${styles.labLedgerRow} ${styles.labDraftRow}`}
+                    data-peeled={peeled ? 'true' : 'false'}
+                    aria-expanded={peeled}
+                    aria-label={`Draft article preview: ${draft.title}`}
+                  >
+                    <span className={styles.ledgerAssetId}>{draft.assetId}</span>
+                    <span className={styles.ledgerDate}>{draft.date}</span>
+                    <div className={styles.ledgerPostMain}>
+                      <h3 className={styles.ledgerPostTitle}>{draft.title}</h3>
+                      <p className={styles.ledgerPostExcerpt}>{draft.excerpt}</p>
+                      {peeled ? (
+                        <span className={styles.ledgerDraftPeel}>
+                          DRAFT // STAGED FOR LAB — PARTIAL PEEK ONLY
+                        </span>
+                      ) : null}
+                    </div>
+                    <span className={styles.ledgerDraftTag}>COMING SOON</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-        .page-header {
-          border-bottom: 2px solid var(--ink);
-          padding-bottom: var(--space-xl);
-          margin-top: var(--space-xl);
-        }
-
-        .header-meta {
-          display: flex;
-          justify-content: space-between;
-          opacity: 0.6;
-          margin-bottom: var(--space-md);
-          border-bottom: 1px solid var(--grid-line);
-          padding-bottom: var(--space-sm);
-        }
-
-        .main-title {
-          font-size: 3rem;
-          line-height: 0.9;
-          margin-bottom: var(--space-lg);
-          max-width: 15ch;
-        }
-
-        .header-desc {
-          max-width: 60ch;
-          border-left: 2px solid var(--accent-red);
-          padding-left: var(--space-md);
-          font-style: italic;
-          opacity: 0.8;
-        }
-
-        @media (max-width: 768px) {
-          .main-title {
-            font-size: 2rem;
-          }
-        }
-      `}</style>
-    </div>
+          <footer className={styles.siteFooter}>
+            <div className={styles.footerBrandCluster}>
+              <span className={styles.footerEngraved}>lxrdxe7o.dev</span>
+              <span className="tabular-nums">{dhakaClock}</span>
+              <span className={styles.footerPhosphorTag}>
+                {isDark ? 'PHOSPHOR: LIT' : 'PHOSPHOR: STANDBY'}
+              </span>
+            </div>
+            <nav className={styles.footerLinks} aria-label="Footer navigation">
+              <Link href="/lab" className={styles.footerLink}>
+                Lab
+              </Link>
+              <Link href="/about" className={styles.footerLink}>
+                About
+              </Link>
+              <Link href="/contact" className={styles.footerLink}>
+                Contact
+              </Link>
+              <a
+                href="https://github.com/lxrdxe7o"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.footerLink}
+              >
+                GitHub <ArrowUpRightIcon size={12} />
+              </a>
+            </nav>
+          </footer>
+        </div>
+      </section>
+    </main>
   );
 }

@@ -2,8 +2,7 @@
 
 ## Context
 
-Source-specific context for the Next.js App Router application. This directory
-contains routes, components, hooks, utilities, and global styles.
+Source directory for the xero.dev App Router application.
 
 **Parent context:** [AGENTS.md](../AGENTS.md)
 **Child context:** [components/AGENTS.md](./components/AGENTS.md)
@@ -13,53 +12,32 @@ contains routes, components, hooks, utilities, and global styles.
 ```text
 src/
 ├── app/
-│   ├── globals.css              # Design tokens and shared styles
-│   ├── layout.tsx               # Root layout, fonts, chrome, analytics
-│   ├── template.tsx             # Page transition wrapper
-│   ├── loading.tsx              # Loading state
-│   ├── not-found.tsx            # 404 state
-│   ├── page.tsx                 # Project index (/)
-│   ├── about/page.tsx           # About page (/about)
-│   ├── contact/page.tsx         # Contact page (/contact)
+│   ├── globals.css              # Self-hosted @font-face & OKLCH design tokens
+│   ├── layout.tsx               # Root layout, theme script, analytics
+│   ├── template.tsx             # Pass-through template
+│   ├── loading.tsx              # Minimal vinyl smoothing indicator
+│   ├── not-found.tsx            # Adhesive residue 404 page
+│   ├── page.tsx                 # Laptop lid first viewport + below-fold inventory
+│   ├── HomeHero.module.css      # Proportional lid layout, motion & mobile portrait grid
+│   ├── about/page.tsx           # Laptop underside spec chassis + placeholder slots
+│   ├── contact/page.tsx         # Direct email copy & GitHub sticker
 │   └── lab/
-│       ├── page.tsx             # Blog index (/lab)
-│       └── [slug]/page.tsx      # Generated article route (/lab/[slug])
+│       ├── page.tsx             # Lab index route wrapper
+│       ├── LabIndexClient.tsx   # Stateful URL `?tag=` filter + draft peel rows
+│       └── [slug]/              # Static article pages + sticky TOC
 ├── components/
-│   ├── AGENTS.md                # Component-specific conventions
-│   ├── effects/                 # Cursor, gear-adjacent, reveal, and progress effects
-│   └── sections/                # Composed page sections
-├── hooks/
-│   ├── useMagnetic.ts
-│   ├── useTilt.ts
-│   └── useReducedMotion.ts
+│   ├── AGENTS.md                # Component conventions
+│   ├── LidHeader.tsx            # Shared inner-route lid top bar + clock + Dymo nav
+│   ├── MarkdownRenderer.tsx     # Prose + vinyl code plate with copy button
+│   └── Icons.tsx                # 1-stroke inline SVG arrows and check icons
 └── lib/
-    └── blogData.ts              # Typed article index and markdown content
+    ├── blogData.ts              # Published guides & half-peeled draft specs
+    ├── projects.ts              # Repository inventory (PRJ-001..PRJ-009)
+    └── slugify.ts               # Heading slug & TOC extractor
 ```
-
-## Routing
-
-The TabNavigation component exposes four top-level routes:
-`/`, `/about`, `/lab`, and `/contact`.
-
-`/lab/[slug]` calls `blogPosts.find()` for the slug and uses
-`generateStaticParams()` to generate the known article paths at build time.
-
-## Data
-
-- Blog posts are stored as `BlogPost` objects in `src/lib/blogData.ts`.
-- Each post contains `slug`, `title`, `excerpt`, `date`, `tags`, `content`,
-  and `readingTime`.
-- The current full articles are the first two posts; remaining entries use
-  placeholder markdown.
-- Projects are a local array in `src/app/page.tsx`.
-- The raw markdown files under `content/posts/` are source content but are not
-  currently loaded by the App Router data layer.
 
 ## Patterns
 
-1. Use the `@/*` alias for source imports.
-2. Add `'use client'` only to components that use hooks, state, or browser APIs.
-3. Export page metadata from route `page.tsx` files where route metadata applies.
-4. Use CSS Modules for reusable component styles and the existing global CSS
-   variables for palette, spacing, typography, and layout.
-5. Preserve reduced-motion behavior in motion and smooth-scroll components.
+1. Keep `CompFrame` fluid across `1280px–1600px` using CSS container queries (`cqw`) and convert cleanly to a 2-column portrait lid collage at `<= 767px`.
+2. Draft Lab posts (`isDraft: true`) are rendered as interactive half-peeled buttons and never generate dead `/lab/[slug]` routes.
+3. Wrap `useSearchParams()` in `<Suspense>` inside Server Component pages (`src/app/lab/page.tsx`).

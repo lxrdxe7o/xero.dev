@@ -1,12 +1,13 @@
-# xero.dev — ARCHIVAL TECHNICAL BRUTALIST
+# xero.dev — "THE LID" (BRUSHED ALUMINIUM & DIE-CUT VINYL)
 
 ## Context
 
-Project-wide context for the xero.dev personal blog and portfolio. This is a
-Next.js 16 application with a self-described "archival technical brutalist"
-design theme — warm archival tones, grid-like layout, monospace body copy,
-custom cursor, and subtle glitch/ink effects. Content is a mix of blog posts,
-project index, and about/contact pages.
+Project-wide context for the xero.dev personal blog and portfolio built with
+Next.js 16 App Router. The visual system ("The Lid") models xero's brushed
+aluminium laptop lid bombed with die-cut vinyl stickers, embossed Dymo tape
+navigation, laser-engraved `lxrdxe7o.dev` hardware wordmark, half-peeled draft
+tease stickers, dark anodized lid mode with phosphor cat glow, and calm technical
+inventory ledgers & guides underneath.
 
 **Parent context:** (root)
 **Child contexts:** [src/AGENTS.md](./src/AGENTS.md)
@@ -15,64 +16,43 @@ project index, and about/contact pages.
 
 ## Tech Stack
 
-| Layer          | Choice            | Notes                                |
-| -------------- | ----------------- | ------------------------------------ |
-| Framework      | Next.js 16        | App Router (`src/app/`)              |
-| Language       | TypeScript 5.9    | Strict mode, `@/*` → `./src/*`       |
-| UI Runtime     | React 19          | Server & client components           |
-| Animation      | Framer Motion 12  | Page/template transitions and UI motion |
-| Smooth Scroll  | Lenis 1.3         | Smooth wheel scrolling inside `.scroll-area` |
-| Gear Motion    | GSAP 3.15         | Scroll-driven and ambient gear animation |
-| Content        | Markdown (blog)   | MD via react-markdown + rehype/remark|
-| Analytics      | Vercel Analytics + Speed Insights  |                  |
-| Styling        | CSS Modules + JSX `style` | `globals.css` design tokens via CSS vars |
-| Linting        | ESLint 9          | eslint-config-next                   |
+| Layer         | Choice                 | Notes                                              |
+| ------------- | ---------------------- | -------------------------------------------------- |
+| Framework     | Next.js 16             | App Router (`src/app/`)                            |
+| Language      | TypeScript 5.9         | Strict mode, `@/*` → `./src/*`                     |
+| UI Runtime    | React 19               | Server & client components                         |
+| Motion        | Pure CSS & View states | Vinyl peel transitions, rim glint, `view()` reveal |
+| Content       | Markdown (blog)        | `react-markdown` + `remark-gfm` + `rehype-highlight` |
+| Analytics     | Vercel Analytics       | Production-only mount in `layout.tsx`              |
+| Styling       | CSS Modules + OKLCH    | `src/app/globals.css` custom properties only       |
+| Linting       | ESLint 9               | `eslint-config-next`                               |
 
 ---
 
 ## Key Paths
 
-| Path                     | Purpose                                    |
-| ------------------------ | ------------------------------------------ |
-| `src/app/layout.tsx`     | Root layout — fonts, providers, sidebar, nav, analytics |
-| `src/app/page.tsx`       | Home — project grid (FolderCard)           |
-| `src/app/globals.css`    | Design system — CSS vars, reset, themes (light/dark) |
-| `src/app/about/`         | About page — timeline, skills, socials     |
-| `src/app/contact/`       | Contact page                               |
-| `src/app/lab/`           | Blog index and statically generated article routes |
-| `src/lib/blogData.ts`    | All blog post data (frontmatter fields + markdown) |
-| `src/components/`        | Component library (see child AGENTS.md)    |
-| `src/hooks/`             | Custom hooks (magnetic, tilt, reduced motion) |
-| `content/posts/`         | Raw markdown files for blog posts          |
-| `public/images/cats/`    | Pixel cat avatar images                    |
+| Path                     | Purpose                                                  |
+| ------------------------ | -------------------------------------------------------- |
+| `src/app/layout.tsx`     | Root layout — synchronous theme init, analytics          |
+| `src/app/page.tsx`       | Home — Laptop lid hero, Dymo nav, below-fold ledgers     |
+| `src/app/globals.css`    | Design system — `@font-face` WOFF2s, OKLCH light/dark tokens |
+| `src/app/about/`         | About — laptop underside spec chassis & placeholder slots |
+| `src/app/contact/`       | Contact — bumper card, copyable email tape, GitHub       |
+| `src/app/lab/`           | Lab index (`?tag=` filters) & `[slug]` static guides     |
+| `src/lib/blogData.ts`    | Blog posts with `assetId`, `isDraft`, `relatedRepo`      |
+| `src/lib/projects.ts`    | Typed project & cat repo inventory (`PRJ-001`..`PRJ-009`) |
+| `src/components/`        | `LidHeader`, `MarkdownRenderer`, `Icons` (`Lid` chrome, code plate & SVGs) |
+| `public/fonts/`          | Self-hosted `Hubot Sans`, `Martian Mono`, `Hind Siliguri` WOFF2 |
+| `public/assets/plates/`  | Die-cut PNG sticker plates, brushed texture & hinge rim  |
 
 ---
 
 ## Conventions
 
-- **Client components** — any component with interactivity (hooks, event handlers, state) MUST have `'use client'` at the top. Layout and pages without interactivity remain server components.
-- **CSS Modules** — files named `ComponentName.module.css` alongside the component. Inline `<style jsx>` blocks used in page components for page-specific styles.
-- **CSS Variables** — all colors, spacing, fonts, and layout constants are defined as `--var-name` in `globals.css` `:root` / `[data-theme="dark"]`. **Do not hardcode** values; reference the variables.
-- **Dark theme** — toggled via `data-theme="dark"` on `<html>`, persisted in `localStorage('theme')`. Toggle is in `TabNavigation`.
-- **Path alias** — `@/` maps to `./src/`. All imports use this (no relative `../../../`).
-- **Fonts** — Space Mono (mono), Courier Prime (body), Old Standard TT (headers) — loaded via `next/font/google` in `layout.tsx`.
-- **No page suffix** — use `.tsx` extension, directory-based routes (`app/about/page.tsx`).
-
----
-
-## Ownership
-
-- **Chrome / layout** (sidebar, nav, cursor, scroll progress, gears, theme) — Layout layer in `src/app/layout.tsx` + components it imports.
-- **Content** (blog data, page content) — `src/lib/blogData.ts` and `content/posts/`.
-- **Effects** (cursor, ink blot, scroll progress, text scramble, stagger, section dividers) — `src/components/effects/`.
-- **Design system** — `src/app/globals.css` is the single source of truth for visual tokens.
-
----
-
-## Constraints
-
-- `next.config.mjs` is minimal (only `devIndicators: false`). Do not add heavy build plugins without review.
-- CSS Modules co-exist with `<style jsx>` — but never mix both in the same component for the same selector.
-- Custom cursor (`cursor: none`) is desktop-only via `@media (pointer: fine)`. Must not interfere with mobile touch.
-- `prefers-reduced-motion` media query is respected in `globals.css`.
-- Vercel deployment — no edge functions, standard Node.js runtime.
+- **Client components** — only interactive components (`page.tsx`, `LidHeader.tsx`, `LabIndexClient.tsx`, `ArticleToc.tsx`, `ContactClient.tsx`, `MarkdownRenderer.tsx`) use `'use client'`.
+- **CSS Variables** — ALL colors, shadows, and fonts live in `src/app/globals.css` under `:root` / `[data-theme='dark']`. Zero hardcoded color literals in CSS Modules.
+- **Dark theme** — toggled via `data-theme="dark"` on `<html>`, persisted in `localStorage('theme')`, switching the lid to matte obsidian and lighting `sticker-glow`.
+- **Path alias** — `@/` maps to `./src/`.
+- **Self-hosted fonts** — loaded via `@font-face` from `/fonts/*.woff2` (zero external font hosts).
+- **Motion safety** — native document scrolling everywhere and `prefers-reduced-motion` static fallbacks cleanly honored.
+- **Constraints** — `next.config.mjs` keeps only `devIndicators: false`. Vercel Node.js runtime.

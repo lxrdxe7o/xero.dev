@@ -1,61 +1,24 @@
-import { Space_Mono, Old_Standard_TT, Courier_Prime } from 'next/font/google';
+import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
-import Sidebar from '@/components/Sidebar';
-import TabNavigation from '@/components/TabNavigation';
-import BackgroundGears from '@/components/BackgroundGears';
-import SmoothScroll from '@/components/SmoothScroll';
-import ScrollProgressBar from '@/components/effects/ScrollProgressBar';
-import CustomCursor from '@/components/effects/CustomCursor';
 
-const spaceMono = Space_Mono({
-  weight: ['400', '700'],
-  subsets: ['latin'],
-  variable: '--font-space-mono',
-  display: 'swap',
-});
-
-const oldStandard = Old_Standard_TT({
-  weight: ['400', '700'],
-  subsets: ['latin'],
-  variable: '--font-old-standard',
-  display: 'swap',
-});
-
-const courierPrime = Courier_Prime({
-  weight: ['400', '700'],
-  subsets: ['latin'],
-  variable: '--font-courier-prime',
-  display: 'swap',
-});
-
-export const metadata = {
-  title: 'ARCHIVAL // XERO.DEV',
-  description: 'Technical archives and project documentation.',
+export const metadata: Metadata = {
+  title: 'xero.dev — Arch Linux, Hyprland, Neovim & Systems Lab',
+  description:
+    'Sticker-bombed brushed aluminium engineering lid, dotfiles lab guides, and developer tooling by xero.',
 };
+
+const THEME_INIT_SCRIPT = `(function(){try{if(localStorage.getItem('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${spaceMono.variable} ${oldStandard.variable} ${courierPrime.variable}`}
-        suppressHydrationWarning
-      >
-        <SmoothScroll>
-          <CustomCursor />
-          <ScrollProgressBar />
-          <BackgroundGears />
-          <div className="layout-container">
-            <Sidebar />
-            <div className="main-content">
-              <TabNavigation />
-              <div className="scroll-area">
-                <main>{children}</main>
-              </div>
-            </div>
-          </div>
-        </SmoothScroll>
-        <Analytics />
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body suppressHydrationWarning>
+        {children}
+        {process.env.NODE_ENV === 'production' ? <Analytics /> : null}
       </body>
     </html>
   );
