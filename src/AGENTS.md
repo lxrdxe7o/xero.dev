@@ -3,74 +3,63 @@
 ## Context
 
 Source-specific context for the Next.js App Router application. This directory
-contains all application code: pages, components, hooks, utilities, and
-global styles.
+contains routes, components, hooks, utilities, and global styles.
 
 **Parent context:** [AGENTS.md](../AGENTS.md)
-**Child contexts:** [components/AGENTS.md](./components/AGENTS.md)
-
----
+**Child context:** [components/AGENTS.md](./components/AGENTS.md)
 
 ## Module Layout
 
-```
+```text
 src/
-├── app/                  # App Router pages & layout
-│   ├── globals.css       # Design system (CSS custom properties, themes, reset)
-│   ├── layout.tsx        # Root layout — fonts, providers, chrome components
-│   ├── template.tsx      # Page transition template
-│   ├── loading.tsx       # Loading state (Suspense fallback)
-│   ├── not-found.tsx     # 404 page
-│   ├── page.tsx          # Home route (/)
-│   ├── about/page.tsx    # About page (/about)
-│   ├── contact/page.tsx  # Contact page (/contact)
-│   └── lab/page.tsx      # Blog index (/lab)
-├── components/           # Component library (see child AGENTS.md)
-├── hooks/                # Custom React hooks
-│   ├── useMagnetic.ts    # Magnetic mouse-follow effect
-│   └── useTilt.ts        # 3D tilt effect on hover
+├── app/
+│   ├── globals.css              # Design tokens and shared styles
+│   ├── layout.tsx               # Root layout, fonts, chrome, analytics
+│   ├── template.tsx             # Page transition wrapper
+│   ├── loading.tsx              # Loading state
+│   ├── not-found.tsx            # 404 state
+│   ├── page.tsx                 # Project index (/)
+│   ├── about/page.tsx           # About page (/about)
+│   ├── contact/page.tsx         # Contact page (/contact)
+│   └── lab/
+│       ├── page.tsx             # Blog index (/lab)
+│       └── [slug]/page.tsx      # Generated article route (/lab/[slug])
+├── components/
+│   ├── AGENTS.md                # Component-specific conventions
+│   ├── effects/                 # Cursor, gear-adjacent, reveal, and progress effects
+│   └── sections/                # Composed page sections
+├── hooks/
+│   ├── useMagnetic.ts
+│   ├── useTilt.ts
+│   └── useReducedMotion.ts
 └── lib/
-    └── blogData.ts       # Blog post data store (typed, static)
+    └── blogData.ts              # Typed article index and markdown content
 ```
-
----
 
 ## Routing
 
-All routes are directory-based under `app/`. The **TabNavigation** component in
-the chrome layer handles client-side navigation between the four top-level
-tabs: PROJECTS (/), ABOUT (/about), LAB (/lab), CONTACT (/contact).
+The TabNavigation component exposes four top-level routes:
+`/`, `/about`, `/lab`, and `/contact`.
 
----
+`/lab/[slug]` calls `blogPosts.find()` for the slug and uses
+`generateStaticParams()` to generate the known article paths at build time.
 
-## Data Layer
+## Data
 
-- **Blog posts** — all content lives in `src/lib/blogData.ts` as a typed array
-  of `BlogPost` objects. Each post has `slug`, `title`, `excerpt`, `date`,
-  `tags`, `content` (markdown string), and `readingTime`. The `Lab` page reads
-  this at build time (server component) and renders via `BlogCard`.
-- **Projects** — hardcoded inline in `src/app/page.tsx`. Each project has
-  `name`, `description`, and `link`. They render through `FolderCard`.
-
----
+- Blog posts are stored as `BlogPost` objects in `src/lib/blogData.ts`.
+- Each post contains `slug`, `title`, `excerpt`, `date`, `tags`, `content`,
+  and `readingTime`.
+- The current full articles are the first two posts; remaining entries use
+  placeholder markdown.
+- Projects are a local array in `src/app/page.tsx`.
+- The raw markdown files under `content/posts/` are source content but are not
+  currently loaded by the App Router data layer.
 
 ## Patterns
 
-1. **Page-level metadata** — each route directory's `page.tsx` exports a
-   `metadata` object for `<head>`.
-2. **CSS Modules** — co-located `.module.css` files for component styles.
-   Page-specific overrides use `<style jsx>` blocks.
-3. **Hook usage** — Framer Motion hooks (`useMotionValue`, `useSpring`) are
-   extracted into `src/hooks/` for reuse.
-4. **Client boundary** — `'use client'` directive only where interactivity is
-   needed (event handlers, state, context, useEffect).
-
-## Ownership
-
-| Area              | Responsible Profile |
-| ----------------- | ------------------- |
-| Pages & Layout    | Full-stack / Next.js |
-| Components        | UI / React          |
-| Hooks             | Creative Dev / Framer Motion |
-| Data & Content    | Content / Typed data |
-| Design System     | Design / CSS        |
+1. Use the `@/*` alias for source imports.
+2. Add `'use client'` only to components that use hooks, state, or browser APIs.
+3. Export page metadata from route `page.tsx` files where route metadata applies.
+4. Use CSS Modules for reusable component styles and the existing global CSS
+   variables for palette, spacing, typography, and layout.
+5. Preserve reduced-motion behavior in motion and smooth-scroll components.

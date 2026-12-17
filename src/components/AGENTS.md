@@ -2,90 +2,70 @@
 
 ## Context
 
-Component-specific context for the xero.dev UI component library. All
-components follow a technical/archival aesthetic with brutalist grid layouts,
-monospace typography, and subtle mouse-driven effects (magnetic, tilt).
+Shared UI components for the archival technical-brutalist interface.
 
 **Parent context:** [AGENTS.md](../AGENTS.md)
 
----
-
 ## Component Inventory
 
-### Chrome / Layout
+### Chrome and Layout
 
-| Component        | File                 | Purpose                                      |
-| ---------------- | -------------------- | -------------------------------------------- |
-| `Sidebar`        | `Sidebar.tsx`        | Navigation sidebar, branded header           |
-| `TabNavigation`  | `TabNavigation.tsx`  | Top tab bar (01-04 tabs) + theme toggle      |
-| `Header`         | `Header.tsx`         | Page-level header / breadcrumb               |
-| `Footer`         | `Footer.tsx`         | Site footer                                  |
+| Component | File | Purpose |
+| --- | --- | --- |
+| `Sidebar` | `Sidebar.tsx` | Desktop/mobile technical-stat panel |
+| `TabNavigation` | `TabNavigation.tsx` | Route tabs and persisted theme toggle |
+| `BackgroundGears` | `BackgroundGears.tsx` | GSAP-driven decorative gear system |
+| `SmoothScroll` | `SmoothScroll.tsx` | Lenis wrapper for `.scroll-area` |
 
-### Content Displays
+### Content and Controls
 
-| Component              | File                      | Purpose                            |
-| ---------------------- | ------------------------- | ---------------------------------- |
-| `BlogCard`             | `BlogCard.tsx`            | Blog post card (grid item)         |
-| `FolderCard`           | `FolderCard.tsx`          | Project folder card (home page)   |
-| `Folder`               | `Folder.tsx`              | Collapsible folder container       |
-| `Stamp`                | `Stamp.tsx`               | Red stamp overlay (approved/etc.)  |
-| `MarkdownRenderer`     | `MarkdownRenderer.tsx`    | MD → React with code highlighting  |
-| `TechBadge`            | `TechBadge.tsx`           | Small tech stack label             |
-| `HeroSection`          | `HeroSection.tsx`         | Hero section block                 |
-| `Typewriter`           | `Typewriter.tsx`          | Typewriter animation text          |
-| `NewsTicker`           | `NewsTicker.tsx`          | Scrolling news ticker bar          |
+| Component | File | Purpose |
+| --- | --- | --- |
+| `BlogCard` | `BlogCard.tsx` | Lab post card |
+| `FolderCard` | `FolderCard.tsx` | Project index card |
+| `Folder` | `Folder.tsx` | Folder-style content container |
+| `Stamp` | `Stamp.tsx` | Archival stamp label |
+| `MarkdownRenderer` | `MarkdownRenderer.tsx` | Markdown-to-React rendering |
 
-### Effects (src/components/effects/)
+### Effects
 
-| Component          | File                       | Purpose                                  |
-| ------------------ | -------------------------- | ---------------------------------------- |
-| `CustomCursor`     | `effects/CustomCursor.tsx` | Animated cursor follower (rAF)           |
-| `ScrollProgressBar`| `effects/ScrollProgressBar.tsx` | Top reading progress bar               |
-| `InkBlot`          | `effects/InkBlot.tsx`      | Decorative ink splatter background       |
-| `TextScramble`     | `effects/TextScramble.tsx` | Scramble-reveal text animation           |
-| `StaggeredGrid`    | `effects/StaggeredGrid.tsx`| Staggered child reveal animation         |
-| `SectionDivider`   | `effects/SectionDivider.tsx`| Section separator (stamp or line)       |
-| `RedactedText`     | `effects/RedactedText.tsx` | Redacted / censored text effect          |
+| Component | File | Purpose |
+| --- | --- | --- |
+| `CustomCursor` | `effects/CustomCursor.tsx` | Desktop cursor follower |
+| `ScrollProgressBar` | `effects/ScrollProgressBar.tsx` | Reading progress indicator |
+| `InkBlot` | `effects/InkBlot.tsx` | Decorative ink effect |
+| `TextScramble` | `effects/TextScramble.tsx` | Mount-triggered scramble reveal |
+| `StaggeredGrid` | `effects/StaggeredGrid.tsx` | Staggered child reveal |
+| `SectionDivider` | `effects/SectionDivider.tsx` | Stamp or line section separator |
 
-### Sections (src/components/sections/)
+### Sections
 
-| Component      | File                     | Purpose                           |
-| -------------- | ------------------------ | --------------------------------- |
-| `DocumentReel` | `sections/DocumentReel.tsx`| Blog-post documentary reel       |
+| Component | File | Purpose |
+| --- | --- | --- |
+| `DocumentReel` | `sections/DocumentReel.tsx` | Home-page evidence/document reel |
 
-### Providers (src/components/providers/)
+## Hooks
 
-| Component           | File                           | Purpose                   |
-| ------------------- | ------------------------------ | ------------------------- |
-| `AnimationProvider` | `providers/AnimationProvider.tsx` | Framer Motion LazyMotion wrapper |
-
----
+| Hook | File | Purpose |
+| --- | --- | --- |
+| `useMagnetic` | `../hooks/useMagnetic.ts` | Magnetic pointer-following transform |
+| `useTilt` | `../hooks/useTilt.ts` | 3D pointer tilt transform |
+| `useReducedMotion` | `../hooks/useReducedMotion.ts` | Match `prefers-reduced-motion` |
 
 ## Patterns
 
-1. **CSS Module per component** — every component with visuals has a
-   co-located `ComponentName.module.css`. Styles reference `var(--...)` CSS
-   custom properties from `globals.css`.
-2. **Framer Motion hooks** — `useMagnetic`/`useTilt` are extracted to
-   `src/hooks/`. Components apply motion via spring-based `useSpring`.
-3. **Ink / paper palette** — colors reference `--ink`, `--paper`, `--ink-dim`,
-   `--paper-grain`, `--accent-red`, `--accent-blue`. Never hardcode hex.
-4. **Component interface** — props are typed with inline `interface` or `type`,
-   exported when shared. Use `React.FC<Props>` or direct function signature.
-5. **No barrel exports** — each component is a default export from its own
-   file. Import with `@/components/ComponentName`.
-
----
+1. Use a co-located CSS Module for reusable component visuals.
+2. Reference `globals.css` custom properties for palette, spacing, and typography.
+3. Keep browser and animation logic in components with `'use client'`.
+4. Use direct imports with `@/components/...`; do not maintain barrel exports.
+5. Use semantic props and typed interfaces for shared components.
+6. Protect motion-heavy components with `useReducedMotion` where applicable.
 
 ## Constraints
 
-- All interactive components (event handlers, hooks, state) require
-  `'use client'` directive. Pure presentational components can be server
-  components.
-- Custom cursor uses `requestAnimationFrame` (not Framer Motion) — the Framer
-  Motion version was replaced in commit `11359cb`.
-- `AnimationProvider` wraps `LazyMotion` with `domAnimation` — do not add
-  `m`-prefixed variants without ensuring the feature bundle is loaded.
-- `.module.css` files **must not** be imported in server components that pass
-  class names to client children (class name mismatch on SSR). Apply via
-  client component boundary or inline styles.
+- The custom cursor is desktop-only and must not interfere with touch devices.
+- Lenis should wrap the `.scroll-area` element, not the document viewport.
+- Background gears listen to `.scroll-area` scroll and resize events.
+- Theme state is persisted in `localStorage('theme')` and applied through
+  `data-theme` on `<html>`.
+- Keep visual colors and dimensions tied to CSS custom properties.

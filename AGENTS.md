@@ -20,8 +20,9 @@ project index, and about/contact pages.
 | Framework      | Next.js 16        | App Router (`src/app/`)              |
 | Language       | TypeScript 5.9    | Strict mode, `@/*` → `./src/*`       |
 | UI Runtime     | React 19          | Server & client components           |
-| Animation      | Framer Motion 12  | Hooks (useMotionValue, useSpring)    |
-| Smooth Scroll  | Lenis 1.3         | Scrolling library                    |
+| Animation      | Framer Motion 12  | Page/template transitions and UI motion |
+| Smooth Scroll  | Lenis 1.3         | Smooth wheel scrolling inside `.scroll-area` |
+| Gear Motion    | GSAP 3.15         | Scroll-driven and ambient gear animation |
 | Content        | Markdown (blog)   | MD via react-markdown + rehype/remark|
 | Analytics      | Vercel Analytics + Speed Insights  |                  |
 | Styling        | CSS Modules + JSX `style` | `globals.css` design tokens via CSS vars |
@@ -38,10 +39,10 @@ project index, and about/contact pages.
 | `src/app/globals.css`    | Design system — CSS vars, reset, themes (light/dark) |
 | `src/app/about/`         | About page — timeline, skills, socials     |
 | `src/app/contact/`       | Contact page                               |
-| `src/app/lab/`           | Blog index — tag filter, BlogCard grid     |
+| `src/app/lab/`           | Blog index and statically generated article routes |
 | `src/lib/blogData.ts`    | All blog post data (frontmatter fields + markdown) |
 | `src/components/`        | Component library (see child AGENTS.md)    |
-| `src/hooks/`             | Custom React hooks (useMagnetic, useTilt)  |
+| `src/hooks/`             | Custom hooks (magnetic, tilt, reduced motion) |
 | `content/posts/`         | Raw markdown files for blog posts          |
 | `public/images/cats/`    | Pixel cat avatar images                    |
 
@@ -61,7 +62,7 @@ project index, and about/contact pages.
 
 ## Ownership
 
-- **Chrome / layout** (sidebar, nav, footer, cursor, scrollbar, theme) — Layout layer in `src/app/layout.tsx` + components it imports.
+- **Chrome / layout** (sidebar, nav, cursor, scroll progress, gears, theme) — Layout layer in `src/app/layout.tsx` + components it imports.
 - **Content** (blog data, page content) — `src/lib/blogData.ts` and `content/posts/`.
 - **Effects** (cursor, ink blot, scroll progress, text scramble, stagger, section dividers) — `src/components/effects/`.
 - **Design system** — `src/app/globals.css` is the single source of truth for visual tokens.
