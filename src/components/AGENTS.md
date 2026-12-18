@@ -10,7 +10,8 @@ Shared components for inner routes and rich article rendering in "The Lid" visua
 
 | Component | File | Purpose |
 | --- | --- | --- |
-| `LidHeader` | `LidHeader.tsx` | Inner-route brushed aluminium band, `lxrdxe7o.dev` logo, live Dhaka BST clock, Dymo tape nav & dark toggle |
+| `LidHeader` | `LidHeader.tsx` | Inner-route warm ivory/espresso lid band, `lxrdxe7o.dev` logo, live Dhaka BST clock, Dymo tape nav & theme toggle |
+| `DymoButton` | `DymoButton.tsx` | Hand-cut PVC Dymo tape button with embossed glyph relief, feed-roller crimps, peel-tab lift, and mechanical toggle reel |
 | `MarkdownRenderer` | `MarkdownRenderer.tsx` | Markdown prose (`Hubot Sans` display/headings with IDs) and vinyl-black code plates with Dymo `COPY` button |
 | `Icons` | `Icons.tsx` | Consistent 1-stroke SVG arrow and checkmark icons (`ArrowRightIcon`, `ArrowLeftIcon`, `ArrowUpRightIcon`, `CheckIcon`) |
 

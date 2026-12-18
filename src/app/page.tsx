@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import DymoButton from '@/components/DymoButton';
 import { ArrowRightIcon, ArrowUpRightIcon } from '@/components/Icons';
 import { projects } from '@/lib/projects';
 import { getPublishedPosts, getDraftPosts } from '@/lib/blogData';
@@ -80,35 +81,51 @@ export default function HomePage() {
         {/* Dymo Embossed Tape Navigation */}
         <nav className={styles.topNav} aria-label="Primary navigation">
           <div className={`${styles.navSlot} ${styles.rNavProjects}`} data-region="nav-projects">
-            <a href="#projects" className={styles.dymoTape}>
-              PROJECTS
-            </a>
+            <DymoButton
+              label="PROJECTS"
+              href="#projects"
+              size="hero"
+              cutVariant="a"
+              staggerIndex={0}
+            />
           </div>
           <div className={`${styles.navSlot} ${styles.rNavLab}`} data-region="nav-lab">
-            <Link href="/lab" className={styles.dymoTape}>
-              LAB
-            </Link>
+            <DymoButton
+              label="LAB"
+              href="/lab"
+              size="hero"
+              cutVariant="b"
+              staggerIndex={1}
+            />
           </div>
           <div className={`${styles.navSlot} ${styles.rNavAbout}`} data-region="nav-about">
-            <Link href="/about" className={styles.dymoTape}>
-              ABOUT
-            </Link>
+            <DymoButton
+              label="ABOUT"
+              href="/about"
+              size="hero"
+              cutVariant="c"
+              staggerIndex={2}
+            />
           </div>
           <div className={`${styles.navSlot} ${styles.rNavContact}`} data-region="nav-contact">
-            <Link href="/contact" className={styles.dymoTape}>
-              CONTACT
-            </Link>
+            <DymoButton
+              label="CONTACT"
+              href="/contact"
+              size="hero"
+              cutVariant="d"
+              staggerIndex={3}
+            />
           </div>
           <div className={`${styles.navSlot} ${styles.rNavThemeDark}`} data-region="nav-theme-dark">
-            <button
-              type="button"
+            <DymoButton
+              variant="red"
+              size="hero"
+              cutVariant="e"
+              staggerIndex={4}
+              toggleConfig={{ isDark }}
               onClick={handleToggleTheme}
-              className={`${styles.dymoTape} ${styles.dymoRed}`}
-              aria-pressed={isDark}
-              aria-label="Toggle dark anodized lid theme"
-            >
-              {isDark ? 'LIGHT' : 'DARK'}
-            </button>
+              ariaLabel="Toggle dark anodized lid theme"
+            />
           </div>
         </nav>
 

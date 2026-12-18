@@ -95,47 +95,24 @@
   gap: 10px;
 }
 
-.dymo {
+.navSlot {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 36px;
-  padding: 6px 12px;
-  border-radius: 2px;
-  border-top: 1px solid var(--dymo-edge-top);
-  border-bottom: 1px solid var(--dymo-edge-bottom);
-  background: linear-gradient(172deg, var(--dymo-black-top) 0%, var(--dymo-black) 52%, var(--dymo-shade) 100%);
-  color: var(--dymo-ink);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.85rem;
-  line-height: 1;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  box-shadow: var(--shadow-dymo);
-  transition: transform var(--t-snap) var(--ease-peel), filter var(--t-snap) ease;
 }
 
-.dymo:nth-child(odd) {
+.navSlot:nth-child(odd) {
   transform: rotate(-1.4deg);
 }
 
-.dymo:nth-child(even) {
+.navSlot:nth-child(even) {
   transform: rotate(1.3deg);
 }
 
-.dymo:hover {
-  transform: translateY(-2px) rotate(0deg);
-  filter: brightness(1.08);
-}
-
-.dymoActive {
-  outline: 2px solid var(--vinyl-orange);
-  outline-offset: 2px;
-}
-
-.dymoRed {
-  background: linear-gradient(172deg, var(--dymo-red-top) 0%, var(--dymo-red) 55%, var(--dymo-red-shade) 100%);
+.navSlot:hover,
+.navSlot:focus-within {
+  z-index: 5;
 }
 
 .hingeRim {
@@ -165,9 +142,11 @@
     gap: 8px;
   }
 
-  .dymo {
-    min-height: 44px;
-    padding: 8px 11px;
-    font-size: 0.8rem;
+  .navSlot {
+    flex: 1 1 auto;
+  }
+
+  .navSlot > * {
+    width: 100%;
   }
 }

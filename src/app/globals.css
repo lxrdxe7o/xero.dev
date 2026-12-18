@@ -76,9 +76,32 @@
   /* Dymo Embossed Tape Controls */
   --dymo-black: oklch(0.245 0.008 70);
   --dymo-black-top: oklch(0.285 0.009 70);
+  --dymo-black-sheen: oklch(0.37 0.011 72);
+  --dymo-black-trough: oklch(0.165 0.008 68);
+  --dymo-black-lip: oklch(0.11 0.007 68);
   --dymo-red: oklch(0.525 0.175 27);
   --dymo-red-top: oklch(0.575 0.17 27);
+  --dymo-red-sheen: oklch(0.665 0.165 29);
+  --dymo-red-trough: oklch(0.385 0.168 25);
+  --dymo-red-lip: oklch(0.275 0.13 24);
   --dymo-ink: oklch(0.925 0.016 85);
+  --dymo-specular-glint: oklch(0.99 0.01 86 / 0.24);
+  --dymo-specular-sharp: oklch(0.99 0.01 86 / 0.36);
+  --dymo-score-dark: oklch(0.06 0.006 68 / 0.65);
+  --dymo-score-light: oklch(0.98 0.01 86 / 0.22);
+  --dymo-crimp-dark: oklch(0.06 0.006 68 / 0.54);
+  --dymo-crimp-light: oklch(0.98 0.01 86 / 0.15);
+  --dymo-peel-under: oklch(0.84 0.03 82 / 0.9);
+  --dymo-peel-edge: oklch(0.99 0.01 86 / 0.3);
+  --dymo-emboss-top: oklch(1 0.008 88 / 0.72);
+  --dymo-emboss-bottom: oklch(0.05 0.008 68 / 0.9);
+  --dymo-emboss-halo: oklch(0.07 0.008 68 / 0.45);
+  --dymo-red-emboss-bottom: oklch(0.2 0.11 24 / 0.9);
+  --dymo-red-emboss-halo: oklch(0.24 0.12 25 / 0.44);
+  --dymo-pip-well: oklch(0.21 0.09 24 / 0.9);
+  --dymo-pip-ring: oklch(0.97 0.015 84 / 0.36);
+  --dymo-pip-off: oklch(0.32 0.115 25);
+  --dymo-pip-on: oklch(0.955 0.022 86);
 
   /* Six Die-Cut Vinyl Accents */
   --vinyl-orange: oklch(0.662 0.186 42);
@@ -99,6 +122,15 @@
   --shadow-dymo:
     0 1px 2px oklch(0.14 0.012 65 / 0.22),
     inset 0 1px 0 oklch(1 0.006 90 / 0.14);
+  --shadow-dymo-rest:
+    0 1px 1px oklch(0.12 0.012 65 / 0.4),
+    0 3px 6px oklch(0.12 0.012 65 / 0.24);
+  --shadow-dymo-lift:
+    0 3px 4px oklch(0.12 0.012 65 / 0.28),
+    0 9px 16px oklch(0.12 0.012 65 / 0.28);
+  --shadow-dymo-press:
+    0 0.5px 1px oklch(0.12 0.012 65 / 0.45),
+    0 1px 2px oklch(0.12 0.012 65 / 0.22);
 
   /* Dark-mode easter egg state */
   --glow-active: 0;
@@ -173,6 +205,24 @@
   --glint-accent: oklch(0.855 0.218 136 / 0.38);
   --glint-rail: oklch(0.855 0.218 136 / 0.24);
   --lid-engraved-top: oklch(0.12 0.008 66 / 0.65);
+
+  --dymo-black: oklch(0.155 0.007 68);
+  --dymo-black-top: oklch(0.235 0.009 70);
+  --dymo-black-sheen: oklch(0.325 0.011 72);
+  --dymo-shade: oklch(0.12 0.006 66);
+  --dymo-black-trough: oklch(0.095 0.006 66);
+  --dymo-black-lip: oklch(0.06 0.005 66);
+  --dymo-edge-top: oklch(0.96 0.01 86 / 0.28);
+  --dymo-peel-under: oklch(0.4 0.018 70 / 0.78);
+  --shadow-dymo-rest:
+    0 1px 2px oklch(0.04 0.005 65 / 0.65),
+    0 4px 8px oklch(0.04 0.005 65 / 0.42);
+  --shadow-dymo-lift:
+    0 4px 6px oklch(0.04 0.005 65 / 0.55),
+    0 11px 20px oklch(0.04 0.005 65 / 0.52);
+  --shadow-dymo-press:
+    0 0.5px 1px oklch(0.04 0.005 65 / 0.7),
+    0 1px 2px oklch(0.04 0.005 65 / 0.45);
 }
 
 /* Base Reset */
