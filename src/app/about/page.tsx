@@ -50,13 +50,13 @@ export default function AboutPage() {
             </div>
 
             <div className={styles.bioCol}>
-              <h1 className={styles.title}>hey, i&apos;m Ishrak.</h1>
+              <h1 className={styles.title}>Hey, I&apos;m Ishrak.</h1>
               <p className={styles.bioText}>
-                i&apos;m Ishraful Haque, an avid Linux enthusiast in Dhaka. i
-                build tools around the systems i use: Hachi and nullwave-cli
-                are Rust terminal apps, xero-shell is a pure-QML desktop shell
-                for Hyprland, and KrakenVim is my Neovim setup. this site
-                collects the setup notes and field guides behind that work.
+                I&apos;m Ishraful Haque, an avid Linux enthusiast from Dhaka. I
+                build tools around the systems I use: Hachi and nullwave-cli are
+                Rust terminal apps, xero-shell is a pure-QML desktop shell for
+                Hyprland, and KrakenVim is my Neovim setup. this site collects
+                the setup notes and field guides behind that work.
               </p>
               <div className={styles.linksRow}>
                 <a
@@ -103,7 +103,7 @@ export default function AboutPage() {
           >
             <div className={styles.regHeader}>
               <span>SYS // REGULATORY COMPLIANCE PLATE</span>
-              <span>CERT: LXRDXE7O.DEV // BTW</span>
+              <span>CERT: LXRDXE7O.DEV // </span>
             </div>
             <div className={styles.regGrid}>
               {REGULATED_SPECS.map((spec) => (
@@ -157,7 +157,8 @@ export default function AboutPage() {
             </p>
             <ul className={styles.slotList}>
               <li className={styles.slotListItem}>
-                2026 — Published xero.dev dotfiles, KrakenVim guides &amp; the KrakenVim Press docs
+                2026 — Published xero.dev dotfiles, KrakenVim guides &amp; the
+                KrakenVim Press docs
               </li>
               <li className={styles.slotListItem}>
                 YEAR // ROLE — placeholder entry, update later
