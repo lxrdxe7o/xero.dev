@@ -1,36 +1,12 @@
-import React from 'react';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from '@/components/Icons';
 import LidHeader from '@/components/LidHeader';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
-import { blogPosts, getPublishedPosts } from '@/lib/blogData';
+import { getPublishedPosts, type BlogPost } from '@/lib/blogData';
 import { extractHeadings } from '@/lib/slugify';
 import ArticleToc from './ArticleToc';
 import styles from './page.module.css';
 
-export function generateStaticParams() {
-  return getPublishedPosts().map((post) => ({
-    slug: post.slug,
-  }));
-}
-
-interface BlogPostParams {
-  slug: string;
-}
-
-export default async function BlogPostPage({
-  params,
-}: {
-  params: Promise<BlogPostParams>;
-}) {
-  const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug && !p.isDraft);
-
-  if (!post) {
-    notFound();
-  }
-
+export default function BlogPostPage({ post }: { post: BlogPost }) {
   const published = getPublishedPosts();
   const currentIndex = published.findIndex((p) => p.slug === post.slug);
   const nextPost = published[(currentIndex + 1) % published.length];
@@ -38,7 +14,7 @@ export default async function BlogPostPage({
 
   return (
     <div className={styles.page}>
-      <LidHeader sectionTag={`${post.assetId} // GUIDE`} />
+      <LidHeader sectionTag={`${post.assetId} // GUIDE`} pathname={`/lab/${post.slug}`} />
 
       <main className={styles.wrapper}>
         <header className={styles.titlePlate}>
@@ -53,9 +29,9 @@ export default async function BlogPostPage({
             <p className={styles.excerpt}>{post.excerpt}</p>
             <div className={styles.tagRow}>
               {post.tags.map((tag) => (
-                <Link key={tag} href={`/lab?tag=${tag}`} className={styles.tag}>
+                <a key={tag} href={`/lab?tag=${tag}`} className={styles.tag}>
                   #{tag}
-                </Link>
+                </a>
               ))}
             </div>
           </div>
@@ -72,7 +48,7 @@ export default async function BlogPostPage({
         <section className={styles.onwardSection} aria-label="Continue reading">
           <div className={styles.onwardGrid}>
             {nextPost && nextPost.slug !== post.slug ? (
-              <Link href={`/lab/${nextPost.slug}`} className={styles.onwardCard}>
+              <a href={`/lab/${nextPost.slug}`} className={styles.onwardCard}>
                 <div className={styles.onwardCardBody}>
                   <span className={styles.onwardLabel}>NEXT GUIDE · {nextPost.assetId}</span>
                   <h2 className={styles.onwardTitle}>{nextPost.title}</h2>
@@ -80,7 +56,7 @@ export default async function BlogPostPage({
                     {nextPost.readingTime} min read <ArrowRightIcon size={12} />
                   </p>
                 </div>
-              </Link>
+              </a>
             ) : null}
 
             {post.relatedRepo ? (
@@ -108,9 +84,9 @@ export default async function BlogPostPage({
             ) : null}
           </div>
 
-          <Link href="/lab" className={styles.backDymo}>
+          <a href="/lab" className={styles.backDymo}>
             <ArrowLeftIcon size={12} /> BACK TO LAB
-          </Link>
+          </a>
         </section>
       </main>
     </div>

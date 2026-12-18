@@ -1,0 +1,11 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ContactPage from '../app/contact/page';
+
+const title = 'Contact // xero.dev';
+const description = 'Say hi to xero via email or GitHub.';
+---
+
+<SiteLayout title={title} description={description}>
+  <ContactPage client:load />
+</SiteLayout>

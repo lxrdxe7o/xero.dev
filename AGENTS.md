@@ -3,7 +3,7 @@
 ## Context
 
 Project-wide context for the xero.dev personal blog and portfolio built with
-Next.js 16 App Router. The visual system ("The Lid") models xero's warm ivory
+Astro and React 19. The visual system ("The Lid") models xero's warm ivory
 enamel laptop lid bombed with die-cut vinyl stickers, embossed Dymo tape
 navigation, laser-engraved `lxrdxe7o.dev` hardware wordmark, half-peeled draft
 tease stickers, and a matte espresso lid mode with phosphor cat glow, over calm
@@ -18,12 +18,12 @@ technical inventory ledgers and reading paper underneath.
 
 | Layer         | Choice                 | Notes                                                              |
 | ------------- | ---------------------- | ------------------------------------------------------------------ |
-| Framework     | Next.js 16             | App Router (`src/app/`)                                            |
+| Framework     | Astro 7 + React 19     | Static pages in `src/pages/`; hydrated React UI                   |
 | Language      | TypeScript 5.9         | Strict mode, `@/*` → `./src/*`                                     |
 | UI Runtime    | React 19               | Server & client components                                         |
 | Motion        | Pure CSS & View states | Vinyl peel, hinge rim glint, `animation-timeline: view()` reveal; reduced-motion fallbacks |
 | Content       | Markdown               | Active data in `src/lib/blogData.ts`; `react-markdown` + `remark-gfm` + `rehype-highlight` + `rehype-raw` |
-| Analytics     | Vercel Analytics       | Production-only `<Analytics />` mount in `layout.tsx`              |
+| Analytics     | Vercel Analytics       | Production-only Astro component in `src/layouts/SiteLayout.astro`  |
 | Styling       | CSS Modules + OKLCH    | `src/app/globals.css` custom properties only                       |
 | Linting       | ESLint 9               | `eslint-config-next`                                               |
 | Fonts         | Self-hosted WOFF2      | `Hubot Sans`, `Martian Mono`, `Hind Siliguri` in `public/fonts/`   |
@@ -34,8 +34,9 @@ technical inventory ledgers and reading paper underneath.
 
 | Path                     | Purpose                                                                 |
 | ------------------------ | ----------------------------------------------------------------------- |
-| `src/app/layout.tsx`     | Root layout — synchronous theme init, metadata, production analytics    |
-| `src/app/page.tsx`       | Home — warm ivory lid hero, Dymo nav, below-fold inventory ledgers      |
+| `src/layouts/SiteLayout.astro` | HTML shell — synchronous theme init, metadata, production analytics |
+| `src/pages/`             | Astro file-based routes and static published Lab guide generation       |
+| `src/app/page.tsx`       | Home React view — warm ivory lid hero, Dymo nav, inventory ledgers      |
 | `src/app/globals.css`    | Design system — `@font-face` WOFF2s, warm ivory/espresso OKLCH tokens, reset |
 | `src/app/about/`         | About — laptop underside spec chassis & placeholder Skills/Timeline slots |
 | `src/app/contact/`       | Contact — bumper card, copyable email tape, GitHub                      |
@@ -55,14 +56,14 @@ technical inventory ledgers and reading paper underneath.
 
 ## Conventions
 
-- **Client components** — only interactive components (`page.tsx`, `LidHeader.tsx`, `DymoButton.tsx`, `LabIndexClient.tsx`, `ArticleToc.tsx`, `ContactClient.tsx`, `MarkdownRenderer.tsx`) use `'use client'`.
+- **React islands** — Astro route files render the existing React pages with `client:load`, preserving their interactive controls and SSR markup.
 - **CSS Variables** — ALL colors, shadows, and fonts live in `src/app/globals.css` under `:root` / `[data-theme='dark']`. Zero hardcoded color literals in CSS Modules.
 - **Theme** — light default is warm ivory enamel (`--lid-aluminium: oklch(0.885 0.026 84)`); dark toggles `data-theme="dark"` on `<html>`, persists in `localStorage('theme')`, switches the lid to matte espresso (`oklch(0.24 0.012 66)`), and lights the single phosphor cat glow (`--glow-active: 1`). `useLidTheme` stays in sync via `storage` and the `xero-theme-change` event.
 - **Path alias** — `@/` maps to `./src/`.
 - **Self-hosted fonts** — loaded via `@font-face` from `/fonts/*.woff2` (zero external font hosts).
 - **Motion safety** — native document scrolling everywhere; CSS-only motion; `prefers-reduced-motion` static fallbacks honored. No GSAP, Lenis, Framer Motion, custom cursor, or scroll hijacking.
 - **Draft content** — `isDraft: true` Lab entries render as interactive half-peeled buttons (`aria-expanded`, `data-peeled`) and never generate routes. Active content is in `src/lib/blogData.ts`; `content/posts/` is legacy/out-of-sync reference only.
-- **Constraints** — `next.config.mjs` keeps only `devIndicators: false`. Vercel Node.js runtime.
+- **Deployment** — Astro's static output targets Vercel; published guides are generated from `getPublishedPosts()`, and the custom `404.astro` route provides the missing-sticker page.
 
 ---
 

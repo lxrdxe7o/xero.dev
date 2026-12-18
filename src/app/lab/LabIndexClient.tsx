@@ -1,8 +1,6 @@
 'use client';
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { ArrowRightIcon } from '@/components/Icons';
 import type { BlogPost } from '@/lib/blogData';
 import styles from './page.module.css';
@@ -12,10 +10,18 @@ interface LabIndexClientProps {
 }
 
 export default function LabIndexClient({ posts }: LabIndexClientProps) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const activeTag = searchParams.get('tag') || 'all';
+  const [activeTag, setActiveTag] = useState('all');
   const [peeledSlugs, setPeeledSlugs] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    const updateTagFromLocation = () => {
+      setActiveTag(new URLSearchParams(window.location.search).get('tag') || 'all');
+    };
+
+    updateTagFromLocation();
+    window.addEventListener('popstate', updateTagFromLocation);
+    return () => window.removeEventListener('popstate', updateTagFromLocation);
+  }, []);
 
   const allTags = Array.from(new Set(posts.flatMap((post) => post.tags))).sort();
 
@@ -25,14 +31,16 @@ export default function LabIndexClient({ posts }: LabIndexClientProps) {
       : posts.filter((post) => post.tags.includes(activeTag));
 
   const setTagFilter = (tag: string) => {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(window.location.search);
     if (tag === 'all') {
       params.delete('tag');
     } else {
       params.set('tag', tag);
     }
     const qs = params.toString();
-    router.replace(qs ? `/lab?${qs}` : '/lab', { scroll: false });
+    const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+    window.history.replaceState(window.history.state, '', nextUrl);
+    setActiveTag(tag);
   };
 
   const toggleDraft = (slug: string) => {
@@ -119,7 +127,7 @@ export default function LabIndexClient({ posts }: LabIndexClientProps) {
           }
 
           return (
-            <Link
+            <a
               key={post.slug}
               href={`/lab/${post.slug}`}
               className={styles.postCard}
@@ -143,7 +151,7 @@ export default function LabIndexClient({ posts }: LabIndexClientProps) {
               <span className={styles.readAction}>
                 READ <ArrowRightIcon size={12} />
               </span>
-            </Link>
+            </a>
           );
         })}
       </section>

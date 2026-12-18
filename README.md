@@ -1,16 +1,16 @@
 # xero.dev
 
-Personal blog, project index, and technical archive for xero (`lxrdxe7o`), built with Next.js 16 App Router. The site uses **The Lid** visual system: a warm ivory enamel laptop lid sticker-bombed with die-cut vinyl, embossed Dymo tape navigation, and calm paper inventory ledgers and guides below.
+Personal blog, project index, and technical archive for xero (`lxrdxe7o`), built with Astro and React 19. The site uses **The Lid** visual system: a warm ivory enamel laptop lid sticker-bombed with die-cut vinyl, embossed Dymo tape navigation, and calm paper inventory ledgers and guides below.
 
 ## Stack
 
-- Next.js 16.1 App Router and React 19
+- Astro 7 with the official React integration (React 19 islands)
 - TypeScript 5.9 (strict)
 - CSS Modules and global OKLCH custom properties (`src/app/globals.css`)
 - Pure CSS motion (vinyl peel, hinge rim shimmer/glint, scroll-driven `view()` reveal) with `prefers-reduced-motion` fallbacks; no GSAP, Lenis, Framer Motion, or custom-cursor packages
 - `react-markdown`, `remark-gfm`, `rehype-highlight`, and `rehype-raw` for Lab articles
-- Vercel Analytics (production-only mount in `src/app/layout.tsx`)
-- ESLint 9 with `eslint-config-next`
+- Vercel Analytics (production-only Astro component in `src/layouts/SiteLayout.astro`)
+- ESLint 9 with TypeScript and Astro linting
 - Self-hosted WOFF2 fonts: Hubot Sans, Martian Mono, Hind Siliguri
 
 ## Routes
@@ -23,7 +23,7 @@ Personal blog, project index, and technical archive for xero (`lxrdxe7o`), built
 
 ## Local Development
 
-Requires Node.js and npm.
+Requires Node.js `>=22.23.4` and npm.
 
 ```bash
 npm install
@@ -35,15 +35,18 @@ Open `http://localhost:3000`.
 ## Scripts
 
 ```bash
-npm run dev    # Start the Next.js development server
-npm run build  # Create a production build
-npm run start  # Run the production server
+npm run dev    # Start the Astro development server
+npm run check  # Check Astro pages and TypeScript
+npm run build  # Create the static production site
+npm run start  # Preview the production build locally
 npm run lint   # Run ESLint
 ```
 
 ## Project Structure
 
-- `src/app/` — App Router layouts, routes, metadata, loading/404 states, and route CSS Modules
+- `src/pages/` — Astro routes, including static published Lab guides and the custom 404 page
+- `src/layouts/SiteLayout.astro` — shared HTML shell, metadata, synchronous theme setup, and analytics
+- `src/app/` — preserved React page components and their existing CSS Modules
 - `src/app/globals.css` — self-hosted `@font-face` declarations, warm ivory/espresso OKLCH tokens, reset, and shared utilities
 - `src/components/` — shared UI: `LidHeader`, `DymoButton`, `MarkdownRenderer`, and `Icons`
 - `src/lib/blogData.ts` — active Lab post metadata and article markdown (`getPublishedPosts()`, `getDraftPosts()`)
@@ -63,7 +66,7 @@ Active Lab content lives in `src/lib/blogData.ts`: two published guides and five
 - Use the `@/*` alias for `src/*` imports.
 - Keep all colors, shadows, and font tokens in `src/app/globals.css`; CSS Modules consume `var(--token)` with zero hardcoded color literals.
 - The light theme is the warm ivory enamel lid (`--lid-aluminium: oklch(0.885 0.026 84)`) over warm paper. The dark theme toggles `data-theme="dark"` on `<html>`, persists in `localStorage('theme')`, and switches the lid to matte espresso (`oklch(0.24 0.012 66)`) with the phosphor cat easter egg lit.
-- Use `'use client'` only on interactive components (`page.tsx`, `LidHeader`, `DymoButton`, `LabIndexClient`, `ArticleToc`, `ContactClient`, `MarkdownRenderer`).
+- Astro renders page components with the React integration and hydrates their interactive React islands without changing their markup or CSS.
 - Preserve The Lid visual language: die-cut vinyl stickers, embossed Dymo tape controls, engraved `lxrdxe7o.dev` wordmark, calm reading/inventory surfaces. Do not reintroduce the retired archival file-folder/brutalist look, smooth-scroll hijacking, or custom cursors.
 - Draft Lab posts render as interactive half-peeled `<button>` teasers (`aria-expanded`, `data-peeled`) and never generate dead `/lab/[slug]` routes.
 - Respect `prefers-reduced-motion`; native document scrolling everywhere; keep interactive tap targets at least `44px` on touch layouts.
@@ -78,4 +81,4 @@ Active Lab content lives in `src/lib/blogData.ts`: two published guides and five
 
 ## Deployment
 
-The project is a standard Next.js application intended for Vercel deployment on the Node.js runtime. `next.config.mjs` stays minimal (`devIndicators: false`); there are no edge functions or custom runtime configuration.
+The project builds as a static Astro site for Vercel. Published Lab routes are generated at build time; drafts remain unavailable as routes. Vercel Analytics is mounted only in production.

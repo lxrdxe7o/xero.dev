@@ -2,7 +2,7 @@
 
 ## Context
 
-Shared components for inner routes and rich article rendering in "The Lid" visual system.
+Shared React components for inner routes and rich article rendering in "The Lid" visual system. Astro uses its React integration to server-render these components and hydrate interactive pages.
 
 **Parent context:** [AGENTS.md](../AGENTS.md)
 

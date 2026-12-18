@@ -1,12 +1,11 @@
-import Link from 'next/link';
 import { ArrowRightIcon } from '@/components/Icons';
 import LidHeader from '@/components/LidHeader';
 import styles from './not-found.module.css';
 
-export default function NotFound() {
+export default function NotFound({ pathname = '/404' }: { pathname?: string }) {
   return (
     <div className={styles.page}>
-      <LidHeader sectionTag="ERR // 404" />
+      <LidHeader sectionTag="ERR // 404" pathname={pathname} />
       <main className={styles.main}>
         <section className={styles.ghostOutline} aria-label="Page not found">
           <div className={styles.catSticker}>
@@ -24,9 +23,9 @@ export default function NotFound() {
             to cure.
           </p>
           <span className={styles.assetTag}>RESIDUE // 404 — MISSING STICKER</span>
-          <Link href="/" className={styles.homeDymo}>
+          <a href="/" className={styles.homeDymo}>
             RETURN TO LID <ArrowRightIcon size={13} />
-          </Link>
+          </a>
         </section>
       </main>
     </div>

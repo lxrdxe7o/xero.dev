@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AboutPage from '../app/about/page';
+
+const title = 'About // xero.dev';
+const description =
+  'About xero — Arch Linux + Hyprland ricer, Neovim tinkerer, and developer based in Dhaka.';
+---
+
+<SiteLayout title={title} description={description}>
+  <AboutPage client:load />
+</SiteLayout>

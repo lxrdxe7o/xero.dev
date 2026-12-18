@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import DymoButton from '@/components/DymoButton';
 import { ArrowRightIcon, ArrowUpRightIcon } from '@/components/Icons';
 import { projects } from '@/lib/projects';
@@ -130,7 +129,7 @@ export default function HomePage() {
         </nav>
 
         {/* KrakenVim Bumper Sticker Card */}
-        <Link
+        <a
           href="/lab/my-neovim-setup"
           className={styles.krakenvimCard}
           data-region="krakenvim-sticker-card"
@@ -145,7 +144,7 @@ export default function HomePage() {
             <br />
             Zero to IDE
           </h2>
-        </Link>
+        </a>
 
         {/* Lead Hero Article Sticker Card */}
         <article className={styles.heroCard} data-region="hero-sticker-card">
@@ -170,14 +169,14 @@ export default function HomePage() {
                   setup with custom shell scripts
                 </p>
               </div>
-              <Link
+              <a
                 href="/lab/arch-linux-hyprland-dotfiles"
                 className={styles.heroCta}
                 data-region="hero-cta"
               >
                 <span>READ</span>
                 <ArrowRightIcon className={styles.heroCtaArrow} />
-              </Link>
+              </a>
             </div>
           </div>
         </article>
@@ -370,7 +369,7 @@ export default function HomePage() {
           WRITING
         </h2>
 
-        <Link
+        <a
           href="/lab/arch-linux-hyprland-dotfiles"
           className={`${styles.inventoryRow} ${styles.rWritingRow1}`}
           data-region="writing-row-1"
@@ -381,8 +380,8 @@ export default function HomePage() {
             The Complete Guide to Setting Up Xero&apos;s Dotfiles on Arch Linux
             <span className={styles.rowBadgeNew}>[NEW]</span>
           </span>
-        </Link>
-        <Link
+        </a>
+        <a
           href="/lab/my-neovim-setup"
           className={`${styles.inventoryRow} ${styles.rWritingRow2}`}
           data-region="writing-row-2"
@@ -390,7 +389,7 @@ export default function HomePage() {
           <span className={styles.rowCode}>LAB-001</span>
           <span className={styles.rowMeta}>2026-01-15</span>
           <span className={styles.rowTitle}>KrakenVim: My NeoVim Setup, Zero to IDE</span>
-        </Link>
+        </a>
         <button
           type="button"
           onClick={() => toggleDraftPeel('rust')}
@@ -525,14 +524,14 @@ export default function HomePage() {
                   {publishedPosts.length} PUBLISHED · {draftPosts.length} DRAFT
                 </span>
               </div>
-              <Link href="/lab" className={styles.ledgerActionLink}>
+              <a href="/lab" className={styles.ledgerActionLink}>
                 Open full Lab filter <ArrowRightIcon size={12} />
-              </Link>
+              </a>
             </div>
 
             <div className={styles.labLedgerList}>
               {publishedPosts.map((post) => (
-                <Link
+                <a
                   key={post.slug}
                   href={`/lab/${post.slug}`}
                   className={styles.labLedgerRow}
@@ -546,7 +545,7 @@ export default function HomePage() {
                   <span className={styles.ledgerStatusTag}>
                     READ <ArrowRightIcon size={11} />
                   </span>
-                </Link>
+                </a>
               ))}
 
               {draftPosts.map((draft) => {
@@ -588,15 +587,15 @@ export default function HomePage() {
               </span>
             </div>
             <nav className={styles.footerLinks} aria-label="Footer navigation">
-              <Link href="/lab" className={styles.footerLink}>
+              <a href="/lab" className={styles.footerLink}>
                 Lab
-              </Link>
-              <Link href="/about" className={styles.footerLink}>
+              </a>
+              <a href="/about" className={styles.footerLink}>
                 About
-              </Link>
-              <Link href="/contact" className={styles.footerLink}>
+              </a>
+              <a href="/contact" className={styles.footerLink}>
                 Contact
-              </Link>
+              </a>
               <a
                 href="https://github.com/lxrdxe7o"
                 target="_blank"

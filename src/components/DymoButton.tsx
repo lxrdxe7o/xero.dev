@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
-import Link from 'next/link';
 import styles from './DymoButton.module.css';
 
 export type DymoCutVariant = 'a' | 'b' | 'c' | 'd' | 'e';
@@ -206,7 +205,7 @@ export default function DymoButton({
     }
 
     return (
-      <Link
+      <a
         href={href}
         className={rootClassName}
         style={rootStyle}
@@ -217,7 +216,7 @@ export default function DymoButton({
         onBlur={(e) => resetPointerVars(e.currentTarget)}
       >
         {innerTape}
-      </Link>
+      </a>
     );
   }
 

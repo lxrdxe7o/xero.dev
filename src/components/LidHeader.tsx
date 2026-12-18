@@ -1,17 +1,15 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useDhakaClock, useLidTheme } from '@/lib/theme';
 import DymoButton, { type DymoCutVariant } from './DymoButton';
 import styles from './LidHeader.module.css';
 
 interface LidHeaderProps {
   sectionTag?: string;
+  pathname: string;
 }
 
-export default function LidHeader({ sectionTag }: LidHeaderProps) {
-  const pathname = usePathname();
+export default function LidHeader({ sectionTag, pathname }: LidHeaderProps) {
   const { isDark, toggleTheme } = useLidTheme();
   const clockText = useDhakaClock();
 
@@ -32,9 +30,9 @@ export default function LidHeader({ sectionTag }: LidHeaderProps) {
       <div className={styles.textureLayer} aria-hidden="true" />
       <div className={styles.inner}>
         <div className={styles.leftCluster}>
-          <Link href="/" className={styles.logo}>
+          <a href="/" className={styles.logo}>
             lxrdxe7o.dev
-          </Link>
+          </a>
           <div className={styles.metaCluster}>
             {sectionTag ? <span className={styles.sectionTag}>{sectionTag}</span> : null}
             <span className={`${styles.clockTag} tabular-nums`}>{clockText}</span>

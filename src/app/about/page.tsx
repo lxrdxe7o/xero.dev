@@ -1,12 +1,6 @@
-import Link from 'next/link';
 import { ArrowRightIcon, ArrowUpRightIcon } from '@/components/Icons';
 import LidHeader from '@/components/LidHeader';
 import styles from './page.module.css';
-
-export const metadata = {
-  title: 'About // xero.dev',
-  description: 'About xero — Arch Linux + Hyprland ricer, Neovim tinkerer, and developer based in Dhaka.',
-};
 
 const REGULATED_SPECS = [
   { key: 'MODEL', value: 'xero' },
@@ -20,7 +14,7 @@ const REGULATED_SPECS = [
 export default function AboutPage() {
   return (
     <div className={styles.page}>
-      <LidHeader sectionTag="SPEC // UNDERSIDE" />
+      <LidHeader sectionTag="SPEC // UNDERSIDE" pathname="/about" />
 
       <main className={styles.main}>
         <section className={styles.chassis} aria-label="Laptop underside hardware panel">
@@ -62,9 +56,9 @@ export default function AboutPage() {
                 >
                   EMAIL <ArrowRightIcon size={12} />
                 </a>
-                <Link href="/lab" className={styles.dymoBtn}>
+                <a href="/lab" className={styles.dymoBtn}>
                   READ THE LAB <ArrowRightIcon size={12} />
-                </Link>
+                </a>
               </div>
             </div>
           </div>

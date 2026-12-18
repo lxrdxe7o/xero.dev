@@ -27,10 +27,10 @@ A specific person's workshop, not a template portfolio: an Arch + Hyprland ricer
 
 ## Capabilities and Constraints
 
-- Next.js 16 App Router, React 19, TypeScript, CSS Modules plus `globals.css` tokens (see AGENTS.md). Standard Node runtime, no edge functions, minimal `next.config.mjs`.
+- Astro with the React 19 integration, TypeScript, CSS Modules plus `globals.css` tokens (see AGENTS.md). Static output on Vercel; no server or edge adapter is required.
 - Routes: `/` (laptop-lid hero and project/Lab inventory), `/about`, `/lab` (Lab index with URL-synced `?tag=` filters), `/lab/[slug]` (statically generated published articles), `/contact`.
 - Active article data lives in `src/lib/blogData.ts` (two published guides plus five `Content coming soon...` drafts). `content/posts/` holds legacy source Markdown and is currently out of sync; it is not read at runtime.
-- Project and cat repo inventory lives in `src/lib/projects.ts` (`PRJ-001`..`PRJ-009`) and is rendered by `src/app/page.tsx`.
+- Project and cat repo inventory lives in `src/lib/projects.ts` (`PRJ-001`..`PRJ-009`) and is rendered by `src/app/page.tsx` as an Astro-hydrated React page.
 - The visual system is "The Lid": warm ivory enamel laptop-lid home (`oklch(0.885 0.026 84)`) with die-cut vinyl sticker plates and embossed Dymo tape controls; matte espresso dark lid (`oklch(0.24 0.012 66)`) with a single phosphor cat glow. Reading and inventory surfaces stay on calm paper ledgers.
 - Dark theme toggles `data-theme="dark"` on `<html>`, persists in `localStorage('theme')`, and is initialized synchronously before paint. Motion is CSS-only (native scrolling, no GSAP/Lenis/Framer Motion, no custom cursor) and respects `prefers-reduced-motion`.
 - Draft Lab posts render as interactive half-peeled buttons (`aria-expanded`, `data-peeled`) and never generate dead routes.
