@@ -53,7 +53,7 @@ export default function LabIndexClient({ posts }: LabIndexClientProps) {
         <div className={styles.introTitleWrap}>
           <h1 className={styles.title}>Lab Notes &amp; Ricing Guides</h1>
           <p className={styles.subtitle}>
-            Field notes on Arch Linux, Hyprland, KrakenVim, shell workflows, and upcoming build logs.
+            Field notes on Linux, Rust terminal apps, Hyprland, Neovim, and the tools I build.
           </p>
         </div>
         <div className={styles.countMetaWrap}>

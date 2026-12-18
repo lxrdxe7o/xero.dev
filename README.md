@@ -50,7 +50,7 @@ npm run lint   # Run ESLint
 - `src/app/globals.css` — self-hosted `@font-face` declarations, warm ivory/espresso OKLCH tokens, reset, and shared utilities
 - `src/components/` — shared UI: `LidHeader`, `DymoButton`, `MarkdownRenderer`, and `Icons`
 - `src/lib/blogData.ts` — active Lab post metadata and article markdown (`getPublishedPosts()`, `getDraftPosts()`)
-- `src/lib/projects.ts` — typed project and cat repository inventory (`PRJ-001`–`PRJ-009`)
+- `src/lib/projects.ts` — typed curated public repository inventory (`PRJ-001`–`PRJ-006`)
 - `src/lib/theme.ts` — `useLidTheme`, `formatDhakaClock()`, and `useDhakaClock()`
 - `src/lib/slugify.ts` — heading slug and table-of-contents extraction
 - `public/assets/plates/` — die-cut sticker plates, lid texture, and hinge rim

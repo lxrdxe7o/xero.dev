@@ -82,6 +82,27 @@ export default function BlogPostPage({ post }: { post: BlogPost }) {
                 </div>
               </a>
             ) : null}
+
+            {post.relatedRepo?.docsUrl ? (
+              <a
+                href={post.relatedRepo.docsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.onwardCard}
+              >
+                <div className={styles.onwardCardBody}>
+                  <span className={styles.onwardLabel}>DOCUMENTATION SITE</span>
+                  <h2 className={styles.onwardTitle}>
+                    {post.relatedRepo.docsLabel ?? `${post.relatedRepo.name} Docs`}{' '}
+                    <ArrowUpRightIcon size={13} />
+                  </h2>
+                  <p className={styles.onwardSub}>
+                    {post.relatedRepo.docsDescription ??
+                      'Setup, configuration, keymaps, plugins & troubleshooting'}
+                  </p>
+                </div>
+              </a>
+            ) : null}
           </div>
 
           <a href="/lab" className={styles.backDymo}>

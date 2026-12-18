@@ -90,8 +90,8 @@
 .avatarImg {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  image-rendering: pixelated;
+  object-fit: cover;
+  object-position: 68% 72%;
 }
 
 .bioCol {

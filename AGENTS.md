@@ -42,7 +42,7 @@ technical inventory ledgers and reading paper underneath.
 | `src/app/contact/`       | Contact — bumper card, copyable email tape, GitHub                      |
 | `src/app/lab/`           | Lab index (`?tag=` filters) & `[slug]` statically generated guides      |
 | `src/lib/blogData.ts`    | Active Lab posts with `assetId`, `isDraft`, `relatedRepo`               |
-| `src/lib/projects.ts`    | Typed project & cat repo inventory (`PRJ-001`..`PRJ-009`)               |
+| `src/lib/projects.ts`    | Curated public repository inventory (`PRJ-001`..`PRJ-006`)              |
 | `src/lib/theme.ts`       | `useLidTheme`, `formatDhakaClock`, `useDhakaClock`                      |
 | `src/lib/slugify.ts`     | `slugifyHeading`, `extractHeadings` (article heading IDs & TOC)         |
 | `src/components/`        | `LidHeader`, `DymoButton`, `MarkdownRenderer`, `Icons`                  |

@@ -140,7 +140,7 @@ export default function HomePage() {
           <h2 className={styles.krakenvimTitle} data-region="krakenvim-title">
             KrakenVim:
             <br />
-            My NeoVim Setup,
+            Pure-Lua Neovim,
             <br />
             Zero to IDE
           </h2>
@@ -215,20 +215,20 @@ export default function HomePage() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.plateLink}
-            aria-label="shiro-nekoo-115 cat repository"
+            aria-label="shiro-nekoo-115 Hospital Management System repository"
           >
-            <img className={styles.plateImg} src="/assets/plates/sticker-shiro.png" alt="shiro-nekoo-115 pixel cat" />
+            <img className={styles.plateImg} src="/assets/plates/sticker-shiro.png" alt="shiro-nekoo-115 repository sticker" />
           </a>
         </figure>
         <figure className={`${styles.plate} ${styles.rStickerTora}`} data-region="sticker-tora">
           <a
-            href="https://github.com/lxrdxe7o/tora-neko-311"
+            href="https://github.com/lxrdxe7o/tora-neko"
             target="_blank"
             rel="noopener noreferrer"
             className={styles.plateLink}
-            aria-label="tora-neko-311 cat repository"
+            aria-label="tora-neko repository on GitHub"
           >
-            <img className={styles.plateImg} src="/assets/plates/sticker-tora.png" alt="tora-neko-311 pixel cat" />
+            <img className={styles.plateImg} src="/assets/plates/sticker-tora.png" alt="tora-neko repository sticker" />
           </a>
         </figure>
         <figure className={`${styles.plate} ${styles.rStickerKuro}`} data-region="sticker-kuro">
@@ -237,9 +237,9 @@ export default function HomePage() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.plateLink}
-            aria-label="kuro-nekoo-215 cat repository"
+            aria-label="kuro-nekoo-215 vehicle shop management system repository"
           >
-            <img className={styles.plateImg} src="/assets/plates/sticker-kuro.png" alt="kuro-nekoo-215 pixel cat" />
+            <img className={styles.plateImg} src="/assets/plates/sticker-kuro.png" alt="kuro-nekoo-215 repository sticker" />
           </a>
         </figure>
         <figure className={`${styles.plate} ${styles.rStickerHachi}`} data-region="sticker-hachi">
@@ -259,9 +259,9 @@ export default function HomePage() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.plateLink}
-            aria-label="mikeneko cat repository"
+            aria-label="mikeneko Discord music bot repository"
           >
-            <img className={styles.plateImg} src="/assets/plates/sticker-mikeneko.png" alt="mikeneko pixel cat" />
+            <img className={styles.plateImg} src="/assets/plates/sticker-mikeneko.png" alt="mikeneko repository sticker" />
           </a>
         </figure>
         <figure className={`${styles.plate} ${styles.rStickerXeroShell}`} data-region="sticker-xero-shell">
@@ -388,7 +388,7 @@ export default function HomePage() {
         >
           <span className={styles.rowCode}>LAB-001</span>
           <span className={styles.rowMeta}>2026-01-15</span>
-          <span className={styles.rowTitle}>KrakenVim: My NeoVim Setup, Zero to IDE</span>
+          <span className={styles.rowTitle}>KrakenVim: My Pure-Lua NeoVim Setup, Zero to IDE</span>
         </a>
         <button
           type="button"
@@ -398,9 +398,9 @@ export default function HomePage() {
           data-region="writing-row-3"
         >
           <span className={styles.rowCode}>LAB-003</span>
-          <span className={styles.rowMeta}>2026-01-10</span>
+          <span className={styles.rowMeta}>2026-12-14</span>
           <span className={styles.rowTitle}>
-            Building a CLI Tool in Rust
+            nullwave: A Spotify TUI Built on the Official Soloist Daemon
             <span className={styles.rowBadgeDraft}>[DRAFT]</span>
           </span>
         </button>
@@ -414,48 +414,48 @@ export default function HomePage() {
         </h2>
 
         <a
-          href="https://github.com/lxrdxe7o/xero-shell"
+          href="https://github.com/lxrdxe7o/hachi"
           target="_blank"
           rel="noopener noreferrer"
           className={`${styles.inventoryRow} ${styles.projectRow} ${styles.rProjectsRow1}`}
           data-region="projects-row-1"
         >
           <span className={styles.rowCode}>PRJ-001</span>
-          <span className={styles.rowMeta}>xero-shell</span>
-          <span className={styles.rowTitle}>Dhaka-flavored Arch dotfiles &amp; scripts</span>
+          <span className={styles.rowMeta}>hachi</span>
+          <span className={styles.rowTitle}>ASUS Linux hardware control &amp; live system telemetry</span>
         </a>
         <a
-          href="https://github.com/lxrdxe7o/KrakenVim"
+          href="https://github.com/lxrdxe7o/nullwave-cli"
           target="_blank"
           rel="noopener noreferrer"
           className={`${styles.inventoryRow} ${styles.projectRow} ${styles.rProjectsRow2}`}
           data-region="projects-row-2"
         >
           <span className={styles.rowCode}>PRJ-002</span>
-          <span className={styles.rowMeta}>krakenvim</span>
-          <span className={styles.rowTitle}>My custom Neovim setup</span>
+          <span className={styles.rowMeta}>nullwave-cli</span>
+          <span className={styles.rowTitle}>Spotify TUI &amp; CLI powered by the official Soloist daemon</span>
         </a>
         <a
-          href="https://github.com/lxrdxe7o/DeadDrop"
+          href="https://github.com/lxrdxe7o/KrakenVim"
           target="_blank"
           rel="noopener noreferrer"
           className={`${styles.inventoryRow} ${styles.projectRow} ${styles.rProjectsRow3}`}
           data-region="projects-row-3"
         >
           <span className={styles.rowCode}>PRJ-003</span>
-          <span className={styles.rowMeta}>deaddrop</span>
-          <span className={styles.rowTitle}>Encrypted file transfer tool</span>
+          <span className={styles.rowMeta}>krakenvim</span>
+          <span className={styles.rowTitle}>Pure-Lua Neovim IDE (93.54ms boot)</span>
         </a>
         <a
-          href="https://github.com/lxrdxe7o/hachi"
+          href="https://github.com/lxrdxe7o/dotfiles"
           target="_blank"
           rel="noopener noreferrer"
           className={`${styles.inventoryRow} ${styles.projectRow} ${styles.rProjectsRow4}`}
           data-region="projects-row-4"
         >
           <span className={styles.rowCode}>PRJ-004</span>
-          <span className={styles.rowMeta}>hachi</span>
-          <span className={styles.rowTitle}>Cat-named container manager</span>
+          <span className={styles.rowMeta}>dotfiles</span>
+          <span className={styles.rowTitle}>GNU Stow-managed Arch Linux + Hyprland setup</span>
         </a>
       </section>
 
@@ -465,7 +465,7 @@ export default function HomePage() {
           <div id="all-projects" className={styles.ledgerBlock}>
             <div className={styles.ledgerHeader}>
               <div className={styles.ledgerTitleRow}>
-                <h2 className={styles.ledgerTitle}>All Repositories &amp; Cats</h2>
+                <h2 className={styles.ledgerTitle}>Selected GitHub Repositories</h2>
                 <span className={styles.ledgerCountTag}>{projects.length} ITEMS</span>
               </div>
               <a
@@ -488,7 +488,8 @@ export default function HomePage() {
                   className={styles.projectLedgerRow}
                 >
                   <span className={styles.projectAssetMeta}>
-                    {project.id} · {project.date}
+                    {project.id} ·{" "}
+                    <time dateTime={project.updatedAt}>{project.updatedAt}</time>
                   </span>
                   <img
                     src={project.stickerPlate}
@@ -595,6 +596,14 @@ export default function HomePage() {
               </a>
               <a href="/contact" className={styles.footerLink}>
                 Contact
+              </a>
+              <a
+                href="https://lxrdxe7o.github.io/KrakenVim-Press/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.footerLink}
+              >
+                KrakenVim Press <ArrowUpRightIcon size={12} />
               </a>
               <a
                 href="https://github.com/lxrdxe7o"

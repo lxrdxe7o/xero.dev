@@ -34,7 +34,7 @@ src/
 │   └── Icons.tsx                # 1-stroke inline SVG arrows and check icons
 └── lib/
     ├── blogData.ts              # Published guides & half-peeled draft specs (active content)
-    ├── projects.ts              # Repository inventory (PRJ-001..PRJ-009)
+    ├── projects.ts              # Curated public repository inventory (PRJ-001..PRJ-006)
     ├── slugify.ts               # Heading slug & TOC extractor
     └── theme.ts                 # Theme store hook + Asia/Dhaka clock hooks
 ```
