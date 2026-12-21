@@ -1,0 +1,18 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import BlogPostPage from '../../app/lab/[slug]/page';
+import { getPublishedPosts, type BlogPost } from '../../lib/blogData';
+
+export function getStaticPaths() {
+  return getPublishedPosts().map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props as { post: BlogPost };
+---
+
+<SiteLayout>
+  <BlogPostPage post={post} client:load />
+</SiteLayout>

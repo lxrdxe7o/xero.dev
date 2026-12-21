@@ -13,9 +13,11 @@
 # testing
 /coverage
 
-# next.js
-/.next/
+# Astro / build output
+/.astro/
+/dist/
 /out/
+/.next/
 
 # production
 /build
@@ -38,7 +40,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 .empryo
 
 # tooling / scratch

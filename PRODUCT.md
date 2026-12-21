@@ -13,7 +13,7 @@ web
 
 ## Product Purpose
 
-xero.dev is the personal blog and project index of xero (GitHub `lxrdxe7o`), a self-taught developer in Dhaka. It is a personal space first: a place to write, publish setups, and show work. Success, in rough order: readers finish a post and come back for the next one (the Lab is the core); people go to GitHub and star, clone, or install something; people reach out (email, DM, job conversation).
+xero.dev is the personal blog and project index of xero (GitHub `lxrdxe7o`), an avid Linux enthusiast in Dhaka. It is a personal space first: a place to write, publish setups, and show work. Success, in rough order: readers finish a post and come back for the next one (the Lab is the core); people go to GitHub and star, clone, or install something; people reach out (email, DM, job conversation).
 
 ## Positioning
 
@@ -27,29 +27,30 @@ A specific person's workshop, not a template portfolio: an Arch + Hyprland ricer
 
 ## Capabilities and Constraints
 
-- Next.js 16 App Router, React 19, TypeScript, CSS Modules plus `globals.css` tokens (see AGENTS.md). Standard Node runtime, no edge functions, minimal `next.config.mjs`.
-- Routes: `/` (project index), `/about`, `/lab` (blog index), `/lab/[slug]` (statically generated articles), `/contact`.
-- Article data lives in `src/lib/blogData.ts`; `content/posts/` holds source Markdown and is currently out of sync with it.
-- Light and dark themes exist (`data-theme`, persisted in `localStorage`).
-- Custom cursor is desktop-only (`pointer: fine`); `prefers-reduced-motion` must be respected.
-- Lab tag filters are presentational only today.
+- Astro with the React 19 integration, TypeScript, CSS Modules plus `globals.css` tokens (see AGENTS.md). Static output on Vercel; no server or edge adapter is required.
+- Routes: `/` (laptop-lid hero and project/Lab inventory), `/about`, `/lab` (Lab index with URL-synced `?tag=` filters), `/lab/[slug]` (statically generated published articles), `/contact`.
+- Active article data lives in `src/lib/blogData.ts` (two published guides plus five `Content coming soon...` drafts). `content/posts/` holds legacy source Markdown and is currently out of sync; it is not read at runtime.
+- A curated inventory of six public GitHub repositories lives in `src/lib/projects.ts` (`PRJ-001`..`PRJ-006`) and is rendered by `src/app/page.tsx` as an Astro-hydrated React page.
+- The visual system is "The Lid": warm ivory enamel laptop-lid home (`oklch(0.885 0.026 84)`) with die-cut vinyl sticker plates and embossed Dymo tape controls; matte espresso dark lid (`oklch(0.24 0.012 66)`) with a single phosphor cat glow. Reading and inventory surfaces stay on calm paper ledgers.
+- Dark theme toggles `data-theme="dark"` on `<html>`, persists in `localStorage('theme')`, and is initialized synchronously before paint. Motion is CSS-only (native scrolling, no GSAP/Lenis/Framer Motion, no custom cursor) and respects `prefers-reduced-motion`.
+- Draft Lab posts render as interactive half-peeled buttons (`aria-expanded`, `data-peeled`) and never generate dead routes.
 
 ## Brand Commitments
 
 - The **xero** handle, written lowercase, with a casual first-person voice.
 - The engraved lid logo uses **lxrdxe7o.dev**, while personal copy keeps the lowercase **xero** handle.
-- **Pixel cats** (`public/images/cats/`) and the **cat naming** of projects (shiro-nekoo-115, tora-neko-311, kuro-nekoo-215, mikeneko).
+- **Pixel-cat stickers** (`public/images/cats/`) and cat-inspired repo names (shiro-nekoo-115, tora-neko, kuro-nekoo-215, mikeneko).
 - **Arch Linux / Hyprland ricer identity**.
 - **Dhaka roots** and the **live local clock** (Asia/Dhaka).
-- The archival / file-folder / brutalist look is explicitly **not** a commitment; it is being replaced.
+- **The Lid** is the committed visual system: warm ivory/espresso laptop lid, die-cut vinyl stickers, embossed Dymo tape, engraved hardware wordmark, and calm technical paper surfaces. The earlier archival / file-folder / brutalist look is retired.
 
 ## Evidence on Hand
 
 - Real article: "The Complete Guide to Setting Up Xero's Dotfiles on Arch Linux" (2026-01-18), plus "KrakenVim: My NeoVim Setup, Zero to IDE" (2026-01-15) in `src/lib/blogData.ts`. Several other Lab entries are `Content coming soon...` placeholders.
-- Nine project repos under `github.com/lxrdxe7o` listed in `src/app/page.tsx` (dotfiles, xero-shell, DeadDrop, hachi, KrakenVim, and the four cat-named repos).
+- Six selected public repos listed in `src/lib/projects.ts`: hachi, nullwave-cli, KrakenVim, dotfiles, xero-shell, and DeadDrop. Other public repositories remain discoverable from the GitHub profile.
 - Three pixel cat images: hero, wave, confused.
 - Email: ishrak7106@gmail.com. GitHub: lxrdxe7o.
-- **Confirmed placeholders (xero will replace):** the About timeline (2021–2024), the skills list, and the Twitter/X and LinkedIn links (they point at bare domains). Do not build on these as facts; do not invent stats, stars, employers, or testimonials.
+- **Confirmed placeholders (xero will replace):** the About timeline and skills list remain clearly marked `[ PLACEHOLDER // UPDATE LATER ]` slots. The public GitHub profile links to LinkedIn; do not invent stats, employers, or testimonials.
 
 ## Product Principles
 
@@ -61,5 +62,5 @@ A specific person's workshop, not a template portfolio: an Arch + Hyprland ricer
 ## Accessibility & Inclusion
 
 - Respect `prefers-reduced-motion`; effects are decoration, never required to read or navigate.
-- Custom cursor and hover effects must not break touch or keyboard use.
+- Hover, peel, and embossed-tape effects are enhancements only: keyboard focus must stay visible, drafts expose `aria-expanded` state, and touch layouts keep interactive targets at least `44px` with no hover-only content.
 - Long-form code-heavy reading must hold contrast and legibility in both themes.

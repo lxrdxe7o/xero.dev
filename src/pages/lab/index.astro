@@ -1,0 +1,11 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import LabPage from '../../app/lab/page';
+
+const title = 'Lab // xero.dev';
+const description = 'Experiments, Arch + Hyprland setup guides, and developer field notes by xero.';
+---
+
+<SiteLayout title={title} description={description}>
+  <LabPage client:load />
+</SiteLayout>

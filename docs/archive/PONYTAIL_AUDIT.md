@@ -1,5 +1,7 @@
 # Ponytail Audit — xero.dev
 
+> **Archived historical document.** This audit reflects an earlier pre-redesign state and is superseded by [README.md](../../README.md), [AGENTS.md](../../AGENTS.md), [DESIGN.md](../../DESIGN.md), and [PRODUCT.md](../../PRODUCT.md). Current routes, components, and content sources are documented there.
+
 ## Status
 
 **Last reviewed:** 2026-12-17

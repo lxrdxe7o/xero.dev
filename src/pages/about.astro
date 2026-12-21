@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AboutPage from '../app/about/page';
+
+const title = 'About // Ishraful Haque';
+const description =
+  'Ishraful Haque is an avid Linux enthusiast from Dhaka, building Rust terminal apps, a Quickshell desktop, and Neovim tooling.';
+---
+
+<SiteLayout title={title} description={description}>
+  <AboutPage client:load />
+</SiteLayout>
