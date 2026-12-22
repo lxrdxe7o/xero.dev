@@ -1,8 +1,13 @@
-# xero.dev — Full-Site Meander 3D Worlds Implementation Plan
+# Archived Meander Full-Site Plan
 
-**Status:** Assets Generated, Encoded & Stage-1 QA Passed (`5/5` routes PASS) — Ready for Code Implementation
-**Worktree:** `/home/lxrdxe7o/Dev/Personal/xero.dev-meander` (branch `feat/meander-3d-world`)
-**Scope:** Complete engineering specification to wire all newly generated `1920x1080` scroll-scrubbed 3D worlds and `2K` editorial miniatures across `/about`, `/lab`, `/lab/[slug]` (`4` published guides), `/contact`, `/404`, and shared project/draft cards — while keeping the existing `/` homepage world untouched.
+> Historical implementation brief and asset-planning snapshot. Its checklist,
+> estimates, and proposed work may be superseded. Current route composition,
+> media paths, and extension guidance are in
+> [the Meander architecture guide](../architecture/meander-worlds.md).
+
+**Original status:** Assets generated and initial route QA reported as passed.
+**Original scope:** Add Meander worlds to `/about`, `/lab`, `/lab/[slug]`,
+`/contact`, and `/404`, while preserving the original home world.
 
 ---
 
@@ -29,7 +34,7 @@
   - `2` stabilized dive QA re-rolls (`lab-drafts` v2 `24 cr` + `about-chassis` v2 `24 cr`): **`48 cr`**
   - `9` base aerial connectors (`9 × 5 s @ 15`): **`135 cr`**
   - `7` aerial connector QA re-rolls (`lab-conn1..3` / `about-conn1..2` upgrades to clean pull-up-then-pan flights): **`105 cr`**
-  - **Total New Credits Spent:** **`726 cr`** (within approved `726 cr` revised cap; **`129 cr` remaining** in Flow; complete job log in [build-log.md](file:///home/lxrdxe7o/Dev/Personal/xero.dev-meander/meander-work/build-log.md)).
+  - **Total New Credits Spent:** **`726 cr`** (within approved `726 cr` revised cap; **`129 cr` remaining** in Flow; the complete job log is a local artifact and is not included here).
 
 ### Watermark & AI-Content Disclosure Notes
 - Every Flow video carries a subtle four-point sparkle watermark in the bottom-right corner (`~71 px` at `1080p`) plus Google's invisible SynthID mark.
@@ -118,10 +123,10 @@ Every `.mp4` clip was encoded uniformly with `prepare-assets.mjs encode-desktop`
 ## 3. Shared Architecture & Engine Reuse (`src/lib/meander-engine.js`)
 
 ### 3.1 Keep `/` Unbroken While Extracting Reusable Chrome
-Currently [MeanderPortfolio.tsx](file:///home/lxrdxe7o/Dev/Personal/xero.dev-meander/src/components/MeanderPortfolio.tsx) embeds the telemetry bar (`.telemetryBar`), bottom-right dock (`.siteDock`), keyboard shortcuts (`1–N`, `ArrowDown/Up`, `j/k`, `Escape`), and World Inventory Drawer (`#world-inventory-drawer`) directly alongside the `/` homepage `SECTIONS`.
+Currently [MeanderPortfolio.tsx](../../src/components/MeanderPortfolio.tsx) embeds the telemetry bar (`.telemetryBar`), bottom-right dock (`.siteDock`), keyboard shortcuts (`1–N`, `ArrowDown/Up`, `j/k`, `Escape`), and World Inventory Drawer (`#world-inventory-drawer`) directly alongside the `/` homepage `SECTIONS`.
 
 To eliminate duplication across `/`, `/about`, `/lab`, `/contact`, and `/404`:
-1. **Extract `src/components/MeanderWorldShell.tsx`** (reusing [MeanderPortfolio.module.css](file:///home/lxrdxe7o/Dev/Personal/xero.dev-meander/src/components/MeanderPortfolio.module.css)):
+1. **Extract `src/components/MeanderWorldShell.tsx`** (reusing [MeanderPortfolio.module.css](../../src/components/MeanderPortfolio.module.css)):
    - Props:
      - `sections: MeanderSection[]`
      - `connectors?: Array<string | null>`
@@ -141,12 +146,12 @@ To eliminate duplication across `/`, `/about`, `/lab`, `/contact`, and `/404`:
      4. `blogPosts` (`LAB-001..007`), keeping `isDraft: true` entries non-routable.
 
 2. **Create `src/components/MeanderGuidePrelude.tsx`** (for `/lab/[slug]` reading-first articles):
-   - Renders a pinned, bounded-height scroll-scrubbed Meander stage (`sections: [singleGuideSection]`, `connectors: []`, `nav: false`, `diveScroll: 1.35`, `linger: 0.2`) directly above a machined hinge rim (`.hingeRim` from [LidHeader.module.css](file:///home/lxrdxe7o/Dev/Personal/xero.dev-meander/src/components/LidHeader.module.css)) that cleanly hands off into the standard `--ground-paper` article sheet (`BlogPostPage`).
+   - Renders a pinned, bounded-height scroll-scrubbed Meander stage (`sections: [singleGuideSection]`, `connectors: []`, `nav: false`, `diveScroll: 1.35`, `linger: 0.2`) directly above a machined hinge rim (`.hingeRim` from [LidHeader.module.css](../../src/components/LidHeader.module.css)) that cleanly hands off into the standard `--ground-paper` article sheet (`BlogPostPage`).
    - Includes a prominent **"SKIP TO GUIDE ↓"** safety-orange Dymo button (`min-height: 44px` mobile) that smooth-scrolls (or jumps immediately under reduced motion) directly to `#article-sheet`, honoring `PRODUCT.md` Principle #1 ("a Lab post must be the best-reading page on the site").
    - Note: check `meander-engine.js` `injectCSS()` before implementation — `mountMeander` currently attaches fixed/sticky `.meander-stage` inside `container`. For `MeanderGuidePrelude`, pass a dedicated bounded wrapper (`height` computed by `layout()`, `position: relative; overflow-x: clip`) and ensure `.meander-stage` is scoped or `position: sticky; top: 0; height: 100svh` so scrolling past the `1.35×` prelude naturally uncovers `#article-sheet` below it with zero overlap!
 
 ### 3.2 Theme, Tokens & LCP Preloading
-- **Zero Hardcoded Colors:** All new styles live in CSS Modules using existing OKLCH custom properties from [globals.css](file:///home/lxrdxe7o/Dev/Personal/xero.dev-meander/src/app/globals.css) (`--meander-canvas-ivory`, `--vinyl-orange`, `--vinyl-cobalt`, `--vinyl-crimson`, `--dymo-black`, `--ground-paper`, `--sticker-ink`).
+- **Zero Hardcoded Colors:** All new styles live in CSS Modules using existing OKLCH custom properties from [globals.css](../../src/app/globals.css) (`--meander-canvas-ivory`, `--vinyl-orange`, `--vinyl-cobalt`, `--vinyl-crimson`, `--dymo-black`, `--ground-paper`, `--sticker-ink`).
 - **Canvas & Paper Split:**
   - Full-world routes (`/`, `/about`, `/lab`, `/contact`, `/404`) lock `<html:has(.meander-root)>` to `--meander-canvas-ivory` (`#F5F1E8`) so the floating clay islands dissolve invisibly into the viewport background.
   - `/lab/[slug]` keeps `--ground-paper` (`oklch(0.968 0.015 86)` light / `oklch(0.18 0.011 66)` dark) for the `#article-sheet` below the machined hinge rim, preserving dark/light theme legibility in `MarkdownRenderer` and `ArticleToc`! (Scope the `#F5F1E8` lock in `globals.css` with `:not(:has(.guide-reading-page))` or scope `.meander-prelude-wrap` background to `--meander-canvas-ivory` directly.)
@@ -167,7 +172,7 @@ To eliminate duplication across `/`, `/about`, `/lab`, `/contact`, and `/404`:
   2. `id: 'about-chassis'`, `label: 'Chassis'`, `still: '/meander/assets/about/about-chassis.webp'`, `clip: '/meander/assets/about/vid/about-chassis.mp4'`, `scroll: 1.45`, `linger: 0.2`, `accent: 'var(--meander-accent-krakenvim)'`, `badge: 'MODEL // XE7O'`, `eyebrow: 'SYS // REGULATORY COMPLIANCE PLATE'`, `title: 'Arch, Hyprland & KrakenVim.'`, `body: 'Daily driver spec: Arch Linux on Wayland with Hyprland, pure-Lua KrakenVim editor, and Zsh + Tmux + custom scripts.'`, `tags: ['Arch Linux', 'Hyprland', 'Zsh + Tmux']`, `cards: [{ label: 'dotfiles', meta: 'GNU Stow environment', href: 'https://github.com/lxrdxe7o/dotfiles', badge: 'PRJ-004', external: true }, { label: 'KrakenVim Press', meta: 'Field manual', href: 'https://lxrdxe7o.github.io/KrakenVim-Press/', badge: 'DOCS', external: true }]`
   3. `id: 'about-skills'`, `label: 'Skills'`, `still: '/meander/assets/about/about-skills.webp'`, `clip: '/meander/assets/about/vid/about-skills.mp4'`, `scroll: 1.35`, `accent: 'var(--meander-accent-hyprland)'`, `badge: 'STACK // SLOTS'`, `eyebrow: 'SKILLS & TOOLING [ PLACEHOLDER // UPDATE LATER ]'`, `title: 'Systems, Rust & open slots.'`, `body: 'Slot 02 Linux & systems (Arch, Hyprland, Neovim) is active; Slot 01 languages and Slot 03 web tooling remain staged for later updates.'`, `tags: ['Rust + Ratatui', 'QML', 'Slot 01 & 03: Update Later']`
   4. `id: 'about-timeline'`, `label: 'Timeline'`, `still: '/meander/assets/about/about-timeline.webp'`, `clip: '/meander/assets/about/vid/about-timeline.mp4'`, `scroll: 1.55`, `linger: 0.3`, `accent: 'var(--meander-accent-rustbench)'`, `badge: '2026 // LOG'`, `eyebrow: 'TIMELINE LOG [ PLACEHOLDER // UPDATE LATER ]'`, `title: '2026 releases & next stops.'`, `body: '2026: published xero.dev dotfiles, KrakenVim guides, Nullwave, Hachi, and KrakenVim Press — additional timeline slots reserved.'`, `tags: ['2026 Releases', 'Slots: Update Later']`, `cta: { primary: { label: 'Read The Lab', href: '/lab' }, secondary: { label: 'Say Hi', href: '/contact' } }`
-- **Interactive Spec Sheet Drawer / Overlay:** Include a toggleable **"Hardware Plate & Photo"** button inside `renderOverlay` (or inside an About Spec section in the drawer) that displays `/images/IMG_7106.JPG` (`130×130`), the 6 `REGULATED_SPECS` key/value pairs from [about/page.tsx](file:///home/lxrdxe7o/Dev/Personal/xero.dev-meander/src/app/about/page.tsx), `mailto:ishrak7106@gmail.com`, and the verbatim `[ PLACEHOLDER // UPDATE LATER ]` Skills & Timeline lists so zero existing information from `/about` is lost!
+- **Interactive Spec Sheet Drawer / Overlay:** Include a toggleable **"Hardware Plate & Photo"** button inside `renderOverlay` (or inside an About Spec section in the drawer) that displays `/images/IMG_7106.JPG` (`130×130`), the 6 `REGULATED_SPECS` key/value pairs from [about/page.tsx](../../src/app/about/page.tsx), `mailto:ishrak7106@gmail.com`, and the verbatim `[ PLACEHOLDER // UPDATE LATER ]` Skills & Timeline lists so zero existing information from `/about` is lost!
 
 ### 4.2 `/lab` — `src/pages/lab/index.astro` + `src/components/MeanderLab.tsx`
 - **Preload:** `/meander/assets/lab/lab-atrium.webp`
@@ -179,7 +184,7 @@ To eliminate duplication across `/`, `/about`, `/lab`, `/contact`, and `/404`:
   4. `id: 'lab-rust-tuis'`, `label: 'Rust TUIs'`, `still: '/meander/assets/lab/lab-rust-tuis.webp'`, `clip: '/meander/assets/lab/vid/lab-rust-tuis.mp4'`, `scroll: 1.4`, `accent: 'var(--meander-accent-rustbench)'`, `badge: 'LAB-003 · LAB-004'`, `eyebrow: '2026-12-19 // RUST & RATATUI'`, `title: 'Nullwave & Hachi field notes.'`, `body: 'Single-binary Spotify TUI over Soloist alongside a 60 FPS D-Bus ASUS Linux control center with audio FFT telemetry.'`, `tags: ['rust', 'ratatui', 'spotify', 'asus']`, `cards: [{ label: 'Nullwave Guide (LAB-003)', meta: 'Soloist TUI & CLI', href: '/lab/nullwave-cli-spotify-tui', badge: 'READ' }, { label: 'Hachi Guide (LAB-004)', meta: 'ASUS Linux control', href: '/lab/hachi-asus-linux-tui', badge: 'READ' }]`
   5. `id: 'lab-drafts'`, `label: 'Drafts'`, `still: '/meander/assets/lab/lab-drafts.webp'`, `clip: '/meander/assets/lab/vid/lab-drafts.mp4'`, `scroll: 1.5`, `linger: 0.25`, `accent: 'var(--meander-accent-lid)'`, `badge: 'COMING SOON'`, `eyebrow: 'LAB-005 · LAB-006 · LAB-007'`, `title: 'Half-peeled drafts curing on bench.'`, `body: 'xero-shell QML shell, DeadDrop ChaCha20-Poly1305 encryption, and Next-to-Astro migration notes — partial peel only, no dead routes.'`, `tags: ['DRAFT // STAGED', 'No dead routes']`
 - **Interactive `?tag=` Catalog & Draft Peel:**
-  - Preserve all tag filtering logic from [LabIndexClient.tsx](file:///home/lxrdxe7o/Dev/Personal/xero.dev-meander/src/app/lab/LabIndexClient.tsx) (`?tag=` query sync via `window.history.replaceState` + `popstate`, `aria-pressed`) inside an accessible **"Catalog & Filters"** overlay drawer / floating strip triggered from the Atrium or dock.
+  - Preserve all tag filtering logic from [LabIndexClient.tsx](../../src/app/lab/LabIndexClient.tsx) (`?tag=` query sync via `window.history.replaceState` + `popstate`, `aria-pressed`) inside an accessible **"Catalog & Filters"** overlay drawer / floating strip triggered from the Atrium or dock.
   - Render the 3 `isDraft: true` entries (`LAB-005..007`) as interactive half-peeled `<button aria-expanded={peeled} data-peeled={peeled}>` cards displaying their dedicated editorial stills (`/meander/assets/editorial/draft-xero-shell.webp`, `draft-deaddrop.webp`, `draft-astro-migration.webp`) when peeled — **never** creating `<a href>` dead routes.
 
 ### 4.3 `/lab/[slug]` — `src/pages/lab/[slug].astro` + `src/app/lab/[slug]/page.tsx` + `MeanderGuidePrelude.tsx`
@@ -201,7 +206,7 @@ To eliminate duplication across `/`, `/about`, `/lab`, `/contact`, and `/404`:
   1. `id: 'contact-tower'`, `label: 'Signal'`, `still: '/meander/assets/contact/contact-tower.webp'`, `clip: '/meander/assets/contact/vid/contact-tower.mp4'`, `scroll: 1.35`, `accent: 'var(--meander-accent-lid)'`, `badge: 'UTC+6 // DHAKA'`, `eyebrow: 'COM-001 // DIRECT SIGNAL'`, `title: 'Transmitting from Dhaka.'`, `body: 'Want to talk Linux ricing, dotfiles, Neovim setups, security tooling, or a project idea? Scroll in to send a ping.'`, `tags: ['UTC+6 (Asia/Dhaka)', '@lxrdxe7o']`
   2. `id: 'contact-press'`, `label: 'Tape & Seal'`, `still: '/meander/assets/contact/contact-press.webp'`, `clip: '/meander/assets/contact/vid/contact-press.mp4'`, `scroll: 1.35`, `accent: 'var(--meander-accent-hyprland)'`, `badge: 'CLIPBOARD'`, `eyebrow: 'EMBOSSED ADDRESS TAPE'`, `title: 'Copy the address tape.'`, `body: 'Grab ishrak7106@gmail.com straight to your clipboard or inspect my open-source repos on GitHub.'`, `tags: ['ishrak7106@gmail.com', 'GitHub']`
   3. `id: 'contact-dispatch'`, `label: 'Say Hi'`, `still: '/meander/assets/contact/contact-dispatch.webp'`, `clip: '/meander/assets/contact/vid/contact-dispatch.mp4'`, `scroll: 1.55`, `linger: 0.3`, `accent: 'var(--meander-accent-finale)'`, `badge: 'DISPATCH'`, `eyebrow: 'COM-001 // HANDLE @LXRDXE7O'`, `title: 'say hi.'`, `body: 'Always up for chatting Linux systems, Rust CLIs, or new engineering ideas.'`, `cta: { primary: { label: 'MAILTO ishrak7106@gmail.com', href: 'mailto:ishrak7106@gmail.com' }, secondary: { label: 'github.com/lxrdxe7o', href: 'https://github.com/lxrdxe7o' } }`
-- **Interactive Copy-Email Tape (`renderOverlay`):** Mount the live clipboard button from [ContactClient.tsx](file:///home/lxrdxe7o/Dev/Personal/xero.dev-meander/src/app/contact/ContactClient.tsx) (`ishrak7106@gmail.com` → `COPIED ✓` in `--badge-copied` mint for `2000ms`) + `MAILTO` + `github.com/lxrdxe7o` right inside the overlay dock/card on scenes 2–3 (`min-height: 44px` on touch).
+- **Interactive Copy-Email Tape (`renderOverlay`):** Mount the live clipboard button from [ContactClient.tsx](../../src/app/contact/ContactClient.tsx) (`ishrak7106@gmail.com` → `COPIED ✓` in `--badge-copied` mint for `2000ms`) + `MAILTO` + `github.com/lxrdxe7o` right inside the overlay dock/card on scenes 2–3 (`min-height: 44px` on touch).
 
 ### 4.5 `/404` — `src/pages/404.astro` + `src/components/MeanderNotFound.tsx`
 - **Preload:** `/meander/assets/notfound/notfound-peeled.webp`
@@ -210,7 +215,7 @@ To eliminate duplication across `/`, `/about`, `/lab`, `/contact`, and `/404`:
 - Preserve the dashed `.ghostOutline` residue framing (`1.5px–2px dashed var(--placeholder-border)`) on the floating card (`DESIGN.md` Dashed Residue Rule).
 
 ### 4.6 Editorial Project Badges (`public/meander/assets/editorial/prj-*.webp`)
-- Add an optional `dioramaBadge?: string` field to `ProjectItem` in [projects.ts](file:///home/lxrdxe7o/Dev/Personal/xero.dev-meander/src/lib/projects.ts) mapping `PRJ-001`..`PRJ-006` to `/meander/assets/editorial/prj-{hachi,nullwave,krakenvim,dotfiles,xero-shell,deaddrop}.webp` (keeping existing `stickerPlate` intact for any legacy/sticker references).
+- Add an optional `dioramaBadge?: string` field to `ProjectItem` in [projects.ts](../../src/lib/projects.ts) mapping `PRJ-001`..`PRJ-006` to `/meander/assets/editorial/prj-{hachi,nullwave,krakenvim,dotfiles,xero-shell,deaddrop}.webp` (keeping existing `stickerPlate` intact for any legacy/sticker references).
 - Render `dioramaBadge` as crisp `44×44` rounded `<img>` thumbnails inside the World Inventory Drawer repository list across all routes.
 
 ---
@@ -242,7 +247,11 @@ To eliminate duplication across `/`, `/about`, `/lab`, `/contact`, and `/404`:
 
 ---
 
-## 6. Ordered File-by-File Implementation Checklist
+## Original File-by-File Implementation Checklist
+
+This list records the proposed work at the time of writing. It is not a
+current task list; use the architecture guide linked above for the implemented
+system.
 
 1. **Asset & Metadata Configs:**
    - [ ] `src/lib/projects.ts` — add `dioramaBadge` paths pointing to `/meander/assets/editorial/prj-*.webp`.

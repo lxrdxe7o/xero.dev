@@ -27,12 +27,12 @@ A specific person's workshop, not a template portfolio: an Arch + Hyprland ricer
 
 ## Capabilities and Constraints
 
-- Astro with the React 19 integration, TypeScript, CSS Modules plus `globals.css` tokens (see AGENTS.md). Static output on Vercel; no server or edge adapter is required.
-- Routes: `/` (laptop-lid hero and project/Lab inventory), `/about`, `/lab` (Lab index with URL-synced `?tag=` filters), `/lab/[slug]` (statically generated published articles), `/contact`.
-- Active article data lives in `src/lib/blogData.ts` (two published guides plus five `Content coming soon...` drafts). `content/posts/` holds legacy source Markdown and is currently out of sync; it is not read at runtime.
-- A curated inventory of six public GitHub repositories lives in `src/lib/projects.ts` (`PRJ-001`..`PRJ-006`) and is rendered by `src/app/page.tsx` as an Astro-hydrated React page.
-- The visual system is "The Lid": warm ivory enamel laptop-lid home (`oklch(0.885 0.026 84)`) with die-cut vinyl sticker plates and embossed Dymo tape controls; matte espresso dark lid (`oklch(0.24 0.012 66)`) with a single phosphor cat glow. Reading and inventory surfaces stay on calm paper ledgers.
-- Dark theme toggles `data-theme="dark"` on `<html>`, persists in `localStorage('theme')`, and is initialized synchronously before paint. Motion is CSS-only (native scrolling, no GSAP/Lenis/Framer Motion, no custom cursor) and respects `prefers-reduced-motion`.
+- Astro owns the routes and static output; React 19 supplies interactive route views. TypeScript, CSS Modules, and global design tokens are described in [AGENTS.md](./AGENTS.md). No server or edge adapter is required.
+- Routes: `/` (Meander home world and project/Lab inventory), `/about`, `/lab` (URL-synced `?tag=` filters), `/lab/[slug]` (published articles), `/contact`, and the custom 404 route.
+- Active article data and draft state live in `src/lib/blogData.ts`; only published posts generate `/lab/[slug]` routes. `content/posts/` is legacy reference content, not loaded at runtime.
+- The curated public repository inventory lives in `src/lib/projects.ts`; `src/lib/guideWorlds.ts` maps published guide slugs to their Meander stills and clips.
+- The visual system combines "The Lid" materials—warm ivory enamel, die-cut vinyl, embossed Dymo tape, and an espresso dark theme—with Meander's pre-rendered 3D worlds on the site routes. Reading and inventory surfaces remain calm and legible.
+- Dark theme toggles `data-theme="dark"` on `<html>`, persists in `localStorage('theme')`, and is initialized synchronously before paint. The site keeps native scrolling; the Meander engine links scroll progress to pre-rendered scene video and uses still-image presentations for reduced-motion preferences. There is no smooth-scroll hijack, GSAP/Lenis/Framer Motion dependency, or custom cursor.
 - Draft Lab posts render as interactive half-peeled buttons (`aria-expanded`, `data-peeled`) and never generate dead routes.
 
 ## Brand Commitments
@@ -42,12 +42,12 @@ A specific person's workshop, not a template portfolio: an Arch + Hyprland ricer
 - **Pixel-cat stickers** (`public/images/cats/`) and cat-inspired repo names (shiro-nekoo-115, tora-neko, kuro-nekoo-215, mikeneko).
 - **Arch Linux / Hyprland ricer identity**.
 - **Dhaka roots** and the **live local clock** (Asia/Dhaka).
-- **The Lid** is the committed visual system: warm ivory/espresso laptop lid, die-cut vinyl stickers, embossed Dymo tape, engraved hardware wordmark, and calm technical paper surfaces. The earlier archival / file-folder / brutalist look is retired.
+- **The Lid** is the committed material system: warm ivory/espresso laptop surfaces, die-cut vinyl, embossed Dymo tape, an engraved hardware wordmark, and calm technical paper. Meander's pre-rendered worlds are a cinematic layer over that system, not a replacement for its accessible controls and reading surfaces. The earlier archival / file-folder / brutalist look is retired.
 
 ## Evidence on Hand
 
-- Real article: "The Complete Guide to Setting Up Xero's Dotfiles on Arch Linux" (2026-01-18), plus "KrakenVim: My NeoVim Setup, Zero to IDE" (2026-01-15) in `src/lib/blogData.ts`. Several other Lab entries are `Content coming soon...` placeholders.
-- Six selected public repos listed in `src/lib/projects.ts`: hachi, nullwave-cli, KrakenVim, dotfiles, xero-shell, and DeadDrop. Other public repositories remain discoverable from the GitHub profile.
+- Current article titles, publication state, and draft status are maintained in `src/lib/blogData.ts`; do not infer availability from archived plans or legacy Markdown.
+- Selected public projects and their links are maintained in `src/lib/projects.ts`; other public repositories remain discoverable from the GitHub profile.
 - Three pixel cat images: hero, wave, confused.
 - Email: ishrak7106@gmail.com. GitHub: lxrdxe7o.
 - **Confirmed placeholders (xero will replace):** the About timeline and skills list remain clearly marked `[ PLACEHOLDER // UPDATE LATER ]` slots. The public GitHub profile links to LinkedIn; do not invent stats, employers, or testimonials.
@@ -62,5 +62,6 @@ A specific person's workshop, not a template portfolio: an Arch + Hyprland ricer
 ## Accessibility & Inclusion
 
 - Respect `prefers-reduced-motion`; effects are decoration, never required to read or navigate.
+- Meander scenes keep native scrolling and use poster stills when reduced motion is requested; navigation and scene actions remain semantic HTML.
 - Hover, peel, and embossed-tape effects are enhancements only: keyboard focus must stay visible, drafts expose `aria-expanded` state, and touch layouts keep interactive targets at least `44px` with no hover-only content.
 - Long-form code-heavy reading must hold contrast and legibility in both themes.

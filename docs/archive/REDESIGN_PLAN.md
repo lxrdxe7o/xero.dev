@@ -1,12 +1,10 @@
 # xero.dev redesign plan: "The Lid"
 
-> **Archived historical plan.** This document records the original redesign brief. The site has since been rebuilt in "The Lid" system; current implementation and design facts live in [README.md](../../README.md), [DESIGN.md](../../DESIGN.md), [PRODUCT.md](../../PRODUCT.md), and [AGENTS.md](../../AGENTS.md). Some aspirational items here (View Transitions API, CSS anchor positioning, file-based content parsing) were not implemented; trust the current docs and source code.
+> **Archived historical plan.** This document records the original redesign brief. The site has since been rebuilt with The Lid and Meander; current implementation and design facts live in the [documentation index](../README.md), [Meander architecture guide](../architecture/meander-worlds.md), [README](../../README.md), [DESIGN](../../DESIGN.md), [PRODUCT](../../PRODUCT.md), and [AGENTS](../../AGENTS.md). Some aspirational items here (View Transitions API, CSS anchor positioning, file-based content parsing) were not implemented; trust the current docs and source code.
 
 > Original status: direction chosen on the decision page on 2026-12-17.
-> Product facts live in [PRODUCT.md](../../PRODUCT.md). The original comp is at
-> `.impeccable/mocks/decision/assigned.png`.
-
-![Chosen direction comp: the laptop lid](./.impeccable/mocks/decision/assigned.png)
+> Product facts live in [PRODUCT.md](../../PRODUCT.md). The original comp was
+> a session artifact and is not included in this repository.
 
 ---
 

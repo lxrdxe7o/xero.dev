@@ -1,6 +1,6 @@
 # Ponytail Audit — xero.dev
 
-> **Archived historical document.** This audit reflects an earlier pre-redesign state and is superseded by [README.md](../../README.md), [AGENTS.md](../../AGENTS.md), [DESIGN.md](../../DESIGN.md), and [PRODUCT.md](../../PRODUCT.md). Current routes, components, and content sources are documented there.
+> **Archived historical document.** This audit reflects an earlier pre-redesign state and is superseded by the [documentation index](../README.md), [Meander architecture guide](../architecture/meander-worlds.md), [README](../../README.md), [AGENTS](../../AGENTS.md), [DESIGN](../../DESIGN.md), and [PRODUCT](../../PRODUCT.md). Current routes, components, and content sources are documented there.
 
 ## Status
 

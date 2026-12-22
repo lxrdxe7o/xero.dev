@@ -1,49 +1,48 @@
-# src/ — Application Source
+# `src/` — Application Source
 
-## Context
+Astro owns file-based routing and static generation. React route views provide
+interactive page content, including the Lid UI and Meander worlds.
 
-Source directory for the xero.dev Astro application. Astro owns file-based routing while the existing React components, CSS Modules, and "The Lid" UI remain intact.
+**Parent:** [AGENTS.md](../AGENTS.md)
+**Child:** [components/AGENTS.md](./components/AGENTS.md)
 
-**Parent context:** [AGENTS.md](../AGENTS.md)
-**Child context:** [components/AGENTS.md](./components/AGENTS.md)
-
-## Module Layout
+## Module Map
 
 ```text
 src/
-├── pages/                       # Astro routes: /, /about, /contact, /lab, /lab/[slug], /404
-├── layouts/
-│   └── SiteLayout.astro         # HTML shell, metadata, theme init, production analytics
-├── app/
-│   ├── globals.css              # Self-hosted @font-face, warm ivory/espresso OKLCH tokens, reset
-│   ├── page.tsx                 # Home React view and interactive lid inventory
-│   ├── HomeHero.module.css      # Proportional lid layout, motion & mobile portrait grid
-│   ├── not-found.tsx            # Adhesive residue 404 React view
-│   ├── not-found.module.css     # 404 page styles
-│   ├── about/page.tsx           # Laptop underside spec chassis + placeholder slots
-│   ├── contact/                 # Contact view, copyable email tape, and route CSS
-│   └── lab/                     # Lab index, article view, TOC, and route CSS
+├── pages/                       # Astro route wrappers and static guide generation
+├── layouts/SiteLayout.astro     # HTML shell, metadata, theme init, analytics
+├── app/                         # Guide article view, page styles, and global CSS
 ├── components/
-│   ├── AGENTS.md                # Component conventions
-│   ├── LidHeader.tsx            # Shared inner-route lid band + clock + Dymo nav
-│   ├── LidHeader.module.css
-│   ├── DymoButton.tsx           # Embossed Dymo tape nav/action/theme toggle
-│   ├── DymoButton.module.css
-│   ├── MarkdownRenderer.tsx     # Prose + vinyl code plate with copy button
-│   ├── MarkdownRenderer.module.css
-│   └── Icons.tsx                # 1-stroke inline SVG arrows and check icons
+│   ├── MeanderPortfolio.tsx     # Home world
+│   ├── MeanderWorldShell.tsx    # Shared Meander chrome and playback integration
+│   ├── MeanderAbout.tsx         # About world
+│   ├── MeanderLab.tsx           # Lab index world
+│   ├── MeanderGuidePrelude.tsx  # Guide intro world
+│   ├── MeanderContact.tsx       # Contact world
+│   └── MeanderNotFound.tsx      # Custom 404 world
 └── lib/
-    ├── blogData.ts              # Published guides & half-peeled draft specs (active content)
-    ├── projects.ts              # Curated public repository inventory (PRJ-001..PRJ-006)
-    ├── slugify.ts               # Heading slug & TOC extractor
-    └── theme.ts                 # Theme store hook + Asia/Dhaka clock hooks
+    ├── meander-engine.js        # Shared scroll-linked world engine
+    ├── guideWorlds.ts           # Guide slug to world media map
+    ├── blogData.ts              # Active guide content and draft state
+    ├── projects.ts              # Curated public repository inventory
+    ├── slugify.ts               # Heading slug and TOC extraction
+    └── theme.ts                 # Theme and Asia/Dhaka clock helpers
 ```
 
 ## Patterns
 
-1. Keep `CompFrame` fluid across `1280px–1600px` using CSS container queries (`cqw`) and convert cleanly to a 2-column portrait lid collage at `<= 767px`.
-2. Draft Lab posts (`isDraft: true`) are rendered as interactive half-peeled buttons and never generate dead `/lab/[slug]` routes.
-3. Keep the Lab `?tag=` filter synchronized with the URL using native browser history APIs.
-4. Keep all colors, shadows, fonts, and motion tokens in `src/app/globals.css`; components consume `var(--token)` only and respect `prefers-reduced-motion`.
-5. Theme and clock state are client-side helpers in `src/lib/theme.ts`; `SiteLayout.astro` applies the stored dark theme synchronously before paint, and `useLidTheme` syncs via `storage` plus a custom `xero-theme-change` event.
-6. Active blog content is embedded in `src/lib/blogData.ts`. `content/posts/` is legacy/out-of-sync reference and is not read at runtime; `/lab/[slug]` builds only from `getPublishedPosts()`.
+1. Astro route files compose React views; keep route metadata, preload links,
+   and rendered component aligned.
+2. Reuse `MeanderWorldShell` and `src/lib/meander-engine.js` for configured
+   worlds. Store route posters and clips under `public/meander/assets/`.
+3. Keep published guide-to-world mappings in `src/lib/guideWorlds.ts`; guide
+   content and draft state remain in `src/lib/blogData.ts`.
+4. Draft Lab posts remain non-routable teasers. Only `getPublishedPosts()`
+   generates `/lab/[slug]` pages.
+5. Keep the Lab `?tag=` filter synchronized with the URL.
+6. Preserve native scrolling and provide still-image behavior for
+   `prefers-reduced-motion`; do not introduce scroll hijacking.
+7. Keep color, shadow, font, and motion tokens in `src/app/globals.css`, and
+   consume them from CSS Modules.
+8. `content/posts/` is legacy reference content and is not read at runtime.

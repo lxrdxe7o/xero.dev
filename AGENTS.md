@@ -1,13 +1,10 @@
-# xero.dev — "THE LID" (WARM IVORY ENAMEL & DIE-CUT VINYL)
+# xero.dev — Project Guide
 
 ## Context
 
-Project-wide context for the xero.dev personal blog and portfolio built with
-Astro and React 19. The visual system ("The Lid") models xero's warm ivory
-enamel laptop lid bombed with die-cut vinyl stickers, embossed Dymo tape
-navigation, laser-engraved `lxrdxe7o.dev` hardware wordmark, half-peeled draft
-tease stickers, and a matte espresso lid mode with phosphor cat glow, over calm
-technical inventory ledgers and reading paper underneath.
+Project-wide context for xero.dev, a static Astro site with React 19 route
+views. The visual language combines The Lid's warm enamel, die-cut vinyl, Dymo
+tape, and paper surfaces with Meander's pre-rendered 3D worlds.
 
 **Parent context:** (root)
 **Child contexts:** [src/AGENTS.md](./src/AGENTS.md)
@@ -18,14 +15,14 @@ technical inventory ledgers and reading paper underneath.
 
 | Layer         | Choice                 | Notes                                                              |
 | ------------- | ---------------------- | ------------------------------------------------------------------ |
-| Framework     | Astro 7 + React 19     | Static pages in `src/pages/`; hydrated React UI                   |
+| Framework     | Astro 7 + React 19     | Static Astro routes with React route views                         |
 | Language      | TypeScript 5.9         | Strict mode, `@/*` → `./src/*`                                     |
-| UI Runtime    | React 19               | Server & client components                                         |
-| Motion        | Pure CSS & View states | Vinyl peel, hinge rim glint, `animation-timeline: view()` reveal; reduced-motion fallbacks |
+| UI Runtime    | React 19               | Interactive page and shared route views                            |
+| Motion        | Native scrolling      | CSS interactions and Meander scroll-linked video playback         |
 | Content       | Markdown               | Active data in `src/lib/blogData.ts`; `react-markdown` + `remark-gfm` + `rehype-highlight` + `rehype-raw` |
 | Analytics     | Vercel Analytics       | Production-only Astro component in `src/layouts/SiteLayout.astro`  |
 | Styling       | CSS Modules + OKLCH    | `src/app/globals.css` custom properties only                       |
-| Linting       | ESLint 9               | `eslint-config-next`                                               |
+| Linting       | ESLint 9               | TypeScript and Astro ESLint configuration                          |
 | Fonts         | Self-hosted WOFF2      | `Hubot Sans`, `Martian Mono`, `Hind Siliguri` in `public/fonts/`   |
 
 ---
@@ -35,34 +32,33 @@ technical inventory ledgers and reading paper underneath.
 | Path                     | Purpose                                                                 |
 | ------------------------ | ----------------------------------------------------------------------- |
 | `src/layouts/SiteLayout.astro` | HTML shell — synchronous theme init, metadata, production analytics |
-| `src/pages/`             | Astro file-based routes and static published Lab guide generation       |
-| `src/app/page.tsx`       | Home React view — warm ivory lid hero, Dymo nav, inventory ledgers      |
+| `src/pages/`             | Astro routes and static published Lab guide generation                 |
+| `src/components/`        | Shared Lid controls, Meander route views, and world shell               |
+| `src/lib/meander-engine.js` | Shared Meander world playback engine                                  |
+| `src/lib/guideWorlds.ts` | Published guide slug to world media mapping                             |
+| `src/lib/blogData.ts`    | Active Lab content and publication/draft state                          |
+| `src/lib/projects.ts`    | Curated repository inventory                                             |
 | `src/app/globals.css`    | Design system — `@font-face` WOFF2s, warm ivory/espresso OKLCH tokens, reset |
-| `src/app/about/`         | About — laptop underside spec chassis & placeholder Skills/Timeline slots |
-| `src/app/contact/`       | Contact — bumper card, copyable email tape, GitHub                      |
-| `src/app/lab/`           | Lab index (`?tag=` filters) & `[slug]` statically generated guides      |
-| `src/lib/blogData.ts`    | Active Lab posts with `assetId`, `isDraft`, `relatedRepo`               |
-| `src/lib/projects.ts`    | Curated public repository inventory (`PRJ-001`..`PRJ-006`)              |
-| `src/lib/theme.ts`       | `useLidTheme`, `formatDhakaClock`, `useDhakaClock`                      |
-| `src/lib/slugify.ts`     | `slugifyHeading`, `extractHeadings` (article heading IDs & TOC)         |
-| `src/components/`        | `LidHeader`, `DymoButton`, `MarkdownRenderer`, `Icons`                  |
-| `public/assets/plates/`  | Die-cut PNG sticker plates, lid texture & hinge rim                     |
-| `public/fonts/`          | Self-hosted `Hubot Sans`, `Martian Mono`, `Hind Siliguri` WOFF2         |
-| `public/images/cats/`    | Pixel cat assets                                                        |
-| `content/posts/`         | Legacy source markdown; out of sync with `blogData.ts` and not loaded at runtime |
-| `docs/archive/`          | Historical redesign plan and audit (superseded)                         |
+| `src/lib/theme.ts`       | Lid theme and Asia/Dhaka clock helpers                                  |
+| `src/lib/slugify.ts`     | Article heading IDs and table-of-contents extraction                    |
+| `public/meander/assets/` | Route-specific world clips, posters, and editorial stills               |
+| `public/assets/plates/`  | Lid sticker plates, texture, and hinge imagery                          |
+| `public/fonts/`          | Self-hosted Hubot Sans, Martian Mono, and Hind Siliguri WOFF2            |
+| `content/posts/`         | Legacy Markdown; not loaded at runtime                                   |
+| `docs/`                  | Documentation index, architecture notes, and historical archive          |
 
 ---
 
 ## Conventions
 
-- **React islands** — Astro route files render the existing React pages with `client:load`, preserving their interactive controls and SSR markup.
+- **Astro and React** — Astro owns routes and static guide generation; route wrappers and their React views/data must stay aligned.
 - **CSS Variables** — ALL colors, shadows, and fonts live in `src/app/globals.css` under `:root` / `[data-theme='dark']`. Zero hardcoded color literals in CSS Modules.
 - **Theme** — light default is warm ivory enamel (`--lid-aluminium: oklch(0.885 0.026 84)`); dark toggles `data-theme="dark"` on `<html>`, persists in `localStorage('theme')`, switches the lid to matte espresso (`oklch(0.24 0.012 66)`), and lights the single phosphor cat glow (`--glow-active: 1`). `useLidTheme` stays in sync via `storage` and the `xero-theme-change` event.
 - **Path alias** — `@/` maps to `./src/`.
 - **Self-hosted fonts** — loaded via `@font-face` from `/fonts/*.woff2` (zero external font hosts).
-- **Motion safety** — native document scrolling everywhere; CSS-only motion; `prefers-reduced-motion` static fallbacks honored. No GSAP, Lenis, Framer Motion, custom cursor, or scroll hijacking.
-- **Draft content** — `isDraft: true` Lab entries render as interactive half-peeled buttons (`aria-expanded`, `data-peeled`) and never generate routes. Active content is in `src/lib/blogData.ts`; `content/posts/` is legacy/out-of-sync reference only.
+- **Motion safety** — retain native document scrolling. Meander maps scroll progress to pre-rendered clips; reduced-motion preferences use stills. CSS interactions also honor `prefers-reduced-motion`. Do not add smooth-scroll hijacking, GSAP, Lenis, Framer Motion, or custom cursors.
+- **Meander media** — world configurations use `src/lib/meander-engine.js` and route media under `public/meander/assets/`; guide slug mappings belong in `src/lib/guideWorlds.ts`. See [the Meander architecture guide](./docs/architecture/meander-worlds.md) before changing this system.
+- **Draft content** — draft Lab entries remain non-routable teasers. `src/lib/blogData.ts` is the active source; `content/posts/` is legacy reference only.
 - **Deployment** — Astro's static output targets Vercel; published guides are generated from `getPublishedPosts()`, and the custom `404.astro` route provides the missing-sticker page.
 
 ---
@@ -70,8 +66,10 @@ technical inventory ledgers and reading paper underneath.
 ## Documentation
 
 - [README.md](./README.md) — quick start, structure, scripts
+- [docs/README.md](./docs/README.md) — documentation index
+- [docs/architecture/meander-worlds.md](./docs/architecture/meander-worlds.md) — Meander architecture and extension notes
 - [src/AGENTS.md](./src/AGENTS.md) — source module layout and patterns
 - [src/components/AGENTS.md](./src/components/AGENTS.md) — component inventory and rules
 - [PRODUCT.md](./PRODUCT.md) — users, purpose, commitments, evidence
 - [DESIGN.md](./DESIGN.md) — The Lid design system
-- [docs/archive/](./docs/archive/) — historical plan and audit
+- [docs/archive/](./docs/archive/) — historical plans and audits; not current implementation guidance

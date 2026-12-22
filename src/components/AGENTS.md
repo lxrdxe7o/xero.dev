@@ -1,22 +1,34 @@
-# src/components/ — Component Library
+# `src/components/` — React Components
 
-## Context
+This directory contains shared Lid controls and route-level Meander views.
+Astro renders these React components through `@astrojs/react`.
 
-Shared React components for inner routes and rich article rendering in "The Lid" visual system. Astro uses its React integration to server-render these components and hydrate interactive pages.
-
-**Parent context:** [AGENTS.md](../AGENTS.md)
+**Parent:** [src/AGENTS.md](../AGENTS.md)
 
 ## Component Inventory
 
-| Component | File | Purpose |
-| --- | --- | --- |
-| `LidHeader` | `LidHeader.tsx` | Inner-route warm ivory/espresso lid band, `lxrdxe7o.dev` logo, live Dhaka BST clock, Dymo tape nav & theme toggle |
-| `DymoButton` | `DymoButton.tsx` | Hand-cut PVC Dymo tape button with embossed glyph relief, feed-roller crimps, peel-tab lift, and mechanical toggle reel |
-| `MarkdownRenderer` | `MarkdownRenderer.tsx` | Markdown prose (`Hubot Sans` display/headings with IDs) and vinyl-black code plates with Dymo `COPY` button |
-| `Icons` | `Icons.tsx` | Consistent 1-stroke SVG arrow and checkmark icons (`ArrowRightIcon`, `ArrowLeftIcon`, `ArrowUpRightIcon`, `CheckIcon`) |
+| Component | Purpose |
+| --- | --- |
+| `MeanderPortfolio` | Home world and home inventory |
+| `MeanderWorldShell` | Shared world chrome and engine lifecycle |
+| `MeanderAbout` | About route world |
+| `MeanderLab` | Lab index world, filters, and draft teasers |
+| `MeanderGuidePrelude` | Guide world intro before the article |
+| `MeanderContact` | Contact route world and copy action |
+| `MeanderNotFound` | Custom 404 world |
+| `LidHeader`, `DymoButton` | Lid navigation, theme, and action controls |
+| `MarkdownRenderer` | Guide prose, code plates, and copy control |
+| `Icons` | Shared inline SVG icons |
 
 ## Patterns
 
-1. Co-located `.module.css` using only `src/app/globals.css` custom properties.
-2. Client components mark `'use client'` and synchronize theme changes across `document.documentElement[data-theme]`, `localStorage('theme')`, and `'xero-theme-change'` events.
-3. Hydrate time/browser-only values cleanly after mount so SSR matches client initial render without hydration errors.
+1. Keep component styles co-located in `.module.css` files and consume shared
+   design tokens from `src/app/globals.css`.
+2. Keep Meander route media/configuration in the route component or its
+   dedicated data module; use `MeanderWorldShell` for shared playback UI.
+3. Clean up engine instances and browser event listeners when components
+   unmount.
+4. Keep keyboard interactions, visible focus, touch targets, and
+   `prefers-reduced-motion` behavior equivalent to pointer interactions.
+5. Hydrate browser-only state without changing the server-rendered initial
+   content unexpectedly.

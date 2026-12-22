@@ -222,7 +222,7 @@ components:
 
 The interface models the lid of xero's own laptop (`lxrdxe7o.dev` laser-engraved on the shell, lowercase `xero` across personal copy): a **warm ivory enamel lid** bombed around the perimeter with die-cut vinyl stickers, navigated with crooked embossed Dymo label tapes, and separated from calm technical inventory ledgers underneath by a machined hinge rim. Switching to dark mode turns the lid into a **matte espresso shell** and lights a single glow-in-the-dark phosphor cat sticker while keeping printed vinyl cards crisp against the darker metal.
 
-This system explicitly rejects generic dark-terminal portfolios, brutalist file-folder metaphors, heavy scroll-hijacking libraries (GSAP/Lenis/Framer Motion), custom cursors, decorative text-scramble effects, synthetic stats or star counters, and unverified social link badges. Every surface favors tactile hardware materials, adhesive depth, pure CSS peel transitions, and fast legibility for long-form Linux setup guides. The legacy token names (`--lid-aluminium`, `--ground-paper`) are kept for continuity, but their measured values are the warm ivory/espresso palette below.
+This system explicitly rejects generic dark-terminal portfolios, brutalist file-folder metaphors, smooth-scroll hijacking libraries (GSAP/Lenis/Framer Motion), custom cursors, decorative text-scramble effects, synthetic stats or star counters, and unverified social link badges. Native document scrolling remains intact; Meander's engine links scroll progress to pre-rendered world clips and uses stills for reduced-motion preferences. The Lid's materials, CSS interactions, and calm reading surfaces remain the shared design foundation. The legacy token names (`--lid-aluminium`, `--ground-paper`) are kept for continuity, but their measured values are the warm ivory/espresso palette below.
 
 **Key Characteristics:**
 - Warm ivory enamel lid (`--lid-aluminium: oklch(0.885 0.026 84)`) in light mode and matte espresso (`oklch(0.24 0.012 66)`) in dark mode, textured with a repeating fine grain layer whose filter and opacity switch with the theme.
@@ -230,6 +230,23 @@ This system explicitly rejects generic dark-terminal portfolios, brutalist file-
 - Warm-white die-cut vinyl bumper cards and stamped asset tags (`LAB-001`, `PRJ-001`) paired with rasterized pixel-cat and stack vinyl sticker plates.
 - Interactive half-peeled draft stickers (`COMING SOON`) that lift on hover, focus, or click for a partial tease without opening dead routes.
 - Quiet, high-contrast warm-paper ledgers and `68ch` reading sheets below the machined hinge rim using self-hosted `Hubot Sans`, `Martian Mono`, and `Hind Siliguri`.
+
+## Meander World Layer
+
+Meander adds route-specific, pre-rendered 3D worlds without replacing The Lid's
+material system or the article reading surface. Worlds pair silent scene clips
+with poster stills and semantic HTML for navigation and actions. Native
+scrolling drives the scene sequence; reduced-motion users receive a still
+presentation. The full route/media map and extension rules live in
+[docs/architecture/meander-worlds.md](./docs/architecture/meander-worlds.md).
+
+Treat route-specific diorama art as a cinematic layer, not a second UI palette:
+keep labels, controls, project data, filters, and article copy in HTML using
+the shared design tokens. Keep long-form guides on calm paper below the
+Meander prelude.
+
+The token and component details below describe The Lid surfaces. For current
+route composition and media ownership, use the linked architecture guide.
 
 ## Colors
 Measured in perceptual OKLCH inside `src/app/globals.css`, the palette pairs warm ivory/espresso lid metals and warm paper with flat safety-orange, cobalt, embossed red tape, and a lone dark-mode phosphor accent. All color custom properties are declared on `:root`; `[data-theme='dark']` overrides only the surfaces, inks, and hardware tokens that change with the lid.
