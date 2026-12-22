@@ -1,11 +1,33 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import LabPage from '../../app/lab/page';
+import MeanderLab from '../../components/MeanderLab';
+import { blogPosts, getPublishedPosts } from '../../lib/blogData';
 
 const title = 'Lab // xero.dev';
-const description = 'Experiments, Arch + Hyprland setup guides, and developer field notes by xero.';
+const description =
+  'Scroll through the xero.dev Lab observatory: Arch + Hyprland dotfiles, KrakenVim, Nullwave, Hachi, and staged drafts.';
+const published = getPublishedPosts();
 ---
 
 <SiteLayout title={title} description={description}>
-  <LabPage client:load />
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/meander/assets/lab/lab-atrium.webp"
+    fetchpriority="high"
+  />
+  <MeanderLab posts={blogPosts} client:load />
+  <noscript>
+    <main style="max-width:52ch;margin:12vh auto;padding:0 24px;font:1.05rem/1.6 system-ui,sans-serif">
+      <h1>Lab Notes &amp; Ricing Guides</h1>
+      <ul>
+        {published.map((p) => (
+          <li>
+            <a href={`/lab/${p.slug}`}>{p.title}</a>
+          </li>
+        ))}
+      </ul>
+    </main>
+  </noscript>
 </SiteLayout>

@@ -17,6 +17,7 @@ function mountMeander(container, config) {
     return { destroy() {}, jumpTo() {}, layout() {}, setMotionOverride() {} };
   }
 
+  const isPrelude = config.mode === 'prelude';
   const DIVE_W = config.diveScroll || 1.3;
   const CONN_W = config.connScroll || 0.9;
   const CROSSFADE = config.crossfade != null ? config.crossfade : 0.12;
@@ -24,10 +25,24 @@ function mountMeander(container, config) {
     typeof config.onStateChange === 'function' ? config.onStateChange : null;
 
   // ---- environment ----
+  const FLIGHT_STORAGE_KEY = 'meander-flight';
+  const readStoredFlight = () => {
+    try {
+      return window.localStorage.getItem(FLIGHT_STORAGE_KEY) !== 'off';
+    } catch {
+      return true;
+    }
+  };
+  const writeStoredFlight = (enabled) => {
+    try {
+      window.localStorage.setItem(FLIGHT_STORAGE_KEY, enabled ? 'on' : 'off');
+    } catch {}
+  };
+
   const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   let osReduced = reduceMQ.matches;
-  let motionOverride = false;
-  let effectiveReduce = osReduced && !motionOverride;
+  let motionOverride = readStoredFlight();
+  let effectiveReduce = !motionOverride;
   const coarse = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   const smallMQ = window.matchMedia('(max-width: 860px)');
   const isMobile = () => coarse || smallMQ.matches;
@@ -59,6 +74,7 @@ function mountMeander(container, config) {
 
   injectCSS();
   container.classList.add('meander-root');
+  if (isPrelude) container.classList.add('meander-root--prelude');
   container.classList.toggle('is-reduced', effectiveReduce);
 
   // ---- segment chain: dive0, conn0, dive1, ... diveN-1 ----
@@ -151,7 +167,14 @@ function mountMeander(container, config) {
   hint.appendChild(hintText);
   hint.appendChild(mk('i'));
   const track = mk('div', 'meander-track', { 'aria-hidden': 'true' });
-  [sky, scrollbar, topbar, stage, copylayer, route, hint, track].forEach(add);
+  if (N === 1) route.style.display = 'none';
+  if (isPrelude) {
+    const sticky = mk('div', 'meander-sticky');
+    [sky, stage, copylayer, hint].forEach((n) => sticky.appendChild(n));
+    [sticky, track].forEach(add);
+  } else {
+    [sky, scrollbar, topbar, stage, copylayer, route, hint, track].forEach(add);
+  }
 
   SEGMENTS.forEach((s, idx) => {
     const scene = mk('div', 'meander-scene');
@@ -262,9 +285,14 @@ function mountMeander(container, config) {
 
   let vh = window.innerHeight;
   let totalW = 0;
+  let containerTop = 0;
   let activeIndex = -1;
   let laidOutW = window.innerWidth;
-  let targetY = window.scrollY || window.pageYOffset || 0;
+  const readScrollY = () => {
+    const sy = window.scrollY || window.pageYOffset || 0;
+    return isPrelude ? clamp(sy - containerTop, 0, Math.max(1, totalW * vh)) : sy;
+  };
+  let targetY = readScrollY();
   let smoothY = targetY;
 
   function emitState(force) {
@@ -284,6 +312,7 @@ function mountMeander(container, config) {
     if (destroyed) return;
     vh = window.innerHeight;
     laidOutW = window.innerWidth;
+    containerTop = container.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
     let off = 0;
     SEGMENTS.forEach((s) => {
       s.start = off * vh;
@@ -291,8 +320,18 @@ function mountMeander(container, config) {
       s.end = off * vh;
     });
     totalW = off;
-    track.style.height = totalW * vh + vh + 'px';
-    targetY = window.scrollY || window.pageYOffset || 0;
+    if (isPrelude) {
+      if (effectiveReduce) {
+        container.style.height = 'auto';
+        track.style.height = '0px';
+      } else {
+        container.style.height = totalW * vh + vh + 'px';
+        track.style.height = '1px';
+      }
+    } else {
+      track.style.height = totalW * vh + vh + 'px';
+    }
+    targetY = readScrollY();
     smoothY = targetY;
     renderAt(smoothY);
     emitState(true);
@@ -314,7 +353,7 @@ function mountMeander(container, config) {
     if (idx === 0) dest = 0;
     else if (idx === N - 1) dest = seg.start + (seg.end - seg.start) * 0.75;
     window.scrollTo({
-      top: dest,
+      top: (isPrelude ? containerTop : 0) + dest,
       behavior: effectiveReduce ? 'auto' : 'smooth',
     });
     wake();
@@ -454,13 +493,14 @@ function mountMeander(container, config) {
       const before = y < seg.start;
       const after = y > seg.end;
       let cop;
-      if (i === 0) cop = after ? 0 : smooth(1 - pr / 0.65);
+      if (N === 1) cop = isPrelude ? smooth(1 - Math.max(0, (pr - 0.55) / 0.45)) : 1;
+      else if (i === 0) cop = after ? 0 : smooth(1 - pr / 0.65);
       else if (i === N - 1) cop = before ? 0 : smooth(pr / 0.4);
       else cop = before || after ? 0 : smooth(1 - Math.abs(pr - 0.5) / 0.5);
       if (cop > maxCop) maxCop = cop;
       const c = copies[i];
       c.style.opacity = String(cop);
-      c.style.transform = effectiveReduce ? 'none' : `translateY(${(0.5 - pr) * 3.5}vh)`;
+      c.style.transform = effectiveReduce || (N === 1 && !isPrelude) ? 'none' : `translateY(${(0.5 - pr) * 3.5}vh)`;
       const interactive = cop > 0.5;
       c.style.pointerEvents = interactive ? 'auto' : 'none';
       interactives[i].forEach((node) => {
@@ -584,7 +624,7 @@ function mountMeander(container, config) {
     window,
     'scroll',
     () => {
-      targetY = window.scrollY || window.pageYOffset || 0;
+      targetY = readScrollY();
       wake();
     },
     { passive: true },
@@ -601,7 +641,7 @@ function mountMeander(container, config) {
   });
 
   function applyMotionState() {
-    effectiveReduce = osReduced && !motionOverride;
+    effectiveReduce = !motionOverride;
     container.classList.toggle('is-reduced', effectiveReduce);
     if (particlesEnabled && !effectiveReduce && particles.childElementCount === 0 && !coarse) {
       seedParticles(particles);
@@ -611,13 +651,15 @@ function mountMeander(container, config) {
       if (SEGMENTS[1]) loadClip(SEGMENTS[1]);
       pumpPreloadQueue();
     }
-    renderAt(smoothY);
+    if (isPrelude) layout();
+    else renderAt(smoothY);
     emitState(true);
     wake();
   }
 
   function setMotionOverride(enabled) {
     motionOverride = Boolean(enabled);
+    writeStoredFlight(motionOverride);
     applyMotionState();
   }
 
@@ -645,7 +687,8 @@ function mountMeander(container, config) {
     });
     blobUrls.forEach((u) => URL.revokeObjectURL(u));
     created.forEach((n) => n.remove());
-    container.classList.remove('meander-root', 'is-reduced');
+    container.classList.remove('meander-root', 'meander-root--prelude', 'is-reduced');
+    container.style.removeProperty('height');
     container.style.removeProperty('--meander-accent');
   }
 
@@ -696,7 +739,13 @@ function injectCSS() {
     --meander-font-display:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;
     --meander-font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
     color:var(--meander-ink);font-family:var(--meander-font-body);}
-  html,body{margin:0;background:var(--meander-bg,#F5EDE0);overflow-x:clip;}
+  html:has(.meander-root:not(.meander-root--prelude)),html:has(.meander-root:not(.meander-root--prelude)) body{margin:0;background:var(--meander-bg,#F5EDE0);overflow-x:clip;}
+  .meander-root--prelude{position:relative;width:100%;background:var(--meander-bg);overflow-x:clip;}
+  .meander-root--prelude .meander-sticky{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;background:var(--meander-bg);}
+  .meander-root--prelude.is-reduced .meander-sticky{position:relative;height:clamp(420px,68svh,640px);}
+  .meander-root--prelude.is-reduced .meander-hint{display:none;}
+  .meander-root--prelude .meander-sky,.meander-root--prelude .meander-stage,.meander-root--prelude .meander-copylayer{position:absolute;inset:0;}
+  .meander-root--prelude .meander-hint{position:absolute;bottom:24px;}
   .meander-root :focus-visible{outline:3px solid var(--meander-accent);outline-offset:3px;border-radius:6px;}
   .meander-sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--meander-bg);}
   .meander-sky__grad{position:absolute;inset:-10%;background:linear-gradient(178deg,color-mix(in srgb,var(--meander-accent) 12%,var(--meander-bg)) 0%,var(--meander-bg) 55%,color-mix(in srgb,var(--meander-accent) 6%,var(--meander-bg)) 100%);}
@@ -706,10 +755,8 @@ function injectCSS() {
   .meander-pt::before{content:"";position:absolute;inset:0;border-radius:50%;}
   .meander-pt--dot::before{background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--meander-accent) 60%,#000),#000 82%);}
   .meander-pt--ring::before{background:transparent;border:2px solid color-mix(in srgb,var(--meander-accent) 55%,transparent);}
-  @media (prefers-reduced-motion:no-preference){
-    .meander-pt{animation:meander-drift linear infinite;}
-    .meander-hint i::after{animation:meander-wheel 1.7s ease-in-out infinite;}
-  }
+  .meander-root:not(.is-reduced) .meander-pt{animation:meander-drift linear infinite;}
+  .meander-root:not(.is-reduced) .meander-hint i::after{animation:meander-wheel 1.7s ease-in-out infinite;}
   @keyframes meander-drift{0%{opacity:0;transform:scale(var(--meander-sc)) translate(0,12vh) rotate(0)}12%{opacity:.5}88%{opacity:.45}100%{opacity:0;transform:scale(var(--meander-sc)) translate(4vw,-22vh) rotate(210deg)}}
   .meander-scrollbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:color-mix(in srgb,var(--meander-accent) 14%,transparent);}
   .meander-scrollbar span{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--meander-accent);}
@@ -727,8 +774,8 @@ function injectCSS() {
   .meander-scene.has-clip .meander-scene__still{opacity:0;} .meander-scene__video{z-index:1;}
   .is-reduced .meander-scene__video{display:none;} .is-reduced .meander-scene.has-clip .meander-scene__still{opacity:1;} .is-reduced .meander-particles{display:none;}
   .meander-copylayer{position:fixed;inset:0;z-index:20;pointer-events:none;}
-  .meander-copylayer::before{content:"";position:absolute;inset:0;width:min(52vw,680px);opacity:var(--meander-scrim-op,1);background:linear-gradient(90deg,color-mix(in srgb,var(--meander-bg) 88%,transparent) 0%,color-mix(in srgb,var(--meander-bg) 70%,transparent) 44%,color-mix(in srgb,var(--meander-bg) 28%,transparent) 74%,transparent 100%);}
-  .meander-copy{position:absolute;left:clamp(18px,5vw,64px);top:46%;transform:translateY(-50%);width:min(42vw,460px);opacity:0;will-change:opacity,transform;}
+  .meander-copylayer::before{content:"";position:absolute;inset:0;width:min(52vw,680px);opacity:var(--meander-scrim-op,1);background:linear-gradient(90deg,color-mix(in srgb,var(--meander-bg) 94%,transparent) 0%,color-mix(in srgb,var(--meander-bg) 82%,transparent) 44%,color-mix(in srgb,var(--meander-bg) 42%,transparent) 74%,transparent 100%);}
+  .meander-copy{position:absolute;left:clamp(18px,5vw,64px);top:42%;transform:translateY(-50%);width:min(42vw,460px);opacity:0;will-change:opacity,transform;}
   .meander-copy__meta{display:flex;align-items:center;gap:10px;}
   .meander-copy__num{font-family:var(--font-mono,ui-monospace,Menlo,monospace);font-size:.74rem;letter-spacing:.12em;color:var(--meander-ink-soft);}
   .meander-copy__badge{font-family:var(--font-mono,ui-monospace,Menlo,monospace);font-size:.66rem;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:4px;background:color-mix(in srgb,var(--meander-accent) 16%,transparent);color:color-mix(in srgb,var(--meander-accent) 70%,var(--meander-ink));border:1px solid color-mix(in srgb,var(--meander-accent) 30%,transparent);}
@@ -763,8 +810,8 @@ function injectCSS() {
   .meander-track{position:relative;z-index:1;width:100%;pointer-events:none;}
   @media (max-width:860px){
     .meander-nav{display:none;}
-    .meander-copylayer::before{width:100%;height:64%;top:auto;bottom:0;background:linear-gradient(0deg,color-mix(in srgb,var(--meander-bg) 92%,transparent) 12%,color-mix(in srgb,var(--meander-bg) 74%,transparent) 52%,transparent 100%);}
-    .meander-copy{left:clamp(16px,4.5vw,28px);right:clamp(16px,4.5vw,28px);top:auto;bottom:calc(clamp(138px,17dvh,172px) + env(safe-area-inset-bottom));transform:none;width:auto;max-width:560px;}
+    .meander-copylayer::before{width:100%;height:64%;top:auto;bottom:0;background:linear-gradient(0deg,color-mix(in srgb,var(--meander-bg) 96%,transparent) 12%,color-mix(in srgb,var(--meander-bg) 84%,transparent) 52%,transparent 100%);}
+    .meander-copy{left:clamp(16px,4.5vw,28px);right:clamp(16px,4.5vw,28px);top:auto;bottom:calc(clamp(158px,19dvh,192px) + env(safe-area-inset-bottom));transform:none;width:auto;max-width:560px;}
     .meander-copy__title{font-size:clamp(1.7rem,7vw,2.4rem);}
     .meander-copy__body{max-width:none;font-size:clamp(.92rem,3.4vw,1.02rem);}
     .meander-copy__cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px;}

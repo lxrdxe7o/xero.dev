@@ -1,7 +1,9 @@
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from '@/components/Icons';
 import LidHeader from '@/components/LidHeader';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
+import MeanderGuidePrelude from '@/components/MeanderGuidePrelude';
 import { getPublishedPosts, type BlogPost } from '@/lib/blogData';
+import { getGuideWorld } from '@/lib/guideWorlds';
 import { extractHeadings } from '@/lib/slugify';
 import ArticleToc from './ArticleToc';
 import styles from './page.module.css';
@@ -11,12 +13,14 @@ export default function BlogPostPage({ post }: { post: BlogPost }) {
   const currentIndex = published.findIndex((p) => p.slug === post.slug);
   const nextPost = published[(currentIndex + 1) % published.length];
   const headings = extractHeadings(post.content);
+  const world = getGuideWorld(post.slug);
 
   return (
     <div className={styles.page}>
       <LidHeader sectionTag={`${post.assetId} // GUIDE`} pathname={`/lab/${post.slug}`} />
+      {world ? <MeanderGuidePrelude post={post} world={world} /> : null}
 
-      <main className={styles.wrapper}>
+      <main id="article-sheet" className={styles.wrapper}>
         <header className={styles.titlePlate}>
           <div className={styles.titlePlateInner}>
             <h1 className={styles.title}>{post.title}</h1>

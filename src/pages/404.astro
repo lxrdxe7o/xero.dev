@@ -1,8 +1,31 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import NotFoundPage from '../app/not-found';
+import MeanderNotFound from '../components/MeanderNotFound';
+
+const title = '404 // Missing Sticker — xero.dev';
+const description =
+  'Nothing is stuck to this corner of the lid anymore, or it is still a draft waiting to cure.';
 ---
 
-<SiteLayout>
-  <NotFoundPage client:load />
+<SiteLayout title={title} description={description}>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/meander/assets/notfound/notfound-peeled.webp"
+    fetchpriority="high"
+  />
+  <MeanderNotFound client:load />
+  <noscript>
+    <main style="max-width:48ch;margin:16vh auto;padding:0 24px;font:1.05rem/1.6 system-ui,sans-serif">
+      <h1>404 — someone peeled this one off.</h1>
+      <p>
+        Nothing is stuck to this corner of the lid anymore, or it&apos;s still a
+        draft waiting to cure.
+      </p>
+      <p>
+        <a href="/">RETURN TO LID</a> · <a href="/lab">BROWSE THE LAB</a>
+      </p>
+    </main>
+  </noscript>
 </SiteLayout>

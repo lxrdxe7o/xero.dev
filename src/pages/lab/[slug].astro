@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import BlogPostPage from '../../app/lab/[slug]/page';
 import { getPublishedPosts, type BlogPost } from '../../lib/blogData';
+import { getGuideWorld } from '../../lib/guideWorlds';
 
 export function getStaticPaths() {
   return getPublishedPosts().map((post) => ({
@@ -11,8 +12,18 @@ export function getStaticPaths() {
 }
 
 const { post } = Astro.props as { post: BlogPost };
+const world = getGuideWorld(post.slug);
 ---
 
-<SiteLayout>
+<SiteLayout title={`${post.title} // xero.dev`} description={post.excerpt}>
+  {world ? (
+    <link
+      slot="head"
+      rel="preload"
+      as="image"
+      href={world.still}
+      fetchpriority="high"
+    />
+  ) : null}
   <BlogPostPage post={post} client:load />
 </SiteLayout>

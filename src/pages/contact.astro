@@ -1,11 +1,28 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import ContactPage from '../app/contact/page';
+import MeanderContact from '../components/MeanderContact';
 
 const title = 'Contact // xero.dev';
-const description = 'Say hi to xero via email or GitHub.';
+const description =
+  'Scroll through the Dhaka rooftop signal tower, Dymo press, and clay dispatch to say hi to xero via email or GitHub.';
 ---
 
 <SiteLayout title={title} description={description}>
-  <ContactPage client:load />
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/meander/assets/contact/contact-tower.webp"
+    fetchpriority="high"
+  />
+  <MeanderContact client:load />
+  <noscript>
+    <main style="max-width:48ch;margin:16vh auto;padding:0 24px;font:1.05rem/1.6 system-ui,sans-serif">
+      <h1>say hi.</h1>
+      <p>
+        Email: <a href="mailto:ishrak7106@gmail.com">ishrak7106@gmail.com</a> ·{' '}
+        <a href="https://github.com/lxrdxe7o">github.com/lxrdxe7o</a>
+      </p>
+    </main>
+  </noscript>
 </SiteLayout>

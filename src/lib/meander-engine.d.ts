@@ -49,6 +49,7 @@ export interface MeanderState {
 }
 
 export interface MeanderConfig {
+  mode?: 'full' | 'prelude';
   brand?: MeanderBrand;
   cta?: MeanderLink;
   hint?: string;

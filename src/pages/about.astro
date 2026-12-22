@@ -1,12 +1,32 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import AboutPage from '../app/about/page';
+import MeanderAbout from '../components/MeanderAbout';
 
-const title = 'About // Ishraful Haque';
+const title = 'About // Ishraful Haque — xero.dev';
 const description =
-  'Ishraful Haque is an avid Linux enthusiast from Dhaka, building Rust terminal apps, a Quickshell desktop, and Neovim tooling.';
+  'Scroll through Ishraful Haque (xero)’s Dhaka workshop, laptop underside spec chassis, skills rack, and 2026 timeline.';
 ---
 
 <SiteLayout title={title} description={description}>
-  <AboutPage client:load />
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/meander/assets/about/about-dhaka.webp"
+    fetchpriority="high"
+  />
+  <MeanderAbout client:load />
+  <noscript>
+    <main style="max-width:48ch;margin:16vh auto;padding:0 24px;font:1.05rem/1.6 system-ui,sans-serif">
+      <h1>Hey, I&apos;m Ishrak (xero).</h1>
+      <p>
+        Linux enthusiast in Dhaka building Rust terminal apps (hachi, nullwave-cli),
+        a QML Wayland shell (xero-shell), and KrakenVim.
+      </p>
+      <p>
+        <a href="/lab">The Lab</a> · <a href="/contact">Contact</a> ·{' '}
+        <a href="https://github.com/lxrdxe7o">GitHub</a>
+      </p>
+    </main>
+  </noscript>
 </SiteLayout>

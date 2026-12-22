@@ -1,0 +1,45 @@
+.copyTape {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 3px;
+  background: linear-gradient(
+    172deg,
+    var(--dymo-black-top) 0%,
+    var(--dymo-black) 55%,
+    var(--dymo-shade) 100%
+  );
+  color: var(--dymo-ink);
+  border: 1px solid var(--meander-dock-border);
+  box-shadow: var(--shadow-dymo);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-peel), background-color 140ms ease;
+}
+
+.copyTape:hover {
+  transform: translateY(-1px);
+}
+
+.copyTapeCopied {
+  background: var(--badge-copied);
+  color: var(--sticker-ink);
+}
+
+@media (max-width: 860px) {
+  .copyTape {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copyTape {
+    transition: none;
+  }
+}

@@ -260,16 +260,16 @@
   --meander-draft-ink: oklch(0.32 0.07 65);
 }
 
-/* Lock ivory canvas & scrollbar when Meander 3D world is active */
-html:has(.meander-root),
-html:has(.meander-root) body {
+/* Lock ivory canvas & scrollbar when full-screen Meander 3D world is active */
+html:has(.meander-root:not(.meander-root--prelude)),
+html:has(.meander-root:not(.meander-root--prelude)) body {
   background-color: var(--meander-canvas-ivory);
   color: var(--sticker-ink);
 }
-html:has(.meander-root)::-webkit-scrollbar-track {
+html:has(.meander-root:not(.meander-root--prelude))::-webkit-scrollbar-track {
   background: var(--meander-canvas-ivory);
 }
-html:has(.meander-root)::-webkit-scrollbar-thumb {
+html:has(.meander-root:not(.meander-root--prelude))::-webkit-scrollbar-thumb {
   background: var(--sticker-ink-muted);
 }
 

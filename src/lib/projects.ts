@@ -9,6 +9,7 @@ export interface ProjectItem {
   docsUrl?: string;
   kind: "sys" | "sec" | "tool" | "cat";
   stickerPlate: string;
+  dioramaBadge: string;
 }
 
 export const projects: ProjectItem[] = [
@@ -23,6 +24,7 @@ export const projects: ProjectItem[] = [
     url: "https://github.com/lxrdxe7o/hachi",
     kind: "sys",
     stickerPlate: "/assets/plates/sticker-hachi.png",
+    dioramaBadge: "/meander/assets/editorial/prj-hachi.webp",
   },
   {
     id: "PRJ-002",
@@ -35,6 +37,7 @@ export const projects: ProjectItem[] = [
     url: "https://github.com/lxrdxe7o/nullwave-cli",
     kind: "tool",
     stickerPlate: "/assets/plates/sticker-draft-rust-plate.png",
+    dioramaBadge: "/meander/assets/editorial/prj-nullwave.webp",
   },
   {
     id: "PRJ-003",
@@ -48,6 +51,7 @@ export const projects: ProjectItem[] = [
     docsUrl: "https://lxrdxe7o.github.io/KrakenVim-Press/",
     kind: "tool",
     stickerPlate: "/assets/plates/sticker-neovim.png",
+    dioramaBadge: "/meander/assets/editorial/prj-krakenvim.webp",
   },
   {
     id: "PRJ-004",
@@ -60,6 +64,7 @@ export const projects: ProjectItem[] = [
     url: "https://github.com/lxrdxe7o/dotfiles",
     kind: "sys",
     stickerPlate: "/assets/plates/sticker-dotfiles.png",
+    dioramaBadge: "/meander/assets/editorial/prj-dotfiles.webp",
   },
   {
     id: "PRJ-005",
@@ -72,6 +77,7 @@ export const projects: ProjectItem[] = [
     url: "https://github.com/lxrdxe7o/xero-shell",
     kind: "sys",
     stickerPlate: "/assets/plates/sticker-xero-shell.png",
+    dioramaBadge: "/meander/assets/editorial/prj-xero-shell.webp",
   },
   {
     id: "PRJ-006",
@@ -84,5 +90,6 @@ export const projects: ProjectItem[] = [
     url: "https://github.com/lxrdxe7o/DeadDrop",
     kind: "sec",
     stickerPlate: "/assets/plates/sticker-deaddrop.png",
+    dioramaBadge: "/meander/assets/editorial/prj-deaddrop.webp",
   },
 ];
