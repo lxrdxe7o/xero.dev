@@ -1,8 +1,31 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import HomePage from '../app/page';
+import MeanderPortfolio from '../components/MeanderPortfolio';
 ---
 
-<SiteLayout>
-  <HomePage client:load />
+<SiteLayout
+  title="xero.dev — 3D Scrollable World Portfolio"
+  description="Scroll to fly through xero's Dhaka Linux workshop, Arch + Hyprland rice, KrakenVim forge, Rust terminal bench, and The Lab."
+>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/meander/assets/lid.webp"
+    fetchpriority="high"
+  />
+  <MeanderPortfolio client:load />
+  <noscript>
+    <main style="max-width:48ch;margin:16vh auto;padding:0 24px;font:1.05rem/1.6 system-ui,sans-serif">
+      <h1>xero.dev</h1>
+      <p>
+        This 3D scroll-world portfolio needs JavaScript to scrub the camera flight.
+        You can still browse the rest of the site directly:
+      </p>
+      <p>
+        <a href="/lab">The Lab</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> ·
+        <a href="https://github.com/lxrdxe7o">GitHub</a>
+      </p>
+    </main>
+  </noscript>
 </SiteLayout>

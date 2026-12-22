@@ -1,0 +1,361 @@
+.world {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--meander-canvas-ivory);
+  color: var(--sticker-ink);
+}
+
+/* Bottom-right telemetry pill stacked cleanly above the dock (keeps left reading column clear) */
+.telemetryBar {
+  position: fixed;
+  right: clamp(16px, 3vw, 28px);
+  bottom: calc(clamp(16px, 3vw, 28px) + 56px);
+  z-index: 205;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.clockPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background-color: var(--meander-dock-bg);
+  border: 1px solid var(--meander-dock-border);
+  box-shadow: var(--meander-dock-shadow);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--sticker-ink);
+  white-space: nowrap;
+}
+
+.clockDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--meander-accent-rustbench);
+  flex-shrink: 0;
+}
+
+.kbdHint {
+  color: var(--sticker-ink-muted);
+  font-weight: 500;
+}
+
+.motionPill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background-color: var(--dymo-black);
+  color: var(--dymo-ink);
+  border: 1px solid var(--meander-dock-border);
+  box-shadow: var(--meander-dock-shadow);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.motionPill:hover {
+  background-color: var(--vinyl-orange);
+  color: var(--on-accent-ink);
+}
+
+/* Bottom-right navigation dock */
+.siteDock {
+  position: fixed;
+  right: clamp(16px, 3vw, 28px);
+  bottom: clamp(16px, 3vw, 28px);
+  z-index: 210;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 6px;
+  background-color: var(--meander-dock-bg);
+  border: 1px solid var(--meander-dock-border);
+  box-shadow: var(--meander-dock-shadow);
+}
+
+.dockLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sticker-ink);
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.dockLink:hover {
+  background-color: var(--dymo-black);
+  color: var(--dymo-ink);
+}
+
+.dockLinkPrimary {
+  background-color: var(--vinyl-orange);
+  color: var(--on-accent-ink);
+}
+
+.dockLinkPrimary:hover {
+  background-color: var(--vinyl-orange-hover);
+  color: var(--on-accent-ink);
+}
+
+/* Slide-over World Inventory Drawer */
+.drawerScrim {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background-color: var(--meander-drawer-scrim);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drawerPanel {
+  width: min(460px, 100vw);
+  height: 100%;
+  background-color: var(--meander-drawer-bg);
+  color: var(--sticker-ink);
+  border-left: 1px solid var(--meander-dock-border);
+  box-shadow: var(--meander-drawer-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--meander-dock-border);
+}
+
+.drawerTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--sticker-ink);
+}
+
+.drawerSubtitle {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sticker-ink-muted);
+}
+
+.drawerClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--meander-dock-border);
+  background-color: var(--meander-card-bg);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--sticker-ink);
+  cursor: pointer;
+}
+
+.drawerClose:hover {
+  background-color: var(--dymo-black);
+  color: var(--dymo-ink);
+}
+
+.drawerBody {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 18px 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.drawerSectionTitle {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sticker-ink-muted);
+}
+
+.sceneChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sceneChip {
+  padding: 7px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--meander-dock-border);
+  background-color: var(--meander-card-bg);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--sticker-ink);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.sceneChip:hover {
+  border-color: var(--vinyl-orange);
+}
+
+.sceneChipActive {
+  background-color: var(--dymo-black);
+  color: var(--dymo-ink);
+  border-color: var(--dymo-black);
+}
+
+.drawerList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawerItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  background-color: var(--meander-card-bg);
+  border: 1px solid var(--meander-card-border);
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.drawerItemLink:hover {
+  border-color: var(--vinyl-orange);
+  transform: translateY(-1px);
+}
+
+.drawerItemTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.drawerItemName {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--sticker-ink);
+}
+
+.drawerItemBadge {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--meander-surface-subtle);
+  color: var(--sticker-ink-muted);
+  white-space: nowrap;
+}
+
+.drawerItemBadgeDraft {
+  background-color: var(--meander-draft-bg);
+  color: var(--meander-draft-ink);
+}
+
+.drawerItemDesc {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--sticker-ink-muted);
+}
+
+.drawerItemMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--sticker-ink-muted);
+}
+
+.drawerInlineLink {
+  color: var(--vinyl-cobalt);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 1120px) {
+  .kbdHint {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .telemetryBar {
+    display: none;
+  }
+
+  .siteDock {
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    justify-content: space-between;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .dockLink {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 0 6px;
+    font-size: 0.66rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dockLink,
+  .motionPill,
+  .sceneChip,
+  .drawerItem {
+    transition: none;
+  }
+}

@@ -1,3 +1,5 @@
+@layer base, meander;
+
 /* Self-hosted design typography (WOFF2 in /public/fonts, zero external font hosts) */
 
 @font-face {
@@ -225,62 +227,168 @@
     0 1px 2px oklch(0.04 0.005 65 / 0.45);
 }
 
-/* Base Reset */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+/* Meander 3D Scroll-World tokens (matches #F5F1E8 matte clay diorama canvas) */
+:root,
+.meander-root,
+[data-theme='dark'] .meander-root {
+  --meander-canvas-ivory: oklch(0.957 0.012 87);
+  --meander-bg: var(--meander-canvas-ivory);
+  --meander-ink: var(--sticker-ink);
+  --meander-ink-soft: var(--sticker-ink-muted);
+  --meander-accent: var(--vinyl-orange);
+  --meander-accent-lid: var(--vinyl-orange);
+  --meander-accent-hyprland: var(--vinyl-cobalt);
+  --meander-accent-krakenvim: var(--vinyl-crimson);
+  --meander-accent-rustbench: oklch(0.55 0.13 155);
+  --meander-accent-finale: var(--vinyl-orange);
+  --meander-font-display: var(--font-display);
+  --meander-font-body: var(--font-display);
+  --meander-dock-bg: oklch(0.988 0.006 88 / 0.94);
+  --meander-dock-border: oklch(0.215 0.012 70 / 0.16);
+  --meander-dock-shadow: 0 4px 14px oklch(0.14 0.012 65 / 0.12);
+  --meander-card-bg: oklch(0.988 0.006 88 / 0.94);
+  --meander-card-bg-hover: oklch(0.995 0.004 88 / 0.99);
+  --meander-card-border: oklch(0.215 0.012 70 / 0.15);
+  --meander-drawer-bg: oklch(0.975 0.011 86);
+  --meander-drawer-scrim: oklch(0.14 0.012 65 / 0.36);
+  --meander-drawer-shadow: -12px 0 36px oklch(0.14 0.012 65 / 0.18);
+  --meander-surface-subtle: oklch(0.928 0.018 84);
+  --meander-nav-bg: oklch(0.99 0.006 88 / 0.88);
+  --meander-nav-border: oklch(0.215 0.012 70 / 0.14);
+  --meander-nav-shadow: 0 4px 16px oklch(0.14 0.012 65 / 0.08);
+  --meander-draft-bg: oklch(0.875 0.165 94 / 0.35);
+  --meander-draft-ink: oklch(0.32 0.07 65);
 }
 
-html {
-  background-color: var(--ground-paper);
-  color: var(--ink-primary);
-  font-family: var(--font-mono);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+/* Lock ivory canvas & scrollbar when Meander 3D world is active */
+html:has(.meander-root),
+html:has(.meander-root) body {
+  background-color: var(--meander-canvas-ivory);
+  color: var(--sticker-ink);
+}
+html:has(.meander-root)::-webkit-scrollbar-track {
+  background: var(--meander-canvas-ivory);
+}
+html:has(.meander-root)::-webkit-scrollbar-thumb {
+  background: var(--sticker-ink-muted);
 }
 
-body {
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  background-color: var(--ground-paper);
-  color: var(--ink-primary);
-  overflow-x: hidden;
-  transition: background-color 220ms ease, color 220ms ease;
+/* Unlayered polish for Meander top nav & CTA buttons */
+.meander-brand {
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  background-color: var(--meander-nav-bg);
+  border: 1px solid var(--meander-nav-border);
+  box-shadow: var(--meander-nav-shadow);
+  backdrop-filter: blur(10px);
 }
-
-img,
-picture,
-svg {
-  display: block;
-  max-width: 100%;
+.meander-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  background-color: var(--meander-nav-bg);
+  border: 1px solid var(--meander-nav-border);
+  box-shadow: var(--meander-nav-shadow);
+  backdrop-filter: blur(10px);
+  border-radius: 999px;
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
+@media (max-width: 860px) {
+  .meander-nav {
+    display: none;
+  }
 }
-
-button {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  padding: 0;
+.meander-nav__item {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--sticker-ink-muted);
+  background-color: transparent;
+  white-space: nowrap;
   cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.meander-nav__item:hover {
+  color: var(--sticker-ink);
+  background-color: var(--meander-surface-subtle);
+}
+.meander-nav__item.is-active {
+  color: var(--on-accent-ink);
+  background-color: var(--meander-accent);
+  font-weight: 600;
+}
+.meander-topcta,
+.meander-btn--primary {
+  color: var(--on-accent-ink);
+  background-color: var(--dymo-black);
+}
+.meander-topcta:hover,
+.meander-btn--primary:hover {
+  background-color: var(--vinyl-orange);
+  color: var(--on-accent-ink);
 }
 
-/* Focus & Selection Polish */
+/* Base Reset — layered so @layer meander wins over resets while CSS Modules win over both */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--ground-paper);
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: var(--ground-paper);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  img,
+  picture,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--vinyl-cobalt);
+    outline-offset: 2px;
+  }
+}
+
+/* Selection Polish */
 ::selection {
   background-color: var(--vinyl-orange);
   color: var(--ground-paper);
-}
-
-:focus-visible {
-  outline: 2px solid var(--vinyl-cobalt);
-  outline-offset: 2px;
 }
 
 /* Custom Thin Technical Scrollbar */
