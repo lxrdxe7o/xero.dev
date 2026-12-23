@@ -69,31 +69,57 @@ export default function DymoButton({
 }: DymoButtonProps) {
   const [recoiling, setRecoiling] = useState(false);
   const recoilTimerRef = useRef<number | null>(null);
+  const pointerFrameRef = useRef<number | null>(null);
+  const pointerRef = useRef<{
+    el: HTMLElement;
+    clientX: number;
+    clientY: number;
+  } | null>(null);
 
   useEffect(() => {
     return () => {
       if (recoilTimerRef.current !== null) {
         window.clearTimeout(recoilTimerRef.current);
       }
+      if (pointerFrameRef.current !== null) {
+        window.cancelAnimationFrame(pointerFrameRef.current);
+      }
     };
   }, []);
 
   const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType !== 'mouse') return;
-    const el = event.currentTarget;
-    const rect = el.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return;
+    pointerRef.current = {
+      el: event.currentTarget,
+      clientX: event.clientX,
+      clientY: event.clientY,
+    };
+    // Coalesce high-frequency pointer events to one style write per frame.
+    if (pointerFrameRef.current !== null) return;
+    pointerFrameRef.current = window.requestAnimationFrame(() => {
+      pointerFrameRef.current = null;
+      const pending = pointerRef.current;
+      if (!pending) return;
+      const { el, clientX, clientY } = pending;
+      const rect = el.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
 
-    const nx = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-    const ny = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+      const nx = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      const ny = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
 
-    el.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
-    el.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
-    el.style.setProperty('--tilt-x', `${((0.5 - ny) * 6).toFixed(2)}deg`);
-    el.style.setProperty('--tilt-y', `${((nx - 0.5) * 9).toFixed(2)}deg`);
+      el.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
+      el.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
+      el.style.setProperty('--tilt-x', `${((0.5 - ny) * 6).toFixed(2)}deg`);
+      el.style.setProperty('--tilt-y', `${((nx - 0.5) * 9).toFixed(2)}deg`);
+    });
   };
 
   const resetPointerVars = (el: HTMLElement) => {
+    if (pointerFrameRef.current !== null) {
+      window.cancelAnimationFrame(pointerFrameRef.current);
+      pointerFrameRef.current = null;
+    }
+    pointerRef.current = null;
     el.style.setProperty('--mx', '50%');
     el.style.setProperty('--my', '28%');
     el.style.setProperty('--tilt-x', '0deg');

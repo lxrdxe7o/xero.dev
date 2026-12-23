@@ -1,6 +1,7 @@
 'use client';
 
-import { useDhakaClock, useLidTheme } from '@/lib/theme';
+import { useLidTheme } from '@/lib/theme';
+import DhakaClock from './DhakaClock';
 import DymoButton, { type DymoCutVariant } from './DymoButton';
 import styles from './LidHeader.module.css';
 
@@ -11,7 +12,6 @@ interface LidHeaderProps {
 
 export default function LidHeader({ sectionTag, pathname }: LidHeaderProps) {
   const { isDark, toggleTheme } = useLidTheme();
-  const clockText = useDhakaClock();
 
   const navItems: Array<{
     label: string;
@@ -35,7 +35,7 @@ export default function LidHeader({ sectionTag, pathname }: LidHeaderProps) {
           </a>
           <div className={styles.metaCluster}>
             {sectionTag ? <span className={styles.sectionTag}>{sectionTag}</span> : null}
-            <span className={`${styles.clockTag} tabular-nums`}>{clockText}</span>
+            <DhakaClock className={`${styles.clockTag} tabular-nums`} />
           </div>
         </div>
 

@@ -46,14 +46,18 @@ export function useLidTheme(): { isDark: boolean; toggleTheme: () => void } {
   return { isDark, toggleTheme };
 }
 
+let dhakaFormatter: Intl.DateTimeFormat | null = null;
+
 export function formatDhakaClock(): string {
-  const time = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Dhaka',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  }).format(new Date());
-  return `DHAKA ${time} BST`;
+  if (!dhakaFormatter) {
+    dhakaFormatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Dhaka',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+  }
+  return `DHAKA ${dhakaFormatter.format(new Date())} BST`;
 }
 
 export function useDhakaClock(): string {

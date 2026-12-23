@@ -6,6 +6,8 @@
    (inside @layer meander, so unlayered theme overrides win without !important).
    ========================================================================== */
 
+import { createScrubber } from './meander-scrubber.js';
+
 function mountMeander(container, config) {
   const SECTIONS = config.sections || [];
   const CONNECTORS = config.connectors || [];
@@ -199,9 +201,13 @@ function mountMeander(container, config) {
       visible: false,
       lastFrame: -1,
       seekStartTs: 0,
+      scrubber: null,
       usedFallback: false,
       primaryUrl: null,
       fallbackUrl: null,
+      _op: undefined,
+      _vis: undefined,
+      _z: undefined,
     });
   });
 
@@ -251,6 +257,7 @@ function mountMeander(container, config) {
       c.querySelector('.meander-copy__cards'),
       c.querySelector('.meander-copy__cta'),
     ]);
+    c._copyState = { op: undefined, tf: undefined, interactive: undefined };
 
     const dot = mk('button', 'meander-route__dot', {
       type: 'button',
@@ -294,6 +301,12 @@ function mountMeander(container, config) {
   };
   let targetY = readScrollY();
   let smoothY = targetY;
+  const renderState = {
+    scrim: undefined,
+    scroll: undefined,
+    hint: undefined,
+    particles: undefined,
+  };
 
   function emitState(force) {
     if (!onStateChange) return;
@@ -368,82 +381,188 @@ function mountMeander(container, config) {
 
   function pumpPreloadQueue() {
     if (destroyed || effectiveReduce) return;
+    const anchor = targetY;
     while (inFlightFetches < MAX_CONCURRENT_FETCHES) {
-      const next = SEGMENTS.find((seg) => !seg.loading && !seg.loaded && (seg.clip || seg.clipWebm));
+      let next = null;
+      let best = Infinity;
+      for (let i = 0; i < NSEG; i++) {
+        const seg = SEGMENTS[i];
+        if (seg.loading || seg.loaded || !(seg.clip || seg.clipWebm)) continue;
+        const dist = anchor < seg.start ? seg.start - anchor : anchor > seg.end ? anchor - seg.end : 0;
+        if (dist < best) {
+          best = dist;
+          next = seg;
+        }
+      }
       if (!next) break;
       loadClip(next);
     }
   }
 
-  function attachVideoFromUrl(s, url, isFallback) {
+  function attachVideoBlob(s, blob, isFallback) {
+    if (destroyed) return;
+    const v = document.createElement('video');
+    v.className = 'meander-scene__video';
+    v.muted = true;
+    v.playsInline = true;
+    v.preload = 'auto';
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    const obj = URL.createObjectURL(blob);
+    blobUrls.push(obj);
+
+    const markReady = () => {
+      if (destroyed) return;
+      s.ready = true;
+      try {
+        v.pause();
+      } catch (e) {}
+      if (userReady) primeVideo(v);
+      const show = () => {
+        if (!destroyed) s.el.classList.add('has-clip');
+      };
+      if (typeof v.requestVideoFrameCallback === 'function') {
+        v.requestVideoFrameCallback(show);
+      } else {
+        v.addEventListener('seeked', show, { once: true });
+        try {
+          v.currentTime = Math.max(0.001, s.target * Math.max(0, (v.duration || 1) - 0.04));
+        } catch (e) {}
+        window.setTimeout(() => {
+          if (!destroyed && v.readyState >= 2) show();
+        }, 180);
+      }
+      renderAt(smoothY);
+      wake();
+    };
+
+    v.addEventListener('loadeddata', markReady, { once: true });
+    v.addEventListener('seeked', () => wake());
+    v.addEventListener('error', () => {
+      if (destroyed) return;
+      try {
+        v.remove();
+      } catch (e) {}
+      if (s.video === v) s.video = null;
+      s.hasClip = false;
+      s.ready = false;
+      s.el.classList.remove('has-clip');
+      if (!isFallback && s.fallbackUrl && !s.usedFallback) {
+        s.usedFallback = true;
+        s.loading = true;
+        attachVideoFromUrl(s, s.fallbackUrl, true);
+      } else {
+        s.loading = false;
+      }
+    });
+
+    v.src = obj;
+    s.el.appendChild(v);
+    s.video = v;
+    s.hasClip = true;
+    s.loaded = true;
+  }
+
+  function makeScrubberCallbacks(s, state, isFallback) {
+    return {
+      onFirstDraw: () => {
+        if (destroyed || !state.scrubber || s.scrubber !== state.scrubber) return;
+        s.ready = true;
+        s.el.classList.add('has-clip');
+        renderAt(smoothY);
+        wake();
+      },
+      onError: () => {
+        if (destroyed || !state.scrubber || s.scrubber !== state.scrubber) return;
+        const failed = state.scrubber;
+        state.scrubber = null;
+        s.scrubber = null;
+        s.ready = false;
+        s.hasClip = false;
+        s.lastFrame = -1;
+        s.el.classList.remove('has-clip');
+        try {
+          failed.canvas.remove();
+        } catch (e) {}
+        try {
+          failed.destroy();
+        } catch (e) {}
+        // Re-fetch once as a plain video element so the encoded bytes are not
+        // retained on the main thread while WebCodecs owns the clip.
+        s.loading = true;
+        attachVideoFromUrl(s, s.primaryUrl, isFallback, true);
+      },
+    };
+  }
+
+  function tryAttachBuffer(s, buffer, mime, isFallback) {
+    const state = { scrubber: null };
+    return createScrubber(buffer, makeScrubberCallbacks(s, state, isFallback))
+      .then((scrubber) => {
+        if (destroyed) {
+          if (scrubber) scrubber.destroy();
+          return;
+        }
+        if (!scrubber) {
+          if (buffer.byteLength === 0) {
+            // The buffer was transferred to a worker that could not start;
+            // fetch the clip again for the plain <video> fallback.
+            s.loading = true;
+            attachVideoFromUrl(s, s.primaryUrl, isFallback, true);
+          } else {
+            attachVideoBlob(s, new Blob([buffer], { type: mime }), isFallback);
+          }
+          return;
+        }
+        state.scrubber = scrubber;
+        s.scrubber = scrubber;
+        s.el.appendChild(scrubber.canvas);
+        s.hasClip = true;
+        s.loading = false;
+        s.loaded = true;
+        renderAt(smoothY);
+        wake();
+      })
+      .catch(() => {
+        if (destroyed) return;
+        if (buffer.byteLength === 0) {
+          s.loading = true;
+          attachVideoFromUrl(s, s.primaryUrl, isFallback, true);
+        } else {
+          attachVideoBlob(s, new Blob([buffer], { type: mime }), isFallback);
+        }
+      });
+  }
+
+  function attachVideoFromUrl(s, url, isFallback, forceVideo) {
     const ac = new AbortController();
     aborters.push(ac);
     inFlightFetches += 1;
     fetch(url, { signal: ac.signal })
-      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
-      .then((blob) => {
+      .then((r) => {
+        if (!r.ok) return Promise.reject(new Error(String(r.status)));
+        const contentType = r.headers.get('content-type') || '';
+        const mime = /^video\//i.test(contentType)
+          ? contentType.split(';')[0]
+          : /\.webm(\?|$)/i.test(url)
+            ? 'video/webm'
+            : 'video/mp4';
+        return r.arrayBuffer().then((buffer) => ({ buffer, mime }));
+      })
+      .then(({ buffer, mime }) => {
         if (destroyed) return;
-        const v = document.createElement('video');
-        v.className = 'meander-scene__video';
-        v.muted = true;
-        v.playsInline = true;
-        v.preload = 'auto';
-        v.setAttribute('muted', '');
-        v.setAttribute('playsinline', '');
-        const obj = URL.createObjectURL(blob);
-        blobUrls.push(obj);
-
-        const markReady = () => {
-          if (destroyed) return;
-          s.ready = true;
-          try {
-            v.pause();
-          } catch (e) {}
-          if (userReady) primeVideo(v);
-          const show = () => s.el.classList.add('has-clip');
-          if (typeof v.requestVideoFrameCallback === 'function') {
-            v.requestVideoFrameCallback(show);
-          } else {
-            v.addEventListener('seeked', show, { once: true });
-            try {
-              v.currentTime = Math.max(0.001, s.target * Math.max(0, (v.duration || 1) - 0.04));
-            } catch (e) {}
-            window.setTimeout(() => {
-              if (!destroyed && v.readyState >= 2) show();
-            }, 180);
-          }
-          renderAt(smoothY);
-          wake();
-        };
-
-        v.addEventListener('loadeddata', markReady, { once: true });
-        v.addEventListener('seeked', () => wake());
-        v.addEventListener('error', () => {
-          if (destroyed) return;
-          if (!isFallback && s.fallbackUrl && !s.usedFallback) {
-            s.usedFallback = true;
-            try {
-              v.remove();
-            } catch (e) {}
-            s.video = null;
-            s.hasClip = false;
-            s.ready = false;
-            attachVideoFromUrl(s, s.fallbackUrl, true);
-          } else {
-            s.loading = false;
-          }
-        });
-
-        v.src = obj;
-        s.el.appendChild(v);
-        s.video = v;
-        s.hasClip = true;
-        s.loaded = true;
+        if (forceVideo) {
+          attachVideoBlob(s, new Blob([buffer], { type: mime }), isFallback);
+          return;
+        }
+        return tryAttachBuffer(s, buffer, mime, isFallback);
       })
       .catch(() => {
-        if (!isFallback && s.fallbackUrl && !s.usedFallback && !destroyed) {
+        if (destroyed) return;
+        if (!isFallback && s.fallbackUrl && !s.usedFallback) {
           s.usedFallback = true;
-          attachVideoFromUrl(s, s.fallbackUrl, true);
+          s.loading = true;
+          attachVideoFromUrl(s, s.fallbackUrl, true, forceVideo);
         } else {
           s.loading = false;
         }
@@ -480,10 +599,21 @@ function mountMeander(container, config) {
       if (y < s.start) outside = s.start - y;
       else if (y > s.end) outside = y - s.end;
       const op = smooth(1 - outside / fade);
-      s.el.style.opacity = String(op);
+      if (s._op !== op) {
+        s._op = op;
+        s.el.style.opacity = String(op);
+      }
       s.visible = op > 0.001;
-      s.el.style.visibility = s.visible || Math.abs(i - ci) <= 1 ? 'visible' : 'hidden';
-      s.el.style.zIndex = i === ci ? '120' : String(100 + Math.round(op * 10));
+      const visibility = s.visible || Math.abs(i - ci) <= 1 ? 'visible' : 'hidden';
+      if (s._vis !== visibility) {
+        s._vis = visibility;
+        s.el.style.visibility = visibility;
+      }
+      const zIndex = i === ci ? '120' : String(100 + Math.round(op * 10));
+      if (s._z !== zIndex) {
+        s._z = zIndex;
+        s.el.style.zIndex = zIndex;
+      }
     }
 
     let maxCop = 0;
@@ -499,15 +629,33 @@ function mountMeander(container, config) {
       else cop = before || after ? 0 : smooth(1 - Math.abs(pr - 0.5) / 0.5);
       if (cop > maxCop) maxCop = cop;
       const c = copies[i];
-      c.style.opacity = String(cop);
-      c.style.transform = effectiveReduce || (N === 1 && !isPrelude) ? 'none' : `translateY(${(0.5 - pr) * 3.5}vh)`;
+      const st = c._copyState;
+      if (st.op !== cop) {
+        st.op = cop;
+        c.style.opacity = String(cop);
+      }
+      const tf =
+        effectiveReduce || (N === 1 && !isPrelude)
+          ? 'none'
+          : `translateY(${(0.5 - pr) * 3.5}vh)`;
+      if (st.tf !== tf) {
+        st.tf = tf;
+        c.style.transform = tf;
+      }
       const interactive = cop > 0.5;
-      c.style.pointerEvents = interactive ? 'auto' : 'none';
-      interactives[i].forEach((node) => {
-        if (node) node.inert = !interactive;
-      });
+      if (st.interactive !== interactive) {
+        st.interactive = interactive;
+        c.style.pointerEvents = interactive ? 'auto' : 'none';
+        interactives[i].forEach((node) => {
+          if (node) node.inert = !interactive;
+        });
+      }
     }
-    copylayer.style.setProperty('--meander-scrim-op', maxCop.toFixed(3));
+    const scrim = maxCop.toFixed(3);
+    if (renderState.scrim !== scrim) {
+      renderState.scrim = scrim;
+      copylayer.style.setProperty('--meander-scrim-op', scrim);
+    }
 
     const cur = SEGMENTS[ci];
     const near = clamp(
@@ -534,9 +682,23 @@ function mountMeander(container, config) {
       container.style.setProperty('--meander-accent', SECTIONS[near].accent || '');
       emitState(true);
     }
-    scrollbarFill.style.transform = `scaleX(${totalW > 0 ? clamp(y / (totalW * vh)) : 0})`;
-    hint.style.opacity = String(clamp(1 - y / (0.5 * vh)));
-    particles.style.transform = `translate3d(0, ${-y * 0.05}px, 0)`;
+    const scrollProgress = totalW > 0 ? clamp(y / (totalW * vh)) : 0;
+    if (renderState.scroll !== scrollProgress) {
+      renderState.scroll = scrollProgress;
+      scrollbarFill.style.transform = `scaleX(${scrollProgress})`;
+    }
+    const hintOpacity = clamp(1 - y / (0.5 * vh));
+    if (renderState.hint !== hintOpacity) {
+      renderState.hint = hintOpacity;
+      hint.style.opacity = String(hintOpacity);
+    }
+    if (particles.childElementCount > 0) {
+      const particleTf = `translate3d(0, ${-y * 0.05}px, 0)`;
+      if (renderState.particles !== particleTf) {
+        renderState.particles = particleTf;
+        particles.style.transform = particleTf;
+      }
+    }
     return ci;
   }
 
@@ -564,9 +726,17 @@ function mountMeander(container, config) {
       const FPS = 24;
       for (let i = 0; i < NSEG; i++) {
         const s = SEGMENTS[i];
-        if (!s.hasClip || !s.ready || !s.video) continue;
+        if (s.scrubber) {
+          // Drive only the active surface. During a crossfade the outgoing
+          // surface keeps its last painted frame while the incoming surface
+          // takes over at the seam; avoids two simultaneous decoders/paints.
+          if (s.visible && i === ci) s.scrubber.scrub(s.target);
+          else s.scrubber.park();
+          continue;
+        }
         // Keep visible segments and immediate neighbors parked at exact seam frames.
         if (!s.visible && Math.abs(i - ci) > 1) continue;
+        if (!s.hasClip || !s.ready || !s.video) continue;
 
         const dur = s.video.duration || 1;
         const maxFrame = Math.max(0, Math.round(dur * FPS) - 2);
@@ -600,6 +770,13 @@ function mountMeander(container, config) {
       rafId = requestAnimationFrame(frame);
     } else {
       running = false;
+      // Release decoder surfaces/frames for everything not currently on screen.
+      for (let i = 0; i < NSEG; i++) {
+        const s = SEGMENTS[i];
+        if (s.scrubber && (effectiveReduce || !s.visible)) {
+          s.scrubber.park();
+        }
+      }
     }
   }
 
@@ -629,9 +806,17 @@ function mountMeander(container, config) {
     },
     { passive: true },
   );
+  let resizeRafId = 0;
   on(window, 'resize', () => {
     if (coarse && window.innerWidth === laidOutW) return;
-    layout();
+    if (resizeRafId) return;
+    resizeRafId = requestAnimationFrame(() => {
+      resizeRafId = 0;
+      if (!destroyed) layout();
+    });
+  });
+  cleanups.push(() => {
+    if (resizeRafId) cancelAnimationFrame(resizeRafId);
   });
   on(window, 'orientationchange', layout);
   on(window, 'load', layout);
@@ -650,6 +835,10 @@ function mountMeander(container, config) {
       loadClip(SEGMENTS[0]);
       if (SEGMENTS[1]) loadClip(SEGMENTS[1]);
       pumpPreloadQueue();
+    } else {
+      SEGMENTS.forEach((s) => {
+        if (s.scrubber) s.scrubber.park();
+      });
     }
     if (isPrelude) layout();
     else renderAt(smoothY);
@@ -677,6 +866,12 @@ function mountMeander(container, config) {
     aborters.forEach((a) => a.abort());
     cleanups.forEach((fn) => fn());
     SEGMENTS.forEach((s) => {
+      if (s.scrubber) {
+        try {
+          s.scrubber.destroy();
+        } catch (e) {}
+        s.scrubber = null;
+      }
       if (s.video) {
         try {
           s.video.pause();

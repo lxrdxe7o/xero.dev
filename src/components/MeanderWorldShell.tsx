@@ -13,9 +13,9 @@ import type {
 } from '@/lib/meander-engine';
 import { projects } from '@/lib/projects';
 import { blogPosts } from '@/lib/blogData';
-import { useDhakaClock } from '@/lib/theme';
 import { useDialogLightDismiss } from '@/lib/useDialogLightDismiss';
 import styles from './MeanderWorldShell.module.css';
+import DhakaClock from './DhakaClock';
 
 export type WorldRoute = '/' | '/about' | '/lab' | '/contact' | '/404';
 
@@ -71,7 +71,6 @@ export default function MeanderWorldShell({
   const [osReduced, setOsReduced] = useState(false);
   const [motionOverride, setMotionOverride] = useState(true);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const clockText = useDhakaClock();
 
   const onTopCtaRef = useRef(onTopCtaClick);
   const onActiveIndexRef = useRef(onActiveIndexChange);
@@ -210,7 +209,7 @@ export default function MeanderWorldShell({
         {extraControls}
         <div className={styles.clockPill} aria-label="Local Dhaka time">
           <span className={styles.clockDot} aria-hidden="true" />
-          <span className="tabular-nums">{clockText}</span>
+          <DhakaClock />
           {sections.length > 1 && (
             <span className={styles.kbdHint} aria-hidden="true">
               · Keys 1–{sections.length}
