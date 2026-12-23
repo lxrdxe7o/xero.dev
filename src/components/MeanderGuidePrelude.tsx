@@ -47,6 +47,7 @@ export default function MeanderGuidePrelude({
     const instance = mountMeander(el, {
       mode: 'prelude',
       nav: false,
+      atmosphere: false,
       particles: false,
       diveScroll: 1.25,
       crossfade: 0.14,

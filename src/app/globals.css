@@ -227,11 +227,11 @@
     0 1px 2px oklch(0.04 0.005 65 / 0.45);
 }
 
-/* Meander 3D Scroll-World tokens (matches #F5F1E8 matte clay diorama canvas) */
+/* Meander 3D Scroll-World tokens (warm greige backdrop, measured #CCC8BF) */
 :root,
 .meander-root,
 [data-theme='dark'] .meander-root {
-  --meander-canvas-ivory: oklch(0.957 0.012 87);
+  --meander-canvas-ivory: oklch(0.833 0.013 87);
   --meander-bg: var(--meander-canvas-ivory);
   --meander-ink: var(--sticker-ink);
   --meander-ink-soft: var(--sticker-ink-muted);

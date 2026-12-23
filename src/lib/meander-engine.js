@@ -930,11 +930,11 @@ function seedParticles(host) {
 function injectCSS() {
   const existing = document.getElementById('meander-css');
   const css = `
-  .meander-root{--meander-bg:#F5EDE0;--meander-ink:#241d2b;--meander-ink-soft:#5f566b;--meander-accent:#8a7bb5;
+  .meander-root{--meander-bg:#CCC8BF;--meander-ink:#241d2b;--meander-ink-soft:#5f566b;--meander-accent:#8a7bb5;
     --meander-font-display:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;
     --meander-font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
     color:var(--meander-ink);font-family:var(--meander-font-body);}
-  html:has(.meander-root:not(.meander-root--prelude)),html:has(.meander-root:not(.meander-root--prelude)) body{margin:0;background:var(--meander-bg,#F5EDE0);overflow-x:clip;}
+  html:has(.meander-root:not(.meander-root--prelude)),html:has(.meander-root:not(.meander-root--prelude)) body{margin:0;background:var(--meander-bg,#CCC8BF);overflow-x:clip;}
   .meander-root--prelude{position:relative;width:100%;background:var(--meander-bg);overflow-x:clip;}
   .meander-root--prelude .meander-sticky{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;background:var(--meander-bg);}
   .meander-root--prelude.is-reduced .meander-sticky{position:relative;height:clamp(420px,68svh,640px);}

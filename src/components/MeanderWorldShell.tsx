@@ -90,6 +90,7 @@ export default function MeanderWorldShell({
       cta,
       hint,
       nav,
+      atmosphere: false,
       particles: false,
       diveScroll,
       connScroll,
