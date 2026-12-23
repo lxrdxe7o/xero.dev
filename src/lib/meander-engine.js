@@ -963,9 +963,22 @@ function injectCSS() {
   .meander-nav__item{font:inherit;font-size:.82rem;color:var(--meander-ink-soft);border:0;background:transparent;cursor:pointer;padding:7px 14px;border-radius:999px;transition:color .25s,background .25s;}
   .meander-nav__item:hover{color:var(--meander-ink);} .meander-nav__item.is-active{color:#fff;background:var(--meander-accent);}
   .meander-topcta{text-decoration:none;font-weight:600;font-size:.9rem;color:#fff;background:var(--meander-ink);padding:10px 20px;border-radius:999px;white-space:nowrap;}
-  .meander-stage{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:10;pointer-events:none;}
-  .meander-scene{position:absolute;inset:0;opacity:0;overflow:hidden;will-change:opacity;}
-  .meander-scene__video,.meander-scene__still{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 48%;}
+  .meander-stage{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:10;pointer-events:none;container-type:size;}
+  .meander-scene{--meander-media-zoom:0.95;position:absolute;inset:0;opacity:0;overflow:hidden;will-change:opacity;}
+  .meander-scene__video,.meander-scene__still{position:absolute;top:50%;left:50%;width:100%;height:100%;max-width:none!important;object-fit:cover;object-position:center;transform:translate(-50%,-50%);
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%),linear-gradient(to bottom,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);
+    mask-image:linear-gradient(to right,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%),linear-gradient(to bottom,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);
+    -webkit-mask-composite:source-in;mask-composite:intersect;}
+  @supports (width:1cqw){
+    .meander-scene__video,.meander-scene__still{
+      --meander-contain-w:min(100cqw,calc(100cqh * 1.7777778));
+      --meander-contain-h:min(100cqh,calc(100cqw * 0.5625));
+      --meander-cover-w:max(100cqw,calc(100cqh * 1.7777778));
+      --meander-cover-h:max(100cqh,calc(100cqw * 0.5625));
+      width:min(var(--meander-cover-w),calc(var(--meander-contain-w) * var(--meander-media-zoom)));
+      height:min(var(--meander-cover-h),calc(var(--meander-contain-h) * var(--meander-media-zoom)));
+    }
+  }
   .meander-scene.has-clip .meander-scene__still{opacity:0;} .meander-scene__video{z-index:1;}
   .is-reduced .meander-scene__video{display:none;} .is-reduced .meander-scene.has-clip .meander-scene__still{opacity:1;} .is-reduced .meander-particles{display:none;}
   .meander-copylayer{position:fixed;inset:0;z-index:20;pointer-events:none;}
@@ -1017,7 +1030,7 @@ function injectCSS() {
     .meander-card{padding:8px 10px;}
     .meander-copy__cta{margin-top:16px;gap:8px;}
     .meander-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;}
-    .meander-scene__video,.meander-scene__still{object-position:center 45%;}
+    .meander-scene{--meander-media-zoom:1.25;}
     .meander-hint{bottom:calc(74px + env(safe-area-inset-bottom));gap:6px;font-size:.66rem;}
     .meander-hint i{width:18px;height:26px;}
     .meander-route{gap:0;right:0;padding:0 2px;}
@@ -1029,7 +1042,12 @@ function injectCSS() {
     .meander-root--prelude .meander-hint{display:none;}
     .meander-root--prelude .meander-copy__title{font-size:clamp(1.6rem,6.6vw,2.2rem);}
   }
-  @media (max-width:860px) and (orientation:portrait){ .meander-scene__video,.meander-scene__still{object-position:center 44%;} }
+  @media (max-width:860px) and (orientation:portrait){ .meander-scene__video,.meander-scene__still{top:33%;} }
+  @media (max-width:860px) and (orientation:landscape){ .meander-scene{--meander-media-zoom:1.1;} }
+  @media (max-width:860px) and (orientation:portrait) and (max-height:720px){
+    .meander-scene{--meander-media-zoom:1.15;}
+    .meander-scene__video,.meander-scene__still{top:23%;}
+  }
   @media (max-width:360px){
     .meander-topcta{padding:0 12px;font-size:.78rem;}
     .meander-brand__name{font-size:.92rem;}

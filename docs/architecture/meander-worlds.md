@@ -40,6 +40,19 @@ editorial thumbnails are grouped under `public/meander/assets/editorial/`.
 Keep asset paths rooted at `/meander/assets/` so they resolve from every
 static route.
 
+## Responsive Framing
+
+All world media is authored 16:9. Instead of letting `object-fit: cover`
+over-crop tall or narrow viewports, the engine sizes each scene to a centered
+16:9 media box anchored to `contain` and capped by `--meander-media-zoom`:
+`0.95` on desktop (a slight margin inside the exact 16:9 frame), `1.25` on
+mobile portrait, `1.1` on mobile landscape, and `1.15` on short portrait
+screens. In portrait the media box shifts upward to clear the lower copy
+overlay. All scene edges feather into the `.meander-sky` backdrop with a 24px
+intersect mask so letterbox seams stay soft. Keep this framing in mind when
+adding new stills: leave a little clear margin around the diorama and avoid
+hard-edged full-bleed content that would look abrupt at the feathered edge.
+
 ## Adding or Updating a Guide World
 
 1. Update the guide in `src/lib/blogData.ts`; do not edit the legacy
