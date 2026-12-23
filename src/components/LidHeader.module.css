@@ -131,10 +131,37 @@
   display: block;
 }
 
+@media (hover: none) and (pointer: coarse) {
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -11px;
+  }
+}
+
 @media (max-width: 767px) {
   .inner {
     padding: 14px 16px 12px;
+    padding-top: max(14px, env(safe-area-inset-top));
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
     gap: 12px;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -11px;
+  }
+
+  .leftCluster {
+    gap: 4px 12px;
+  }
+
+  .metaCluster {
+    gap: 6px;
   }
 
   .navList {

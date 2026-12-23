@@ -305,6 +305,22 @@ html:has(.meander-root:not(.meander-root--prelude))::-webkit-scrollbar-thumb {
   .meander-nav {
     display: none;
   }
+
+  .meander-brand {
+    gap: 7px;
+    min-height: 44px;
+    padding: 5px 11px 5px 5px;
+  }
+
+  .meander-brand .meander-brand__mark {
+    width: 26px;
+    height: 26px;
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  .meander-brand {
+    min-height: 44px;
+  }
 }
 .meander-nav__item {
   padding: 7px 14px;
@@ -354,6 +370,8 @@ html:has(.meander-root:not(.meander-root--prelude))::-webkit-scrollbar-thumb {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -385,6 +403,14 @@ html:has(.meander-root:not(.meander-root--prelude))::-webkit-scrollbar-thumb {
     border: 0;
     padding: 0;
     cursor: pointer;
+  }
+
+  a,
+  button,
+  summary,
+  [role='button'] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 
   :focus-visible {

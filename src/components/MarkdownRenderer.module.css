@@ -6,6 +6,7 @@
   text-wrap: pretty;
   max-width: 100%;
   min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .heading1 {
@@ -263,4 +264,125 @@
   font-family: var(--font-mono);
   font-size: 0.76rem;
   color: var(--ink-muted);
+}
+
+/* Touch & Mobile reading optimizations */
+@media (max-width: 860px) {
+  .copyDymo {
+    min-height: 44px;
+    padding: 0 14px;
+  }
+
+  .codeBlock,
+  .tableWrapper {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+}
+
+@media (max-width: 767px) {
+  .prose {
+    font-size: 1rem;
+    line-height: 1.68;
+  }
+
+  .heading1 {
+    font-size: clamp(1.45rem, 6.2vw, 1.8rem);
+    margin-bottom: 1.1rem;
+  }
+
+  .heading2 {
+    font-size: clamp(1.22rem, 5vw, 1.45rem);
+    margin: 2rem 0 0.85rem;
+    scroll-margin-top: 16px;
+  }
+
+  .heading3 {
+    font-size: clamp(1.04rem, 4vw, 1.16rem);
+    margin: 1.6rem 0 0.65rem;
+    scroll-margin-top: 16px;
+  }
+
+  .prose p {
+    margin-bottom: 1.1rem;
+  }
+
+  .inlineCode {
+    font-size: 0.82em;
+    padding: 0.12em 0.34em;
+  }
+
+  .codePlate {
+    margin: 1.25rem 0;
+    border-radius: 7px;
+  }
+
+  .codeHeader {
+    gap: 8px;
+    padding: 6px 10px;
+  }
+
+  .langTag {
+    padding: 4px 7px;
+    font-size: 0.64rem;
+  }
+
+  .copyDymo {
+    gap: 4px;
+    font-size: 0.66rem;
+  }
+
+  .codeBlock {
+    padding: 14px 14px 16px;
+    font-size: clamp(0.74rem, 3.2vw, 0.82rem);
+    line-height: 1.65;
+  }
+
+  .tableWrapper {
+    margin: 1.25rem 0;
+  }
+
+  .table {
+    font-size: 0.84rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 9px 10px;
+  }
+
+  .table th {
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+  }
+
+  .blockquote {
+    margin: 1.25rem 0;
+    padding: 12px 14px;
+  }
+
+  .unorderedList,
+  .orderedList {
+    margin-bottom: 1.2rem;
+    padding-left: 1.25rem;
+  }
+
+  .hr {
+    margin: 1.8rem 0;
+  }
+
+  .figure {
+    margin: 1.3rem 0;
+  }
+
+  .image {
+    height: auto;
+    border-radius: 6px;
+  }
+
+  .figcaption {
+    font-size: 0.72rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
 }

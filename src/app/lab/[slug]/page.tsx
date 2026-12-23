@@ -16,7 +16,7 @@ export default function BlogPostPage({ post }: { post: BlogPost }) {
   const world = getGuideWorld(post.slug);
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${world ? styles.pageWithPrelude : ''}`}>
       <LidHeader sectionTag={`${post.assetId} // GUIDE`} pathname={`/lab/${post.slug}`} />
       {world ? <MeanderGuidePrelude post={post} world={world} /> : null}
 

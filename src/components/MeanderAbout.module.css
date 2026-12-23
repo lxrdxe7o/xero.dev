@@ -298,16 +298,51 @@
 }
 
 @media (max-width: 860px) {
-  .actionPill {
+  .actionPill,
+  .filterChip,
+  .dymoLink {
     min-height: 44px;
+  }
+
+  .dialogHeader {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .dialogBody {
+    padding: 16px 16px 22px;
   }
 
   .heroRow {
     grid-template-columns: 1fr;
   }
+}
 
-  .dymoLink {
-    min-height: 44px;
+@media (max-width: 480px) {
+  .specDialog {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .dialogHeader {
+    padding: 14px 14px;
+  }
+
+  .dialogBody {
+    padding: 14px 14px 18px;
+    gap: 18px;
+  }
+
+  .dialogTitle {
+    font-size: 1.1rem;
+  }
+
+  .placeholderGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .regGrid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   }
 }
 

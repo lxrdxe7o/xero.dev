@@ -1,4 +1,5 @@
 .page {
+  position: relative;
   min-height: 100vh;
   background-color: var(--ground-paper);
   color: var(--ink-primary);
@@ -306,12 +307,134 @@
 
   .mobileToc {
     display: block;
+    padding: 4px 14px;
+  }
+
+  .mobileToc[open] {
+    padding-bottom: 10px;
+  }
+
+  .mobileTocSummary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .mobileTocSummary::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 140ms ease;
+    flex: none;
+  }
+
+  .mobileToc[open] .mobileTocSummary::before {
+    transform: rotate(45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobileTocSummary::before {
+      transition: none;
+    }
+  }
+
+  .mobileToc .tocLink {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  .mobileToc .tocSubLink {
+    padding-left: 18px;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .pageWithPrelude > header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    width: 100%;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 4px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .backDymo {
+    min-height: 44px;
   }
 }
 
 @media (max-width: 767px) {
   .wrapper {
-    padding: 20px 14px 52px;
+    padding: 20px max(14px, env(safe-area-inset-right))
+      calc(52px + env(safe-area-inset-bottom))
+      max(14px, env(safe-area-inset-left));
     gap: 22px;
+  }
+
+  .titlePlate {
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  .titlePlateInner {
+    padding: 18px 14px;
+    gap: 12px;
+    border-radius: 8px;
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+
+  .excerpt {
+    font-size: 0.96rem;
+  }
+
+  .tagRow {
+    gap: 6px;
+  }
+
+  .mobileToc {
+    margin-bottom: 18px;
+  }
+
+  .onwardSection {
+    margin-top: 20px;
+    padding-top: 22px;
+  }
+
+  .onwardGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .onwardCard {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .backDymo {
+    min-height: 44px;
   }
 }

@@ -86,7 +86,9 @@ function CodePlate({
           )}
         </button>
       </div>
-      <pre className={styles.codeBlock}>{children}</pre>
+      <pre className={styles.codeBlock} tabIndex={0}>
+        {children}
+      </pre>
     </div>
   );
 }
@@ -144,7 +146,12 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
             </a>
           ),
           table: ({ children, ...props }) => (
-            <div className={styles.tableWrapper}>
+            <div
+              className={styles.tableWrapper}
+              tabIndex={0}
+              role="region"
+              aria-label="Scrollable table"
+            >
               <table className={styles.table} {...props}>
                 {children}
               </table>

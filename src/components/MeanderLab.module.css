@@ -338,6 +338,15 @@
     min-height: 44px;
   }
 
+  .dialogHeader {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .dialogBody {
+    padding: 16px 16px 22px;
+  }
+
   .postCard {
     grid-template-columns: 1fr;
     gap: 10px;
@@ -347,9 +356,45 @@
     grid-template-columns: 1fr;
   }
 
+  .draftTeaseImg {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 140 / 79;
+  }
+
   .readAction,
   .draftStatus {
     width: fit-content;
+  }
+}
+
+@media (max-width: 480px) {
+  .catalogDialog {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .dialogHeader {
+    padding: 14px 14px;
+  }
+
+  .dialogBody {
+    padding: 14px 14px 18px;
+    gap: 14px;
+  }
+
+  .dialogTitle {
+    font-size: 1.1rem;
+  }
+
+  .postCard {
+    padding: 12px;
+  }
+
+  .thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 120 / 68;
   }
 }
 
