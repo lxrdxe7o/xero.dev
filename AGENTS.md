@@ -71,5 +71,5 @@ tape, and paper surfaces with Meander's pre-rendered 3D worlds.
 - [src/AGENTS.md](./src/AGENTS.md) — source module layout and patterns
 - [src/components/AGENTS.md](./src/components/AGENTS.md) — component inventory and rules
 - [PRODUCT.md](./PRODUCT.md) — users, purpose, commitments, evidence
-- [DESIGN.md](./DESIGN.md) — The Lid design system
+- [DESIGN.md](./DESIGN.md) — The Lid design system (compact map; full reference in `.impeccable/design-full.md`)
 - [docs/archive/](./docs/archive/) — historical plans and audits; not current implementation guidance

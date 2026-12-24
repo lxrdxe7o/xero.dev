@@ -9,8 +9,8 @@ and code links in the active documents; `docs/archive/` is historical context.
 - [Project README](../README.md) — prerequisites, local development, routes,
   scripts, and top-level source map
 - [Product](../PRODUCT.md) — intended users, purpose, commitments, and evidence
-- [Design system](../DESIGN.md) — The Lid materials, tokens, typography, and
-  component rules
+- [Design system](../DESIGN.md) — The Lid design system map: materials, tokens,
+  typography, and component rules (full reference in `.impeccable/design-full.md`)
 - [Project conventions](../AGENTS.md) — repository-wide contributor guidance
 
 ## Engineering

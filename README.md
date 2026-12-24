@@ -82,7 +82,7 @@ Active Lab content and draft state live in `src/lib/blogData.ts`; `/lab/[slug]` 
 - [AGENTS.md](./AGENTS.md) — project-wide agent context and conventions
 - [src/AGENTS.md](./src/AGENTS.md) — source module layout and patterns
 - [PRODUCT.md](./PRODUCT.md) — users, purpose, commitments, and evidence
-- [DESIGN.md](./DESIGN.md) — The Lid design system, tokens, typography, and components
+- [DESIGN.md](./DESIGN.md) — The Lid design system map (tokens, typography, rules, components); full spec in `.impeccable/design-full.md`
 - [docs/README.md](./docs/README.md) — documentation index and ownership
 - [docs/architecture/meander-worlds.md](./docs/architecture/meander-worlds.md) — Meander route, engine, and media guide
 - [docs/archive/](./docs/archive/) — historical plans and audits; not current implementation guidance
