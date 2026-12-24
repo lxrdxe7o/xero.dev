@@ -1,22 +1,19 @@
 import { useState } from 'react';
-import type { MeanderSection } from '@/lib/meander-engine';
 import { CheckIcon } from './Icons';
-import MeanderWorldShell from './MeanderWorldShell';
+import SplitStage, { type SplitStageScene } from './SplitStage';
 import styles from './MeanderContact.module.css';
 
 const CONTACT_EMAIL = 'ishrak7106@gmail.com';
-const BRAND = { name: 'lxrdxe7o.dev', href: '/' };
-const TOP_CTA = { label: 'MAILTO', href: `mailto:${CONTACT_EMAIL}` };
 
-const SECTIONS: MeanderSection[] = [
+const SECTIONS: SplitStageScene[] = [
   {
     id: 'contact-tower',
     label: 'Signal',
     still: '/meander/assets/contact/contact-tower.webp',
     clip: '/meander/assets/contact/vid/contact-tower.mp4',
     accent: 'var(--meander-accent-lid)',
-    scroll: 1.35,
     badge: 'UTC+6 // DHAKA',
+    badgeTone: 'red',
     eyebrow: 'COM-001 // DIRECT SIGNAL',
     title: 'Transmitting from Dhaka.',
     body: 'Want to talk Linux ricing, dotfiles, Neovim setups, security tooling, or a project idea? Scroll in to send a ping.',
@@ -28,7 +25,6 @@ const SECTIONS: MeanderSection[] = [
     still: '/meander/assets/contact/contact-press.webp',
     clip: '/meander/assets/contact/vid/contact-press.mp4',
     accent: 'var(--meander-accent-hyprland)',
-    scroll: 1.35,
     badge: 'CLIPBOARD',
     eyebrow: 'EMBOSSED ADDRESS TAPE',
     title: 'Copy the address tape.',
@@ -56,9 +52,8 @@ const SECTIONS: MeanderSection[] = [
     still: '/meander/assets/contact/contact-dispatch.webp',
     clip: '/meander/assets/contact/vid/contact-dispatch.mp4',
     accent: 'var(--meander-accent-finale)',
-    scroll: 1.55,
-    linger: 0.3,
     badge: 'DISPATCH',
+    badgeTone: 'red',
     eyebrow: 'COM-001 // HANDLE @LXRDXE7O',
     title: 'say hi.',
     body: 'Always up for chatting Linux systems, Rust CLIs, or new engineering ideas.',
@@ -70,19 +65,10 @@ const SECTIONS: MeanderSection[] = [
       secondary: {
         label: 'github.com/lxrdxe7o',
         href: 'https://github.com/lxrdxe7o',
+        external: true,
       },
     },
   },
-];
-
-const CONNECTORS = [
-  '/meander/assets/contact/vid/conn1.mp4',
-  '/meander/assets/contact/vid/conn2.mp4',
-];
-
-const CONNECTOR_STILLS = [
-  '/meander/assets/contact/conn1.webp',
-  '/meander/assets/contact/conn2.webp',
 ];
 
 export default function MeanderContact() {
@@ -97,18 +83,11 @@ export default function MeanderContact() {
   };
 
   return (
-    <MeanderWorldShell
+    <SplitStage
       activeRoute="/contact"
-      brand={BRAND}
-      cta={TOP_CTA}
-      hint="scroll to dispatch"
-      diveScroll={1.4}
-      connScroll={1.0}
-      crossfade={0.14}
-      sections={SECTIONS}
-      connectors={CONNECTORS}
-      connectorStills={CONNECTOR_STILLS}
-      extraControls={
+      scenes={SECTIONS}
+      specTech="1920×1080 · 24 FPS"
+      stageTool={
         <button
           type="button"
           onClick={handleCopyEmail}

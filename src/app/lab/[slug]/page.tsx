@@ -21,6 +21,7 @@ export default function BlogPostPage({ post }: { post: BlogPost }) {
       {world ? <MeanderGuidePrelude post={post} world={world} /> : null}
 
       <main id="article-sheet" className={styles.wrapper}>
+        {world ? null : (
         <header className={styles.titlePlate}>
           <div className={styles.titlePlateInner}>
             <h1 className={styles.title}>{post.title}</h1>
@@ -40,6 +41,7 @@ export default function BlogPostPage({ post }: { post: BlogPost }) {
             </div>
           </div>
         </header>
+        )}
 
         <article className={styles.articleLayout}>
           <div className={styles.articleColumn}>

@@ -59,6 +59,15 @@
   color: var(--ink-primary);
 }
 
+:global(html[data-theme='dark']) .logo {
+  color: var(--ink-secondary);
+  text-shadow: 0 1px 0 var(--lid-engraved-edge);
+}
+
+:global(html[data-theme='dark']) .logo:hover {
+  color: var(--ink-primary);
+}
+
 .metaCluster {
   display: inline-flex;
   align-items: center;

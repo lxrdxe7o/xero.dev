@@ -556,6 +556,14 @@
   transform: translate(14px, -50%);
 }
 
+.descriptorControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 12px;
+}
+
 .specStrip {
   display: flex;
   align-items: center;
@@ -672,15 +680,18 @@
 }
 
 .tabLabel {
+  display: -webkit-box;
   max-width: 100%;
   overflow: hidden;
   font-family: var(--font-display);
   font-size: 0.8rem;
   font-weight: 550;
-  line-height: 1.1;
+  line-height: 1.12;
   letter-spacing: -0.01em;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .stageHint {
@@ -868,21 +879,25 @@
 }
 
 .cardLabel {
+  min-width: 0;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.08rem;
   line-height: 1.22;
   letter-spacing: -0.012em;
   color: var(--sticker-ink);
+  overflow-wrap: anywhere;
 }
 
 .cardMeta {
+  min-width: 0;
   font-family: var(--font-mono);
   font-size: 0.63rem;
   line-height: 1.55;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--sticker-ink-muted);
+  overflow-wrap: anywhere;
 }
 
 .ctaRow {
@@ -1173,6 +1188,12 @@
     align-items: flex-start;
     gap: 4px;
     min-height: 28px;
+  }
+
+  .descriptorControls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px 8px;
   }
 
   .eyebrow {

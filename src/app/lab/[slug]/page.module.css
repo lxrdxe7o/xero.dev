@@ -360,15 +360,6 @@
 }
 
 @media (max-width: 860px) {
-  .pageWithPrelude > header {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 45;
-    width: 100%;
-  }
-
   .tag {
     display: inline-flex;
     align-items: center;
