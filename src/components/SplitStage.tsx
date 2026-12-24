@@ -9,6 +9,10 @@ import {
 } from 'react';
 import { canUseWebCodecs, createScrubber } from '@/lib/meander-scrubber.js';
 import { useDhakaClock, useLidTheme } from '@/lib/theme';
+import {
+  readScrubClipsPreference,
+  writeScrubClipsPreference,
+} from '@/lib/scrubClipsPreference.mjs';
 import { ArrowRightIcon, ArrowUpRightIcon } from './Icons';
 import styles from './SplitStage.module.css';
 
@@ -338,6 +342,14 @@ export default function SplitStage({
   const latestRef = useRef({ active: 0, progress: 0 });
 
   motionRef.current = motionEnabled;
+
+  useEffect(() => {
+    try {
+      setMotionOverride(readScrubClipsPreference(window.localStorage));
+    } catch {
+      // Keep the system preference when persistent storage is unavailable.
+    }
+  }, []);
 
   const setSceneStatus = useCallback((id: string, status: ClipStatus) => {
     setStatuses((prev) => (prev[id] === status ? prev : { ...prev, [id]: status }));
@@ -793,7 +805,18 @@ export default function SplitStage({
                       role="switch"
                       aria-checked={motionEnabled}
                       className={styles.motionButton}
-                      onClick={() => setMotionOverride(!motionEnabled)}
+                      onClick={() => {
+                        const nextEnabled = !motionEnabled;
+                        setMotionOverride(nextEnabled);
+                        try {
+                          writeScrubClipsPreference(
+                            window.localStorage,
+                            nextEnabled
+                          );
+                        } catch {
+                          // Keep the in-memory toggle usable without storage.
+                        }
+                      }}
                       title={
                         motionEnabled
                           ? 'Pause clip scrubbing and hold the still frame'
