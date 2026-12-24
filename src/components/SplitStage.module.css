@@ -111,147 +111,295 @@
   color: var(--ink-primary);
 }
 
-.nav {
+.controlRail {
+  position: relative;
+  flex: none;
   display: flex;
-  align-items: center;
-  gap: 6px;
+  align-items: stretch;
+  height: 44px;
   margin-left: auto;
+  border-radius: 6px;
+  background-color: var(--rail-surface);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--rail-grain) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(
+      180deg,
+      var(--rail-surface-top) 0%,
+      var(--rail-surface) 48%,
+      var(--rail-surface-bottom) 100%
+    );
+  box-shadow:
+    inset 0 0 0 1px var(--rail-edge),
+    var(--shadow-rail);
 }
 
-.navTape {
+.nav {
+  display: flex;
+  align-items: stretch;
+}
+
+.navLink {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 34px;
-  padding: 0 11px;
+  height: 100%;
+  padding: 0 13px;
   border-radius: 3px;
-  background-color: var(--dymo-black);
-  background-image: linear-gradient(
-    180deg,
-    var(--dymo-black-top) 0%,
-    var(--dymo-black) 46%,
-    var(--dymo-black-trough) 100%
-  );
-  color: var(--dymo-ink);
+  color: var(--rail-ink);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: 0.075em;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
-  box-shadow: var(--shadow-dymo-rest);
-  text-shadow:
-    -0.5px -0.75px 0 var(--dymo-emboss-top),
-    0 1.25px 0 var(--dymo-emboss-bottom),
-    0 0 3px var(--dymo-emboss-halo);
-  transition:
-    translate var(--t-snap) var(--ease-peel),
-    box-shadow var(--t-snap) var(--ease-peel);
+  white-space: nowrap;
+  text-shadow: 0 1px 0 var(--rail-ink-shadow);
+  transition: color var(--t-snap) ease;
 }
 
-.navTape:hover {
-  translate: 0 -1px;
-  box-shadow: var(--shadow-dymo-lift);
+.navLink::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 5px 2px;
+  border-radius: 3px;
+  background-color: var(--rail-hover);
+  opacity: 0;
+  transition: opacity var(--t-snap) ease;
 }
 
-.navTape:active {
-  translate: 0 1px;
-  box-shadow: var(--shadow-dymo-press);
+.navLinkActive {
+  color: var(--rail-ink-strong);
 }
 
-.navTapeActive {
-  background-color: var(--dymo-red);
+.navLinkActive::after {
+  content: '';
+  position: absolute;
+  right: 9px;
+  bottom: 0;
+  left: 9px;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  background-color: var(--rail-index);
   background-image: linear-gradient(
     180deg,
-    var(--dymo-red-top) 0%,
-    var(--dymo-red) 46%,
-    var(--dymo-red-trough) 100%
+    var(--rail-index-top) 0%,
+    var(--rail-index) 48%,
+    var(--rail-index-bottom) 100%
   );
-  text-shadow:
-    -0.5px -0.75px 0 var(--dymo-emboss-top),
-    0 1.25px 0 var(--dymo-red-emboss-bottom),
-    0 0 3px var(--dymo-red-emboss-halo);
+  box-shadow: 0 -1px 0 var(--rail-index-shadow);
+}
+
+.navLink:active {
+  color: var(--rail-ink-strong);
+}
+
+.navLink:active::before {
+  background-color: var(--rail-pressed);
+  opacity: 1;
+}
+
+.navLink:focus-visible,
+.lidSwitch:focus-visible {
+  z-index: 2;
+  border-radius: 3px;
+  outline: 2px solid var(--rail-focus);
+  outline-offset: -3px;
+}
+
+.railGroove {
+  flex: none;
+  align-self: center;
+  width: 1px;
+  height: 22px;
+  margin: 0 5px;
+  background-color: var(--rail-groove);
+  box-shadow: 1px 0 0 var(--rail-groove-light);
 }
 
 .topActions {
-  flex: none;
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: stretch;
+  height: 100%;
 }
 
 .clock {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 8px;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 34px;
+  padding: 3px 8px;
+  border: 1px solid var(--lcd-edge);
   border-radius: 3px;
-  background-color: var(--surface-tag);
-  color: var(--sticker-ink-muted);
+  background-color: var(--lcd-surface);
+  background-image:
+    linear-gradient(180deg, var(--lcd-sheen) 0%, transparent 46%),
+    linear-gradient(
+      180deg,
+      var(--lcd-surface-top) 0%,
+      var(--lcd-surface-bottom) 100%
+    );
+  color: var(--lcd-ink);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 500;
   line-height: 1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  box-shadow: var(--shadow-sticker);
+  box-shadow: var(--shadow-lcd);
 }
 
-.themeToggle {
+.clockCity {
+  color: var(--lcd-label);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.clockTime {
+  color: var(--lcd-ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+.clockZone {
+  color: var(--lcd-label);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.lidSwitch {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 36px;
-  padding: 0 12px;
+  height: 100%;
+  padding: 0 12px 0 11px;
   border-radius: 3px;
-  background-color: var(--dymo-red);
-  background-image: linear-gradient(
-    180deg,
-    var(--dymo-red-top) 0%,
-    var(--dymo-red) 46%,
-    var(--dymo-red-trough) 100%
-  );
-  color: var(--dymo-ink);
+  color: var(--rail-ink);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
-  box-shadow: var(--shadow-dymo-rest);
-  text-shadow:
-    -0.5px -0.75px 0 var(--dymo-emboss-top),
-    0 1.25px 0 var(--dymo-red-emboss-bottom),
-    0 0 3px var(--dymo-red-emboss-halo);
-  transition:
-    translate var(--t-snap) var(--ease-peel),
-    box-shadow var(--t-snap) var(--ease-peel);
+  text-shadow: 0 1px 0 var(--rail-ink-shadow);
+  transition: color var(--t-snap) ease;
 }
 
-.themeToggle:hover {
-  translate: 0 -1px;
-  box-shadow: var(--shadow-dymo-lift);
+.lidSwitch::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 5px 3px;
+  border-radius: 3px;
+  background-color: var(--rail-hover);
+  opacity: 0;
+  transition: opacity var(--t-snap) ease;
 }
 
-.themeToggle:active {
-  translate: 0 1px;
-  box-shadow: var(--shadow-dymo-press);
+.lidSwitch:active::before {
+  background-color: var(--rail-pressed);
+  opacity: 1;
 }
 
-.themePip {
-  width: 7px;
-  height: 7px;
+.switchMode {
+  color: inherit;
+  transition: color var(--t-snap) ease;
+}
+
+.lidSwitch[aria-pressed='true'] .switchDark,
+.lidSwitch[aria-pressed='false'] .switchLight {
+  color: var(--rail-ink-strong);
+}
+
+.switchTrack {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 16px;
+  border: 1px solid var(--switch-well-edge);
+  border-radius: 8px;
+  background-color: var(--switch-well-bottom);
+  background-image: linear-gradient(
+    180deg,
+    var(--switch-well-top) 0%,
+    var(--switch-well-bottom) 100%
+  );
+  box-shadow: var(--shadow-switch-well);
+}
+
+.switchThumb {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background-color: var(--dymo-pip-off);
-  box-shadow: inset 0 1px 1px var(--dymo-pip-well);
-  transition: background-color 180ms ease;
+  background-color: var(--switch-thumb);
+  background-image: linear-gradient(
+    180deg,
+    var(--switch-thumb-top) 0%,
+    var(--switch-thumb) 46%,
+    var(--switch-thumb-bottom) 100%
+  );
+  box-shadow: var(--shadow-switch-thumb);
+  transition: transform var(--t-snap) var(--ease-peel);
 }
 
-:global(html[data-theme='dark']) .themePip {
-  background-color: var(--dymo-pip-on);
+.switchThumb::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 5px;
+  width: 2px;
+  border-radius: 50%;
+  background-color: var(--switch-thumb-grip);
+}
+
+.lidSwitch[aria-pressed='false'] .switchThumb {
+  transform: translateX(12px);
+}
+
+@media (hover: hover) {
+  .navLink:hover {
+    color: var(--rail-ink-strong);
+  }
+
+  .navLink:hover::before {
+    opacity: 1;
+  }
+
+  .lidSwitch:hover {
+    color: var(--rail-ink-hover);
+  }
+
+  .lidSwitch:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink,
+  .navLink::before,
+  .lidSwitch,
+  .lidSwitch::before,
+  .switchMode,
+  .switchThumb {
+    transition: none;
+  }
 }
 
 .rim {
@@ -1084,12 +1232,6 @@
 /* Responsive                                                          */
 /* ------------------------------------------------------------------ */
 
-@media (max-width: 1180px) {
-  .clock {
-    display: none;
-  }
-}
-
 @media (hover: none) {
   .sceneTab:hover:not(.sceneTabActive) {
     border-color: var(--rule-hairline);
@@ -1109,8 +1251,8 @@
     min-height: 44px;
   }
 
-  .navTape,
-  .themeToggle {
+  .navLink,
+  .lidSwitch {
     min-height: 44px;
   }
 
@@ -1138,12 +1280,9 @@
     gap: 10px;
   }
 
-  .nav {
+  .nav,
+  .railGrooveNav {
     display: none;
-  }
-
-  .topActions {
-    margin-left: auto;
   }
 
   .layout {
@@ -1354,10 +1493,38 @@
 }
 
 @media (max-width: 560px) {
-  .themeToggle {
-    padding: 0 10px;
-    font-size: 0.58rem;
-    gap: 6px;
+  .lidSwitch {
+    padding: 0 8px;
+    gap: 5px;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+  }
+
+  .switchTrack {
+    width: 26px;
+    height: 15px;
+  }
+
+  .switchThumb {
+    width: 11px;
+    height: 11px;
+  }
+
+  .lidSwitch[aria-pressed='false'] .switchThumb {
+    transform: translateX(11px);
+  }
+
+  .railGroove {
+    margin: 0 3px;
+  }
+
+  .clock {
+    height: 32px;
+    padding: 3px 6px;
+  }
+
+  .clockTime {
+    font-size: 0.66rem;
   }
 
   .cards {
@@ -1388,5 +1555,42 @@
 
   .footerInner {
     align-items: center;
+  }
+}
+
+@media (max-width: 359px) {
+  .clockCity,
+  .clockZone {
+    display: none;
+  }
+
+  .clock {
+    justify-content: center;
+    padding: 3px 5px;
+  }
+
+  .railGroove {
+    margin: 0 2px;
+  }
+
+  .lidSwitch {
+    padding: 0 6px;
+    gap: 4px;
+    font-size: 0.58rem;
+    letter-spacing: 0.025em;
+  }
+
+  .switchTrack {
+    width: 24px;
+    height: 14px;
+  }
+
+  .switchThumb {
+    width: 10px;
+    height: 10px;
+  }
+
+  .lidSwitch[aria-pressed='false'] .switchThumb {
+    transform: translateX(10px);
   }
 }

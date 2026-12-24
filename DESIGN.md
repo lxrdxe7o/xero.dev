@@ -1,6 +1,6 @@
 ---
 name: "xero.dev — The Lid"
-description: "Warm ivory enamel laptop lid bombed with die-cut vinyl stickers, embossed Dymo tape navigation, and crisp engineering ledgers over warm paper."
+description: "Warm ivory enamel laptop lid bombed with die-cut vinyl stickers, a machined anodized control rail and embossed Dymo labels, and crisp engineering ledgers over warm paper."
 colors:
   safety-orange: "oklch(0.662 0.186 42)"
   safety-orange-hover: "oklch(0.612 0.195 39)"
@@ -83,6 +83,78 @@ colors:
   screw-slot: "oklch(0.44 0.028 70)"
   screw-metal-dark: "oklch(0.35 0.02 60)"
   screw-slot-dark: "oklch(0.17 0.012 55)"
+  rail-surface: "oklch(0.875 0.025 83)"
+  rail-surface-top: "oklch(0.925 0.02 86)"
+  rail-surface-bottom: "oklch(0.79 0.032 79)"
+  rail-grain: "oklch(0.42 0.018 70 / 0.06)"
+  rail-edge: "oklch(0.55 0.03 72 / 0.55)"
+  rail-edge-highlight: "oklch(0.985 0.01 88 / 0.72)"
+  rail-edge-shadow: "oklch(0.55 0.03 72 / 0.55)"
+  rail-ink: "oklch(0.36 0.022 72)"
+  rail-ink-hover: "oklch(0.26 0.018 70)"
+  rail-ink-strong: "oklch(0.19 0.012 68)"
+  rail-ink-shadow: "oklch(0.985 0.01 88 / 0.78)"
+  rail-hover: "oklch(0.99 0.008 88 / 0.38)"
+  rail-pressed: "oklch(0.38 0.028 72 / 0.16)"
+  rail-groove: "oklch(0.5 0.03 72 / 0.46)"
+  rail-groove-light: "oklch(0.99 0.008 88 / 0.85)"
+  rail-index-top: "oklch(0.65 0.18 30)"
+  rail-index: "oklch(0.565 0.19 28)"
+  rail-index-bottom: "oklch(0.455 0.165 26)"
+  rail-index-shadow: "oklch(0.24 0.1 24 / 0.9)"
+  rail-focus: "oklch(0.48 0.185 257)"
+  rail-surface-dark: "oklch(0.335 0.016 68)"
+  rail-surface-top-dark: "oklch(0.405 0.016 70)"
+  rail-surface-bottom-dark: "oklch(0.24 0.013 64)"
+  rail-grain-dark: "oklch(0.985 0.01 86 / 0.035)"
+  rail-edge-dark: "oklch(0.075 0.006 62 / 0.92)"
+  rail-edge-highlight-dark: "oklch(0.985 0.012 88 / 0.24)"
+  rail-edge-shadow-dark: "oklch(0.045 0.004 62 / 0.75)"
+  rail-ink-dark: "oklch(0.79 0.022 82)"
+  rail-ink-hover-dark: "oklch(0.9 0.018 85)"
+  rail-ink-strong-dark: "oklch(0.965 0.012 86)"
+  rail-ink-shadow-dark: "oklch(0.04 0.004 62 / 0.78)"
+  rail-hover-dark: "oklch(0.985 0.01 88 / 0.075)"
+  rail-pressed-dark: "oklch(0.04 0.004 62 / 0.45)"
+  rail-groove-dark: "oklch(0.06 0.006 62 / 0.92)"
+  rail-groove-light-dark: "oklch(0.98 0.012 88 / 0.14)"
+  rail-focus-dark: "oklch(0.83 0.125 242)"
+  lcd-surface: "oklch(0.185 0.014 84)"
+  lcd-surface-top: "oklch(0.235 0.016 88)"
+  lcd-surface-bottom: "oklch(0.14 0.012 76)"
+  lcd-edge: "oklch(0.085 0.008 68)"
+  lcd-sheen: "oklch(0.98 0.01 88 / 0.12)"
+  lcd-rim-highlight: "oklch(0.98 0.012 88 / 0.16)"
+  lcd-ink: "oklch(0.82 0.09 137)"
+  lcd-label: "oklch(0.63 0.045 124)"
+  lcd-surface-dark: "oklch(0.145 0.012 80)"
+  lcd-surface-top-dark: "oklch(0.195 0.014 84)"
+  lcd-surface-bottom-dark: "oklch(0.105 0.01 72)"
+  lcd-edge-dark: "oklch(0.06 0.006 62)"
+  lcd-sheen-dark: "oklch(0.98 0.01 88 / 0.09)"
+  lcd-rim-highlight-dark: "oklch(0.98 0.01 88 / 0.13)"
+  lcd-ink-dark: "oklch(0.84 0.105 137)"
+  lcd-label-dark: "oklch(0.67 0.05 124)"
+  switch-well-top: "oklch(0.11 0.008 68)"
+  switch-well-bottom: "oklch(0.175 0.01 70)"
+  switch-well-edge: "oklch(0.075 0.006 68)"
+  switch-well-highlight: "oklch(0.98 0.012 88 / 0.2)"
+  switch-thumb: "oklch(0.565 0.19 28)"
+  switch-thumb-top: "oklch(0.665 0.18 30)"
+  switch-thumb-bottom: "oklch(0.435 0.165 26)"
+  switch-thumb-grip: "oklch(0.275 0.115 24 / 0.85)"
+  switch-thumb-highlight: "oklch(0.985 0.012 88 / 0.34)"
+  switch-thumb-shadow: "oklch(0.04 0.005 65 / 0.75)"
+  switch-well-top-dark: "oklch(0.085 0.006 64)"
+  switch-well-bottom-dark: "oklch(0.15 0.008 66)"
+  switch-well-edge-dark: "oklch(0.045 0.004 62)"
+  switch-well-highlight-dark: "oklch(0.98 0.012 88 / 0.15)"
+  switch-thumb-dark: "oklch(0.565 0.19 28)"
+  switch-thumb-top-dark: "oklch(0.66 0.18 30)"
+  switch-thumb-bottom-dark: "oklch(0.44 0.165 26)"
+  switch-thumb-grip-dark: "oklch(0.255 0.105 24 / 0.88)"
+  switch-thumb-highlight-dark: "oklch(0.985 0.012 88 / 0.3)"
+  switch-thumb-shadow-dark: "oklch(0.02 0.003 62 / 0.82)"
 typography:
   display:
     fontFamily: "'Hubot Sans', system-ui, -apple-system, sans-serif"
@@ -132,6 +204,12 @@ typography:
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "0.05em"
+  label-rail:
+    fontFamily: "'Martian Mono', ui-monospace, SFMono-Regular, monospace"
+    fontSize: "0.72rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "0.055em"
 rounded:
   tape: "2px"
   tag: "3px"
@@ -164,6 +242,13 @@ components:
     rounded: "{rounded.tape}"
     padding: "6px 12px"
     height: "36px"
+  control-rail:
+    backgroundColor: "{colors.rail-surface}"
+    textColor: "{colors.rail-ink}"
+    typography: "{typography.label-rail}"
+    rounded: "{rounded.plate-sm}"
+    padding: "0 13px"
+    height: "44px"
   button-primary:
     backgroundColor: "{colors.safety-orange}"
     textColor: "{colors.on-accent-white}"
@@ -219,19 +304,24 @@ components:
 
 <!-- impeccable:design-map -->
 Name: xero.dev — The Lid
-Colors: safety-orange oklch(0.662 0.186 42), safety-orange-hover oklch(0.612 0.195 39), cobalt-focus oklch(0.555 0.195 258), dymo-signal-red oklch(0.525 0.175 27), new-badge-red oklch(0.515 0.19 27), phosphor-green oklch(0.855 0.218 136) (+75 more in the frontmatter)
-Fonts: Hubot Sans (display, headline, title, body, body-compact, label-dymo); Martian Mono (mono-code, label-asset)
-Type sizes: display clamp(2rem, 5vw, 3.2rem), headline clamp(1.65rem, 3.2vw, 2.55rem), title clamp(1.12rem, 1.8vw, 1.55rem), body clamp(1.02rem, 1.1vw, 1.125rem), body-compact 0.94rem (+3 more in the frontmatter)
+Colors: safety-orange oklch(0.662 0.186 42), safety-orange-hover oklch(0.612 0.195 39), cobalt-focus oklch(0.555 0.195 258), dymo-signal-red oklch(0.525 0.175 27), new-badge-red oklch(0.515 0.19 27), phosphor-green oklch(0.855 0.218 136) (+147 more in the frontmatter)
+Fonts: Hubot Sans (display, headline, title, body, body-compact, label-dymo); Martian Mono (mono-code, label-asset, label-rail)
+Type sizes: display clamp(2rem, 5vw, 3.2rem), headline clamp(1.65rem, 3.2vw, 2.55rem), title clamp(1.12rem, 1.8vw, 1.55rem), body clamp(1.02rem, 1.1vw, 1.125rem), body-compact 0.94rem (+4 more in the frontmatter)
 Spacing: xs 4px, sm 8px, md 14px, lg 24px, xl 32px, 2xl 48px, 3xl 72px
 Radius: tape 2px, tag 3px, plate-sm 6px, plate-md 8px, card 10px, sticker 12px, bumper 16px, pill 50%
 North Star: "The Lid"
 Rules:
 - The Daylight Vinyl Rule. Printed vinyl bumper cards (`oklch(0.98 0.009 88)` light / `oklch(0.965 0.018 88)` dark), muted draft cards (`oklch(0.953 0.016 85)` / `oklch(0.94 0.021 85)`), asset tags (`oklch(0.918 0.02 84)` / `oklch(0.9 0.02 85)`), and dark `--sticker-ink` (`okl...
+- The Control Rail Rule. Topbar navigation, the Dhaka clock, and the Dark/Light lid switch stay in one anodized rail that matches the light lid's warm ivory aluminium (charcoal anodized metal in dark mode), with engraved Martian Mono labels, an embedded red index bar, an inset matte LCD, and a physical sliding thumb; don't return them to detached Dymo stickers.
 - (+6 more)
 Elevation:
 - `shadow-sticker`: 0 3px 6px oklch(0.14 0.012 65 / 0.2), 0 1px 2px oklch(0.14 0.012 65 / 0.28)
 - `shadow-card`: 0 5px 10px oklch(0.14 0.012 65 / 0.22), 0 1px 3px oklch(0.14 0.012 65 / 0.28)
 - `shadow-dymo`: 0 1px 2px oklch(0.14 0.012 65 / 0.22), inset 0 1px 0 oklch(1 0.006 90 / 0.14)
+- `shadow-rail`: inset 0 1px 0 var(--rail-edge-highlight), inset 0 -1px 0 var(--rail-edge-shadow), 0 1px 1px oklch(0.14 0.012 65 / 0.18), 0 4px 9px oklch(0.14 0.012 65 / 0.12); dark mode deepens both drop shadows
+- `shadow-lcd`: inset 0 1px 2px oklch(0.03 0.004 70 / 0.75), inset 0 -1px 0 oklch(0.98 0.01 88 / 0.05), 0 1px 0 var(--lcd-rim-highlight)
+- `shadow-switch-well`: inset 0 1px 2px oklch(0.03 0.004 65 / 0.85), 0 1px 0 var(--switch-well-highlight)
+- `shadow-switch-thumb`: 0 1px 1.5px var(--switch-thumb-shadow), 0 0 0 1px oklch(0.29 0.115 24 / 0.9), inset 0 1px 0 var(--switch-thumb-highlight)
 - `lid-engraved-bevel`: 0 1.5px 0 var(--lid-engraved-edge), 0 -1.5px 0 var(--lid-engraved-top)
 - `phosphor-glow-dark`: 0 0 12px oklch(0.855 0.218 136)
 Don't:
@@ -240,6 +330,10 @@ Don't:
 - Don't apply phosphor neon glows (`oklch(0.855 0.218 136)`) to light mode or to prose cards, nav tapes, or headings outside `sticker-glow`, the footer phosphor tag, and the dark hinge rail accent.
 - Don't hardcode hex/RGB colors inside component CSS Modules or use dashed borders on active, published content cards.
 - Don't reintroduce the retired cool-silver/obsidian palette or propagate unclamped sub-11px `cqw` micro-text onto future surfaces or tablet layouts; pair container-scaled lid typography with readable minimum clamps (`>= 0.72rem`).
-Components (2): Vinyl Code Plate, Machined Hinge Rim
+Components (3): Vinyl Code Plate, Machined Hinge Rim, Machined Lid Control Rail
 Map: src/app/globals.css
 Full: .impeccable/design-full.md (read a section when you need its detail)
+
+## Components
+
+- **Machined Lid Control Rail** (`.controlRail`, `.navLink`, `.railGroove`, `.clock`, `.lidSwitch` in `SplitStage.module.css`): One 44px anodized topbar rail replacing detached nav, clock, and theme Dymo stickers. Warm ivory brushed-aluminium gradient matching the light lid in light mode (charcoal anodized metal in dark mode) with 1px inset bevel, vertical grain, `6px` radius, and `--shadow-rail`; engraved `Martian Mono` labels (`0.72rem`, `600`, `0.055em`) in `--rail-ink`; active route marked by an embedded 3px `--rail-index-*` signal-red bar with `aria-current="page"`; inset smoked LCD Dhaka clock (`--lcd-*`, tabular numerals, matte muted green ink without glow); and a red anodized slide switch (`--switch-*`) with DARK left / LIGHT right states, `aria-pressed`, and a sliding thumb. Includes 1px grooves, hover/pressed tints, inset `--rail-focus` focus ring, 44px coarse-pointer targets, reduced-motion-safe transitions, nav collapse below `960px`, and an ultra-narrow `<= 359px` time-only clock fallback. Dark theme swaps the rail/LCD/switch families under `[data-theme='dark']`.

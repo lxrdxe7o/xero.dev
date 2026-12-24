@@ -669,6 +669,8 @@ export default function SplitStage({
     statusState === 'live' ? 'SCRUBBING' : statusState === 'still' ? 'STILL' : 'LOADING CLIP';
   const dymoTone = activeScene.badgeTone ?? 'black';
   const homeHref = activeRoute === '/' ? '#top' : '/';
+  const [clockCity = 'DHAKA', clockTime = '--:--', clockZone = 'BST'] =
+    clock.split(' ');
   const navItems = [
     { key: 'home', label: 'Home', href: homeHref, route: '/' as const },
     { key: 'lab', label: 'Lab', href: '/lab', route: '/lab' as const },
@@ -698,43 +700,63 @@ export default function SplitStage({
             {BRAND.name}
           </a>
 
-          <nav className={styles.nav} aria-label="Primary">
-            {navItems.map((item) => {
-              const active = activeRoute === item.route;
-              return (
-                <a
-                  key={item.key}
-                  href={item.href}
-                  className={`${styles.navTape} ${active ? styles.navTapeActive : ''}`}
-                  aria-current={active ? 'page' : undefined}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-            <a
-              href="https://github.com/lxrdxe7o"
-              className={styles.navTape}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </nav>
+          <div className={styles.controlRail}>
+            <nav className={styles.nav} aria-label="Primary">
+              {navItems.map((item) => {
+                const active = activeRoute === item.route;
+                return (
+                  <a
+                    key={item.key}
+                    href={item.href}
+                    className={`${styles.navLink} ${active ? styles.navLinkActive : ''}`}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+              <a
+                href="https://github.com/lxrdxe7o"
+                className={styles.navLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </nav>
+            <span
+              className={`${styles.railGroove} ${styles.railGrooveNav}`}
+              aria-hidden="true"
+            />
 
-          <div className={styles.topActions}>
-            <span className={styles.clock}>{clock}</span>
-            <button
-              type="button"
-              className={styles.themeToggle}
-              onClick={toggleTheme}
-              aria-label={isDark ? 'Switch to light lid theme' : 'Switch to dark lid theme'}
-              aria-pressed={isDark}
-            >
-              <span className={styles.themePip} aria-hidden="true" />
-              {isDark ? 'Light lid' : 'Dark lid'}
-            </button>
+            <div className={styles.topActions}>
+              <span className={styles.clock}>
+                <span className={styles.clockCity}>{clockCity}</span>
+                <span className={styles.clockTime}>
+                  {clockTime}{' '}
+                  <span className={styles.clockZone}>{clockZone}</span>
+                </span>
+              </span>
+              <span className={styles.railGroove} aria-hidden="true" />
+              <button
+                type="button"
+                className={styles.lidSwitch}
+                onClick={toggleTheme}
+                aria-label={isDark ? 'Switch to light lid theme' : 'Switch to dark lid theme'}
+                aria-pressed={isDark}
+              >
+                <span className={`${styles.switchMode} ${styles.switchDark}`}>
+                  Dark
+                </span>
+                <span className={styles.switchTrack} aria-hidden="true">
+                  <span className={styles.switchThumb} />
+                </span>
+                <span className={`${styles.switchMode} ${styles.switchLight}`}>
+                  Light
+                </span>
+              </button>
+            </div>
           </div>
         </div>
         <div className={styles.rim} aria-hidden="true">
