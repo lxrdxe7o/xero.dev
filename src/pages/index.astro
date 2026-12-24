@@ -4,9 +4,15 @@ import MeanderPortfolio from '../components/MeanderPortfolio';
 ---
 
 <SiteLayout
-  title="xero.dev — 3D Scrollable World Portfolio"
-  description="Scroll to fly through xero's Dhaka Linux workshop, Arch + Hyprland rice, KrakenVim forge, Rust terminal bench, and The Lab."
+  title="xero.dev — Linux, Rust TUIs & Hyprland from Dhaka"
+  description="Field notes from xero's Dhaka Linux workshop: Hyprland dotfiles, KrakenVim, Rust terminal tools, DeadDrop, and step-by-step guides in The Lab."
 >
+  <noscript>
+    <p style="max-width:62ch;margin:0;padding:12px 24px;background:var(--surface-tag);color:var(--sticker-ink);font:0.9rem/1.55 system-ui,sans-serif">
+      Every scene, link, and guide on this page works without JavaScript. Scroll-scrubbed
+      preview clips need it — these stills stay in place instead.
+    </p>
+  </noscript>
   <link
     slot="head"
     rel="preload"
@@ -15,17 +21,4 @@ import MeanderPortfolio from '../components/MeanderPortfolio';
     fetchpriority="high"
   />
   <MeanderPortfolio client:load />
-  <noscript>
-    <main style="max-width:48ch;margin:16vh auto;padding:0 24px;font:1.05rem/1.6 system-ui,sans-serif">
-      <h1>xero.dev</h1>
-      <p>
-        This 3D scroll-world portfolio needs JavaScript to scrub the camera flight.
-        You can still browse the rest of the site directly:
-      </p>
-      <p>
-        <a href="/lab">The Lab</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> ·
-        <a href="https://github.com/lxrdxe7o">GitHub</a>
-      </p>
-    </main>
-  </noscript>
 </SiteLayout>
