@@ -18,6 +18,7 @@ const SECTIONS: SplitStageScene[] = [
     title: 'Transmitting from Dhaka.',
     body: 'Want to talk Linux ricing, dotfiles, Neovim setups, security tooling, or a project idea? Scroll in to send a ping.',
     tags: ['UTC+6 (Asia/Dhaka)', '@lxrdxe7o'],
+    stickers: ['dhaka-bangla', 'clock', 'arch', 'btw'],
   },
   {
     id: 'contact-press',
@@ -30,6 +31,7 @@ const SECTIONS: SplitStageScene[] = [
     title: 'Copy the address tape.',
     body: 'Grab ishrak7106@gmail.com straight to your clipboard or inspect my open-source repos on GitHub.',
     tags: [CONTACT_EMAIL, 'GitHub'],
+    stickers: ['deaddrop', 'xero-shell', 'dotfiles', 'hachi'],
     cards: [
       {
         label: CONTACT_EMAIL,
@@ -57,6 +59,7 @@ const SECTIONS: SplitStageScene[] = [
     eyebrow: 'COM-001 // HANDLE @LXRDXE7O',
     title: 'say hi.',
     body: 'Always up for chatting Linux systems, Rust CLIs, or new engineering ideas.',
+    stickers: ['glow', 'kuro', 'mikeneko', 'tora'],
     cta: {
       primary: {
         label: `MAILTO ${CONTACT_EMAIL}`,

@@ -19,6 +19,7 @@ const SECTIONS: SplitStageScene[] = [
     title: 'Four live guides, three drafts.',
     body: 'Step-by-step reproducible setups for Arch + Hyprland, KrakenVim, Nullwave, and Hachi, plus half-peeled drafts in progress.',
     tags: ['4 Published', '3 Staged Drafts'],
+    stickers: ['arch', 'hyprland', 'clock', 'dhaka-bangla'],
   },
   {
     id: 'lab-dotfiles',
@@ -31,6 +32,7 @@ const SECTIONS: SplitStageScene[] = [
     title: "Xero's Dotfiles on Arch Linux.",
     body: 'Full directory tree, pacman & AUR packages, GNU Stow symlinks, Waybar, Rofi, SwayNC, Kitty, and Zsh setup.',
     tags: ['arch-linux', 'hyprland', 'dotfiles'],
+    stickers: ['dotfiles', 'clear-vinyl', 'btw', 'glow'],
     cards: [
       {
         label: 'Read LAB-002 Guide',
@@ -58,6 +60,7 @@ const SECTIONS: SplitStageScene[] = [
     title: 'KrakenVim: Zero to IDE.',
     body: '81 lazy-loaded plugins, 232 keymaps, 14 language servers, DAP debugging, 15 themes, and a 93.54ms cold boot.',
     tags: ['neovim', 'lua', 'tools'],
+    stickers: ['neovim', 'kuro', 'mikeneko', 'shiro'],
     cards: [
       {
         label: 'Read LAB-001 Guide',
@@ -85,6 +88,7 @@ const SECTIONS: SplitStageScene[] = [
     title: 'Nullwave & Hachi field notes.',
     body: 'Single-binary Spotify TUI over Soloist alongside a 60 FPS D-Bus ASUS Linux control center with audio FFT telemetry.',
     tags: ['rust', 'ratatui', 'spotify', 'asus'],
+    stickers: ['hachi', 'tora', 'deaddrop', 'xero-shell'],
     cards: [
       {
         label: 'Nullwave Guide (LAB-003)',
@@ -112,6 +116,7 @@ const SECTIONS: SplitStageScene[] = [
     title: 'Half-peeled drafts curing on bench.',
     body: 'xero-shell QML shell, DeadDrop ChaCha20-Poly1305 encryption, and Next-to-Astro migration notes — partial peel only, no dead routes.',
     tags: ['DRAFT // STAGED', 'No dead routes'],
+    stickers: ['draft-shell', 'draft-deaddrop', 'clear-vinyl'],
   },
 ];
 

@@ -13,7 +13,9 @@ import {
   readScrubClipsPreference,
   writeScrubClipsPreference,
 } from '@/lib/scrubClipsPreference.mjs';
+import type { StickerId } from '@/lib/stickers';
 import { ArrowRightIcon, ArrowUpRightIcon } from './Icons';
+import StickerPatch from './StickerPatch';
 import styles from './SplitStage.module.css';
 
 const BRAND = { name: 'lxrdxe7o.dev' };
@@ -52,6 +54,7 @@ export type SplitStageScene = {
   body: string;
   tags?: string[];
   cards?: SplitStageCard[];
+  stickers?: StickerId[];
   cta?: SplitStageCta;
 };
 
@@ -982,6 +985,8 @@ export default function SplitStage({
                     </a>
                   </div>
                 ) : null}
+
+                <StickerPatch stickers={scene.stickers} />
               </section>
             );
           })}

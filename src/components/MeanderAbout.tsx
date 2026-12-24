@@ -26,6 +26,7 @@ const SECTIONS: SplitStageScene[] = [
     title: "Hey, I'm Ishrak.",
     body: "I'm Ishraful Haque, an Arch Linux and Hyprland enthusiast in Dhaka building Rust TUIs, QML shells, and reproducible setups.",
     tags: ["Ishraful Haque", "xero", "Dhaka"],
+    stickers: ["dhaka-bangla", "clock", "arch", "hyprland"],
     cards: [
       {
         label: "GitHub · lxrdxe7o",
@@ -54,6 +55,7 @@ const SECTIONS: SplitStageScene[] = [
     title: "Arch, Hyprland & KrakenVim.",
     body: "Daily driver spec: Arch Linux on Wayland with Hyprland, pure-Lua KrakenVim editor, and Zsh + Tmux + custom scripts.",
     tags: ["Arch Linux", "Hyprland", "Zsh + Tmux"],
+    stickers: ["dotfiles", "xero-shell", "neovim", "clear-vinyl"],
     cards: [
       {
         label: "dotfiles",
@@ -82,6 +84,7 @@ const SECTIONS: SplitStageScene[] = [
     title: "Systems, Rust & open slots.",
     body: "Slot 02 Linux & systems (Arch, Hyprland, Neovim) is active; Slot 01 languages and Slot 03 web tooling remain staged for later updates.",
     tags: ["Rust + Ratatui", "QML", "Slot 01 & 03: Update Later"],
+    stickers: ["hachi", "deaddrop", "glow", "btw"],
   },
   {
     id: "about-timeline",
@@ -95,6 +98,7 @@ const SECTIONS: SplitStageScene[] = [
     title: "2026 releases & next stops.",
     body: "2026: published xero.dev dotfiles, KrakenVim guides, Nullwave, Hachi, and KrakenVim Press — additional timeline slots reserved.",
     tags: ["2026 Releases", "Slots: Update Later"],
+    stickers: ["shiro", "tora", "kuro", "mikeneko"],
     cta: {
       primary: { label: "Read The Lab", href: "/lab" },
       secondary: { label: "Say Hi", href: "/contact" },
