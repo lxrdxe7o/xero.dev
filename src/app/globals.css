@@ -105,6 +105,66 @@
   --dymo-pip-off: oklch(0.32 0.115 25);
   --dymo-pip-on: oklch(0.955 0.022 86);
 
+  /* Machined Lid Control Rail — SplitStage header */
+  --rail-surface: oklch(0.875 0.025 83);
+  --rail-surface-top: oklch(0.925 0.02 86);
+  --rail-surface-bottom: oklch(0.79 0.032 79);
+  --rail-grain: oklch(0.42 0.018 70 / 0.06);
+  --rail-edge: oklch(0.55 0.03 72 / 0.55);
+  --rail-edge-highlight: oklch(0.985 0.01 88 / 0.72);
+  --rail-edge-shadow: oklch(0.55 0.03 72 / 0.55);
+  --rail-ink: oklch(0.36 0.022 72);
+  --rail-ink-hover: oklch(0.26 0.018 70);
+  --rail-ink-strong: oklch(0.19 0.012 68);
+  --rail-ink-shadow: oklch(0.985 0.01 88 / 0.78);
+  --rail-hover: oklch(0.99 0.008 88 / 0.38);
+  --rail-pressed: oklch(0.38 0.028 72 / 0.16);
+  --rail-groove: oklch(0.5 0.03 72 / 0.46);
+  --rail-groove-light: oklch(0.99 0.008 88 / 0.85);
+  --rail-index-top: oklch(0.65 0.18 30);
+  --rail-index: oklch(0.565 0.19 28);
+  --rail-index-bottom: oklch(0.455 0.165 26);
+  --rail-index-shadow: oklch(0.24 0.1 24 / 0.9);
+  --rail-focus: oklch(0.48 0.185 257);
+  --shadow-rail:
+    inset 0 1px 0 var(--rail-edge-highlight),
+    inset 0 -1px 0 var(--rail-edge-shadow),
+    0 1px 1px oklch(0.14 0.012 65 / 0.18),
+    0 4px 9px oklch(0.14 0.012 65 / 0.12);
+
+  /* Inset LCD clock on the rail */
+  --lcd-surface: oklch(0.185 0.014 84);
+  --lcd-surface-top: oklch(0.235 0.016 88);
+  --lcd-surface-bottom: oklch(0.14 0.012 76);
+  --lcd-edge: oklch(0.085 0.008 68);
+  --lcd-sheen: oklch(0.98 0.01 88 / 0.12);
+  --lcd-rim-highlight: oklch(0.98 0.012 88 / 0.16);
+  --lcd-ink: oklch(0.82 0.09 137);
+  --lcd-label: oklch(0.63 0.045 124);
+  --shadow-lcd:
+    inset 0 1px 2px oklch(0.03 0.004 70 / 0.75),
+    inset 0 -1px 0 oklch(0.98 0.01 88 / 0.05),
+    0 1px 0 var(--lcd-rim-highlight);
+
+  /* Slide switch well and thumb */
+  --switch-well-top: oklch(0.11 0.008 68);
+  --switch-well-bottom: oklch(0.175 0.01 70);
+  --switch-well-edge: oklch(0.075 0.006 68);
+  --switch-well-highlight: oklch(0.98 0.012 88 / 0.2);
+  --switch-thumb: oklch(0.565 0.19 28);
+  --switch-thumb-top: oklch(0.665 0.18 30);
+  --switch-thumb-bottom: oklch(0.435 0.165 26);
+  --switch-thumb-grip: oklch(0.275 0.115 24 / 0.85);
+  --switch-thumb-highlight: oklch(0.985 0.012 88 / 0.34);
+  --switch-thumb-shadow: oklch(0.04 0.005 65 / 0.75);
+  --shadow-switch-well:
+    inset 0 1px 2px oklch(0.03 0.004 65 / 0.85),
+    0 1px 0 var(--switch-well-highlight);
+  --shadow-switch-thumb:
+    0 1px 1.5px var(--switch-thumb-shadow),
+    0 0 0 1px oklch(0.29 0.115 24 / 0.9),
+    inset 0 1px 0 var(--switch-thumb-highlight);
+
   /* Six Die-Cut Vinyl Accents */
   --vinyl-orange: oklch(0.662 0.186 42);
   --vinyl-orange-hover: oklch(0.612 0.195 39);
@@ -228,6 +288,59 @@
   --shadow-dymo-press:
     0 0.5px 1px oklch(0.04 0.005 65 / 0.7),
     0 1px 2px oklch(0.04 0.005 65 / 0.45);
+
+  --rail-surface: oklch(0.335 0.016 68);
+  --rail-surface-top: oklch(0.405 0.016 70);
+  --rail-surface-bottom: oklch(0.24 0.013 64);
+  --rail-grain: oklch(0.985 0.01 86 / 0.035);
+  --rail-edge: oklch(0.075 0.006 62 / 0.92);
+  --rail-edge-highlight: oklch(0.985 0.012 88 / 0.24);
+  --rail-edge-shadow: oklch(0.045 0.004 62 / 0.75);
+  --rail-ink: oklch(0.79 0.022 82);
+  --rail-ink-hover: oklch(0.9 0.018 85);
+  --rail-ink-strong: oklch(0.965 0.012 86);
+  --rail-ink-shadow: oklch(0.04 0.004 62 / 0.78);
+  --rail-hover: oklch(0.985 0.01 88 / 0.075);
+  --rail-pressed: oklch(0.04 0.004 62 / 0.45);
+  --rail-groove: oklch(0.06 0.006 62 / 0.92);
+  --rail-groove-light: oklch(0.98 0.012 88 / 0.14);
+  --rail-focus: oklch(0.83 0.125 242);
+  --shadow-rail:
+    inset 0 1px 0 var(--rail-edge-highlight),
+    inset 0 -1px 0 var(--rail-edge-shadow),
+    0 1px 1px oklch(0.04 0.004 62 / 0.5),
+    0 5px 11px oklch(0.035 0.004 62 / 0.42);
+
+  --lcd-surface: oklch(0.145 0.012 80);
+  --lcd-surface-top: oklch(0.195 0.014 84);
+  --lcd-surface-bottom: oklch(0.105 0.01 72);
+  --lcd-edge: oklch(0.06 0.006 62);
+  --lcd-sheen: oklch(0.98 0.01 88 / 0.09);
+  --lcd-rim-highlight: oklch(0.98 0.01 88 / 0.13);
+  --lcd-ink: oklch(0.84 0.105 137);
+  --lcd-label: oklch(0.67 0.05 124);
+  --shadow-lcd:
+    inset 0 1px 2px oklch(0.02 0.003 65 / 0.85),
+    inset 0 -1px 0 oklch(0.98 0.01 88 / 0.04),
+    0 1px 0 var(--lcd-rim-highlight);
+
+  --switch-well-top: oklch(0.085 0.006 64);
+  --switch-well-bottom: oklch(0.15 0.008 66);
+  --switch-well-edge: oklch(0.045 0.004 62);
+  --switch-well-highlight: oklch(0.98 0.012 88 / 0.15);
+  --switch-thumb: oklch(0.565 0.19 28);
+  --switch-thumb-top: oklch(0.66 0.18 30);
+  --switch-thumb-bottom: oklch(0.44 0.165 26);
+  --switch-thumb-grip: oklch(0.255 0.105 24 / 0.88);
+  --switch-thumb-highlight: oklch(0.985 0.012 88 / 0.3);
+  --switch-thumb-shadow: oklch(0.02 0.003 62 / 0.82);
+  --shadow-switch-well:
+    inset 0 1px 2px oklch(0.015 0.002 62 / 0.9),
+    0 1px 0 var(--switch-well-highlight);
+  --shadow-switch-thumb:
+    0 1px 1.5px var(--switch-thumb-shadow),
+    0 0 0 1px oklch(0.27 0.11 24 / 0.92),
+    inset 0 1px 0 var(--switch-thumb-highlight);
 }
 
 /* Meander 3D Scroll-World tokens (warm greige backdrop, measured #CCC8BF) */
